@@ -1,0 +1,768 @@
+{
+  "scenario": "tipwell: two weeks, two jobs, backup and restore",
+  "timeZone": "EST",
+  "inputs": {
+    "shifts": [
+      "s1 Mon 9 Nov 16:00-23:00 break 30, cash 82, card 141.50 then 151.50, sales 1240",
+      "s2 Tue 10 Nov 6:00 pm-01:15, cash 120, card 95, sales 980",
+      "s3 Fri 13 Nov 5.5 h, cash 64, sales 610, tip-out changed to 10",
+      "s4 Fri 13 Nov Dock Bar 20:00-02:30, cash 210, card 180, tip-in 40",
+      "s5 Mon 16 Nov 6 h, cash 100, card 100, sales 1000",
+      "s6 Fri 20 Nov 6 h, cash 150, card 150, sales 1500"
+    ]
+  },
+  "files": [
+    "november.pdf",
+    "november.csv",
+    "tips-backup.json",
+    "rescued-from-damaged-data.csv"
+  ],
+  "passed": true,
+  "checks": [
+    {
+      "name": "Back on the welcome goes to the previous page",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "first run opens job setup with a restore option",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "Server role starts with a usual tip-out",
+      "expected": "Tip-out 3% of sales",
+      "observed": "Tip-out 3% of sales",
+      "pass": true
+    },
+    {
+      "name": "Delivery role drops the tip-out and sales",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "rule preview while typing",
+      "expected": "Tip-out 3% of sales",
+      "observed": "Tip-out 3% of sales",
+      "pass": true
+    },
+    {
+      "name": "pay period starts from the Settings anchor",
+      "expected": "Mon 5 Jan 2026",
+      "observed": "Mon 5 Jan 2026",
+      "pass": true
+    },
+    {
+      "name": "empty shifts state",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "s1 date defaults to today",
+      "expected": "Mon 9 Nov",
+      "observed": "Mon 9 Nov",
+      "pass": true
+    },
+    {
+      "name": "s1 tip-out worked out from the rule",
+      "expected": "Tip-out $37.20",
+      "observed": "Tip-out $37.20",
+      "pass": true
+    },
+    {
+      "name": "s1 live take-home",
+      "expected": "$200.15",
+      "observed": "$200.15",
+      "pass": true
+    },
+    {
+      "name": "s1 live hourly",
+      "expected": "$30.79/h",
+      "observed": "$30.79/h",
+      "pass": true
+    },
+    {
+      "name": "s1 hours",
+      "expected": "6h 30m",
+      "observed": "6h 30m",
+      "pass": true
+    },
+    {
+      "name": "s1 cash in pocket (cash minus tip-out)",
+      "expected": "$44.80",
+      "observed": "$44.80",
+      "pass": true
+    },
+    {
+      "name": "s1 tips kept (tips minus tip-out)",
+      "expected": "$186.30",
+      "observed": "$186.30",
+      "pass": true
+    },
+    {
+      "name": "first shift is celebrated",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "s1 row take-home",
+      "expected": "$200.15",
+      "observed": "$200.15",
+      "pass": true
+    },
+    {
+      "name": "the saved shift is lit up in the list",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "the first save made the day’s backup, holding that shift",
+      "expected": 1,
+      "observed": 1,
+      "pass": true
+    },
+    {
+      "name": "after midnight the day defaults to last night",
+      "expected": "Tue 10 Nov",
+      "observed": "Tue 10 Nov",
+      "pass": true
+    },
+    {
+      "name": "break longer than the shift is refused",
+      "expected": "The break is as long as the whole shift.",
+      "observed": "The break is as long as the whole shift.",
+      "pass": true
+    },
+    {
+      "name": "% of sales rule without sales is refused",
+      "expected": "Enter your sales so the tip-out can be worked out.",
+      "observed": "Enter your sales so the tip-out can be worked out.",
+      "pass": true
+    },
+    {
+      "name": "overnight shift is explained",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "s2 saved with Tuesday date",
+      "expected": "$201.04",
+      "observed": "$201.04",
+      "pass": true
+    },
+    {
+      "name": "only the newest save is lit",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "17 hours gets a warning",
+      "expected": "That’s a long shift. Is the time right?",
+      "observed": "That’s a long shift. Is the time right?",
+      "pass": true
+    },
+    {
+      "name": "+ and − move the hours a quarter at a time",
+      "expected": "5.75 then 5.5",
+      "observed": "5.75 then 5.5",
+      "pass": true
+    },
+    {
+      "name": "s3 rule tip-out",
+      "expected": "Tip-out $18.30",
+      "observed": "Tip-out $18.30",
+      "pass": true
+    },
+    {
+      "name": "s3 take-home with changed tip-out",
+      "expected": "$65.72",
+      "observed": "$65.72",
+      "pass": true
+    },
+    {
+      "name": "s3 row",
+      "expected": "$65.72",
+      "observed": "$65.72",
+      "pass": true
+    },
+    {
+      "name": "Bartender role starts with a usual tip-out",
+      "expected": "Tip-out 10% of tips",
+      "observed": "Tip-out 10% of tips",
+      "pass": true
+    },
+    {
+      "name": "a second job with the same name is refused",
+      "expected": "You already have a job with that name.",
+      "observed": "You already have a job with that name.",
+      "pass": true
+    },
+    {
+      "name": "the reason sits right above Save, on screen",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "new shift picks the last job used",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "hours mode remembered (Total)",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "best hourly rate is celebrated",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "s4 row",
+      "expected": "$462.50",
+      "observed": "$462.50",
+      "pass": true
+    },
+    {
+      "name": "this week on the Shifts tab",
+      "expected": "$929.41",
+      "observed": "$929.41",
+      "pass": true
+    },
+    {
+      "name": "all jobs: the Settings pay period (weekly)",
+      "expected": "Weekly pay 9 Nov to 15 Nov: $929.41",
+      "observed": "Weekly pay 9 Nov to 15 Nov: $929.41",
+      "pass": true
+    },
+    {
+      "name": "Luna picked: its own every-2-weeks pay period",
+      "expected": "Every 2 weeks pay 9 Nov to 22 Nov: $466.91",
+      "observed": "Every 2 weeks pay 9 Nov to 22 Nov: $466.91",
+      "pass": true
+    },
+    {
+      "name": "edit shows saved card amount",
+      "expected": "141.50",
+      "observed": "141.50",
+      "pass": true
+    },
+    {
+      "name": "s1 after fixing card tips",
+      "expected": "$210.15",
+      "observed": "$210.15",
+      "pass": true
+    },
+    {
+      "name": "Back with changes asks first",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "Keep editing stays on the shift",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "Discard leaves s2 as it was",
+      "expected": "$201.04",
+      "observed": "$201.04",
+      "pass": true
+    },
+    {
+      "name": "Undo brings the deleted shift back intact",
+      "expected": "$65.72",
+      "observed": "$65.72",
+      "pass": true
+    },
+    {
+      "name": "draft brings back the start time",
+      "expected": "17:00",
+      "observed": "17:00",
+      "pass": true
+    },
+    {
+      "name": "draft brings back the cash",
+      "expected": "50",
+      "observed": "50",
+      "pass": true
+    },
+    {
+      "name": "discarded draft is gone",
+      "expected": null,
+      "observed": null,
+      "pass": true
+    },
+    {
+      "name": "one backup on each day with a save or a launch, never two",
+      "expected": "20261109 20261111 20261113 20261114 20261115",
+      "observed": "20261109 20261111 20261113 20261114 20261115",
+      "pass": true
+    },
+    {
+      "name": "s5 row",
+      "expected": "$182.78",
+      "observed": "$182.78",
+      "pass": true
+    },
+    {
+      "name": "job stays Luna after a Luna shift",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "Yesterday chip sets Friday",
+      "expected": "Fri 20 Nov",
+      "observed": "Fri 20 Nov",
+      "pass": true
+    },
+    {
+      "name": "s6 row",
+      "expected": "$267.78",
+      "observed": "$267.78",
+      "pass": true
+    },
+    {
+      "name": "this week take-home",
+      "expected": "$450.56",
+      "observed": "$450.56",
+      "pass": true
+    },
+    {
+      "name": "this week hourly",
+      "expected": "$37.55/h",
+      "observed": "$37.55/h",
+      "pass": true
+    },
+    {
+      "name": "this week hours",
+      "expected": "12h",
+      "observed": "12h",
+      "pass": true
+    },
+    {
+      "name": "last week title",
+      "expected": "9 Nov 2026 to 15 Nov 2026",
+      "observed": "9 Nov 2026 to 15 Nov 2026",
+      "pass": true
+    },
+    {
+      "name": "last week take-home",
+      "expected": "$939.41",
+      "observed": "$939.41",
+      "pass": true
+    },
+    {
+      "name": "last week hourly",
+      "expected": "$36.48/h",
+      "observed": "$36.48/h",
+      "pass": true
+    },
+    {
+      "name": "last week hours",
+      "expected": "25h 45m",
+      "observed": "25h 45m",
+      "pass": true
+    },
+    {
+      "name": "last week shifts",
+      "expected": "4",
+      "observed": "4",
+      "pass": true
+    },
+    {
+      "name": "last week tipped out",
+      "expected": "− $76.60",
+      "observed": "− $76.60",
+      "pass": true
+    },
+    {
+      "name": "last week cash",
+      "expected": "$476.00",
+      "observed": "$476.00",
+      "pass": true
+    },
+    {
+      "name": "last week card",
+      "expected": "$426.50",
+      "observed": "$426.50",
+      "pass": true
+    },
+    {
+      "name": "last week tip-in",
+      "expected": "$40.00",
+      "observed": "$40.00",
+      "pass": true
+    },
+    {
+      "name": "last week wages",
+      "expected": "$73.51",
+      "observed": "$73.51",
+      "pass": true
+    },
+    {
+      "name": "last week tax set-aside 15%",
+      "expected": "$140.91",
+      "observed": "$140.91",
+      "pass": true
+    },
+    {
+      "name": "tapping a day’s bar names it",
+      "expected": "Fri 13 Nov",
+      "observed": "Fri 13 Nov",
+      "pass": true
+    },
+    {
+      "name": "and shows its numbers",
+      "expected": "$528.22 take-home · 12h · $44.02/h · 2 shifts",
+      "observed": "$528.22 take-home · 12h · $44.02/h · 2 shifts",
+      "pass": true
+    },
+    {
+      "name": "bar detail text is readable on its card (contrast at least 4.5)",
+      "expected": true,
+      "observed": true,
+      "pass": true,
+      "why": "contrast 7.5:1"
+    },
+    {
+      "name": "tapping it again closes it",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "name": "month title",
+      "expected": "November 2026",
+      "observed": "November 2026",
+      "pass": true
+    },
+    {
+      "name": "November take-home",
+      "expected": "$1,389.97",
+      "observed": "$1,389.97",
+      "pass": true
+    },
+    {
+      "name": "November hourly",
+      "expected": "$36.82/h",
+      "observed": "$36.82/h",
+      "pass": true
+    },
+    {
+      "name": "November hours",
+      "expected": "37h 45m",
+      "observed": "37h 45m",
+      "pass": true
+    },
+    {
+      "name": "November tax set-aside",
+      "expected": "$208.50",
+      "observed": "$208.50",
+      "pass": true
+    },
+    {
+      "name": "a month’s week bar",
+      "expected": "9 Nov to 15 Nov: $939.41 take-home · 25h 45m · $36.48/h · 4 shifts",
+      "observed": "9 Nov to 15 Nov: $939.41 take-home · 25h 45m · $36.48/h · 4 shifts",
+      "pass": true
+    },
+    {
+      "name": "best night",
+      "expected": "Fridays pay best",
+      "observed": "Fridays pay best",
+      "pass": true
+    },
+    {
+      "name": "best night detail",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "Luna hourly in November",
+      "expected": "$29.68/h",
+      "observed": "$29.68/h",
+      "pass": true
+    },
+    {
+      "name": "Dock hourly in November",
+      "expected": "$71.15/h",
+      "observed": "$71.15/h",
+      "pass": true
+    },
+    {
+      "name": "CSV has header, 6 shifts and a total",
+      "expected": 8,
+      "observed": 8,
+      "pass": true
+    },
+    {
+      "name": "CSV total take-home",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "CSV marks the changed tip-out",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "Back on Stats goes to Shifts",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "Luna tile: this month’s take-home",
+      "expected": "$927.47",
+      "observed": "$927.47",
+      "pass": true
+    },
+    {
+      "name": "Dock tile: this month’s take-home",
+      "expected": "$462.50",
+      "observed": "$462.50",
+      "pass": true
+    },
+    {
+      "name": "Luna tile says how it pays",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "archived job still counts in November",
+      "expected": "$1,389.97",
+      "observed": "$1,389.97",
+      "pass": true
+    },
+    {
+      "name": "About names the version and the maker",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "last backup is the daily one from today",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "never saved off the phone yet",
+      "expected": "Never saved off this phone",
+      "observed": "Never saved off this phone",
+      "pass": true
+    },
+    {
+      "name": "storage full: the backup says so",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "storage full: no half-written file left",
+      "expected": [
+        "tips-auto-20261109-234000.json",
+        "tips-auto-20261111-013000.json",
+        "tips-auto-20261113-223000.json",
+        "tips-auto-20261114-031000.json",
+        "tips-auto-20261115-120000.json",
+        "tips-auto-20261116-230000.json",
+        "tips-auto-20261121-110000.json",
+        "tips-auto-20261122-100000.json"
+      ],
+      "observed": [
+        "tips-auto-20261109-234000.json",
+        "tips-auto-20261111-013000.json",
+        "tips-auto-20261113-223000.json",
+        "tips-auto-20261114-031000.json",
+        "tips-auto-20261115-120000.json",
+        "tips-auto-20261116-230000.json",
+        "tips-auto-20261121-110000.json",
+        "tips-auto-20261122-100000.json"
+      ],
+      "pass": true
+    },
+    {
+      "name": "storage full: nothing was shared",
+      "expected": 2,
+      "observed": 2,
+      "pass": true
+    },
+    {
+      "name": "off-phone save is shown",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "a spreadsheet is not a backup",
+      "expected": "This isn’t a Tipwell backup file.",
+      "observed": "This isn’t a Tipwell backup file.",
+      "pass": true
+    },
+    {
+      "name": "a cut-off download is refused",
+      "expected": "This isn’t a Tipwell backup file.",
+      "observed": "This isn’t a Tipwell backup file.",
+      "pass": true
+    },
+    {
+      "name": "an edited amount fails the checksum",
+      "expected": "This backup file was changed or is incomplete, so it can’t be trusted.",
+      "observed": "This backup file was changed or is incomplete, so it can’t be trusted.",
+      "pass": true
+    },
+    {
+      "name": "a backup from a newer version is refused",
+      "expected": "This backup was made by a newer version. Update the app to restore it.",
+      "observed": "This backup was made by a newer version. Update the app to restore it.",
+      "pass": true
+    },
+    {
+      "name": "refused files changed nothing",
+      "expected": 6,
+      "observed": 6,
+      "pass": true
+    },
+    {
+      "name": "storage full: a restore changes nothing",
+      "expected": 6,
+      "observed": 6,
+      "pass": true
+    },
+    {
+      "name": "preview of the 15 Nov backup",
+      "expected": "4 shifts and 2 jobs, 9 Nov 2026 to 13 Nov 2026",
+      "observed": "4 shifts and 2 jobs, 9 Nov 2026 to 13 Nov 2026",
+      "pass": true
+    },
+    {
+      "name": "restore replaced the data",
+      "expected": 4,
+      "observed": 4,
+      "pass": true
+    },
+    {
+      "name": "the safety copy holds what was replaced",
+      "expected": "6 shifts and 2 jobs, 9 Nov 2026 to 20 Nov 2026",
+      "observed": "6 shifts and 2 jobs, 9 Nov 2026 to 20 Nov 2026",
+      "pass": true
+    },
+    {
+      "name": "each restore kept a safety copy",
+      "expected": 2,
+      "observed": 2,
+      "pass": true
+    },
+    {
+      "name": "undoing the restore brings all 6 shifts back",
+      "expected": 6,
+      "observed": 6,
+      "pass": true
+    },
+    {
+      "name": "edited s1 survived both restores",
+      "expected": "$210.15",
+      "observed": "$210.15",
+      "pass": true
+    },
+    {
+      "name": "new phone preview",
+      "expected": "6 shifts and 2 jobs, 9 Nov 2026 to 20 Nov 2026",
+      "observed": "6 shifts and 2 jobs, 9 Nov 2026 to 20 Nov 2026",
+      "pass": true
+    },
+    {
+      "name": "new phone has every shift",
+      "expected": "$267.78",
+      "observed": "$267.78",
+      "pass": true
+    },
+    {
+      "name": "new phone November take-home",
+      "expected": "$1,389.97",
+      "observed": "$1,389.97",
+      "pass": true
+    },
+    {
+      "name": "archived job is still archived",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "Settings switches the app to dark",
+      "expected": "Brightness.dark",
+      "observed": "Brightness.dark",
+      "pass": true
+    },
+    {
+      "name": "dark: shifts still all there",
+      "expected": "$267.78",
+      "observed": "$267.78",
+      "pass": true
+    },
+    {
+      "name": "reopened: still dark",
+      "expected": "Brightness.dark",
+      "observed": "Brightness.dark",
+      "pass": true
+    },
+    {
+      "name": "damaged data opens the repair screen",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "no daily backup is made of damaged data",
+      "expected": 0,
+      "observed": 0,
+      "pass": true
+    },
+    {
+      "name": "Export what’s readable: header, 7 shifts (6 + the orphan), total",
+      "expected": 9,
+      "observed": 9,
+      "pass": true
+    },
+    {
+      "name": "Export what’s readable changed nothing",
+      "expected": 7,
+      "observed": 7,
+      "pass": true
+    },
+    {
+      "name": "repaired: orphan gone, 6 shifts left",
+      "expected": 6,
+      "observed": 6,
+      "pass": true
+    },
+    {
+      "name": "health check is clean after repair",
+      "expected": [],
+      "observed": [],
+      "pass": true
+    }
+  ]
+}

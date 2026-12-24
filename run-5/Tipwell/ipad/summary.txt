@@ -1,0 +1,4 @@
+Device: gate-ipad (gate-ipad (99E1F865-7B35-45CE-A760-94AF7EA31753) (Booted) )
+PASS launch twice on its own
+PASS app_e2e_test (669s)
+  app_e2e_test app_e2e_test/result.json: 121/121 checks passed
