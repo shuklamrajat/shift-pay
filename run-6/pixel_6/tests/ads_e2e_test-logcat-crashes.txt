@@ -1,0 +1,4 @@
+12-24 17:30:48.264   556   579 W ActivityManager: Slow operation: 64ms so far, now at startProcess: done creating new process record
+12-24 17:30:48.264   556   579 W ActivityManager: Slow operation: 64ms so far, now at startProcess: stepping in to startProcess
+12-24 17:30:48.264   556   579 W ActivityManager: Slow operation: 64ms so far, now at startProcess: done starting proc!
+12-24 17:30:48.466   556   589 W ActivityManager: Slow operation: 202ms so far, now at startProcess: done updating pids map
