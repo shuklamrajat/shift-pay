@@ -1,0 +1,14 @@
+12-24 21:36:13.593  5342  5354 E AndroidRuntime: FATAL EXCEPTION: UiAutomation
+12-24 21:39:26.510   556   579 W ActivityManager: Slow operation: 53ms so far, now at startProcess: done creating new process record
+12-24 21:39:26.510   556   579 W ActivityManager: Slow operation: 53ms so far, now at startProcess: stepping in to startProcess
+12-24 21:39:26.511   556   579 W ActivityManager: Slow operation: 54ms so far, now at startProcess: done starting proc!
+12-24 21:40:01.584   556   589 W ActivityManager: Slow operation: 62ms so far, now at startProcess: returned from zygote!
+12-24 21:40:01.589   556   589 W ActivityManager: Slow operation: 67ms so far, now at startProcess: done updating battery stats
+12-24 21:40:01.590   556   589 W ActivityManager: Slow operation: 68ms so far, now at startProcess: building log message
+12-24 21:40:01.590   556   589 W ActivityManager: Slow operation: 68ms so far, now at startProcess: starting to update pids map
+12-24 21:40:01.592   556   589 W ActivityManager: Slow operation: 71ms so far, now at startProcess: done updating pids map
+12-24 21:41:01.711   556   589 W ActivityManager: Slow operation: 127ms so far, now at startProcess: returned from zygote!
+12-24 21:41:01.711   556   589 W ActivityManager: Slow operation: 127ms so far, now at startProcess: done updating battery stats
+12-24 21:41:01.711   556   589 W ActivityManager: Slow operation: 127ms so far, now at startProcess: building log message
+12-24 21:41:01.711   556   589 W ActivityManager: Slow operation: 127ms so far, now at startProcess: starting to update pids map
+12-24 21:41:01.711   556   589 W ActivityManager: Slow operation: 127ms so far, now at startProcess: done updating pids map
