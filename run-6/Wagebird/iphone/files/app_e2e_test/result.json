@@ -1,0 +1,359 @@
+{
+  "scenario": "hours_tracker: two weeks, split/overnight/DST shifts, two jobs",
+  "timeZone": "EST",
+  "inputs": {
+    "warehouse_shifts": [
+      "2026-10-31 22:00-06:00 break 0m",
+      "2026-11-02 06:00-10:00 break 0m",
+      "2026-11-02 2:00 pm-7:00 pm break 0m",
+      "2026-11-03 22:00-07:00 break 30m",
+      "2026-11-04 18:00-23:00 break 0m",
+      "2026-11-05 07:00-20:30 break 0m",
+      "2026-11-06 08:00-18:00 break 60m",
+      "2026-11-07 09:00-15:00 break 0m",
+      "2026-11-08 23:00-03:00 break 0m",
+      "2026-11-09 08:00-12:00 break 0m"
+    ],
+    "confetti_over_job_form_when_tapped": true,
+    "last_clock_out_epoch_s": 1794334500
+  },
+  "files": [
+    "timesheet.csv",
+    "timesheet.pdf"
+  ],
+  "passed": true,
+  "checks": [
+    {
+      "name": "saved shift 2026-10-31 22:00",
+      "expected": null,
+      "observed": null,
+      "pass": true
+    },
+    {
+      "name": "saved shift 2026-11-02 06:00",
+      "expected": null,
+      "observed": null,
+      "pass": true
+    },
+    {
+      "name": "saved shift 2026-11-02 2:00 pm",
+      "expected": null,
+      "observed": null,
+      "pass": true
+    },
+    {
+      "name": "saved shift 2026-11-03 22:00",
+      "expected": null,
+      "observed": null,
+      "pass": true
+    },
+    {
+      "name": "saved shift 2026-11-04 18:00",
+      "expected": null,
+      "observed": null,
+      "pass": true
+    },
+    {
+      "name": "saved shift 2026-11-05 07:00",
+      "expected": null,
+      "observed": null,
+      "pass": true
+    },
+    {
+      "name": "saved shift 2026-11-06 08:00",
+      "expected": null,
+      "observed": null,
+      "pass": true
+    },
+    {
+      "name": "saved shift 2026-11-07 09:00",
+      "expected": null,
+      "observed": null,
+      "pass": true
+    },
+    {
+      "name": "saved shift 2026-11-08 23:00",
+      "expected": null,
+      "observed": null,
+      "pass": true
+    },
+    {
+      "name": "saved shift 2026-11-09 08:00",
+      "expected": null,
+      "observed": null,
+      "pass": true
+    },
+    {
+      "name": "overlapping Thu 19:00-21:00 refused",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "Back on the unsaved shift asks to discard",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "Keep editing stays on the form with the typed start time",
+      "expected": "19:00",
+      "observed": "19:00",
+      "pass": true
+    },
+    {
+      "name": "Discard leaves the form",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "overlap not stored (shift count)",
+      "expected": 10,
+      "observed": 10,
+      "pass": true
+    },
+    {
+      "name": "Friday end edited to 17:00",
+      "expected": "2026-11-06 17:00:00.000",
+      "observed": "2026-11-06 17:00:00.000",
+      "pass": true
+    },
+    {
+      "name": "week of 2 Nov pay on Week tab",
+      "expected": "$1,235.00",
+      "observed": "$1,235.00",
+      "pass": true
+    },
+    {
+      "name": "week of 2 Nov double time on Week tab",
+      "expected": "1h 30m",
+      "observed": "1h 30m",
+      "pass": true
+    },
+    {
+      "name": "week of 2 Nov day chart (screen reader)",
+      "expected": "Hours by day. Mon 9h, 1h overtime. Tue 8h 30m, 30m overtime. Wed 5h. Thu 13h 30m, 4h overtime, 1h 30m double time. Fri 8h. Sat 6h, 3h overtime. Sun 4h, 4h overtime.",
+      "observed": "Hours by day. Mon 9h, 1h overtime. Tue 8h 30m, 30m overtime. Wed 5h. Thu 13h 30m, 4h overtime, 1h 30m double time. Fri 8h. Sat 6h, 3h overtime. Sun 4h, 4h overtime.",
+      "pass": true
+    },
+    {
+      "name": "clock banner shows while on the clock",
+      "expected": 1,
+      "observed": 1,
+      "pass": true
+    },
+    {
+      "name": "clock banner shows pay earned so far (none yet at clock in)",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "this week hours after clock out",
+      "expected": "8h 15m",
+      "observed": "8h 15m",
+      "pass": true
+    },
+    {
+      "name": "this week pay after clock out",
+      "expected": "$165.00",
+      "observed": "$165.00",
+      "pass": true
+    },
+    {
+      "name": "this week day chart after clock out",
+      "expected": "Hours by day. Mon 4h. Tue 4h 15m. Wed no shifts. Thu no shifts. Fri no shifts. Sat no shifts. Sun no shifts.",
+      "observed": "Hours by day. Mon 4h. Tue 4h 15m. Wed no shifts. Thu no shifts. Fri no shifts. Sat no shifts. Sun no shifts.",
+      "pass": true
+    },
+    {
+      "name": "no review prompt in the first two days",
+      "expected": 0,
+      "observed": 0,
+      "pass": true
+    },
+    {
+      "name": "paywall shown for a second job",
+      "expected": 1,
+      "observed": 1,
+      "pass": true
+    },
+    {
+      "name": "confetti plays after buying Pro",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "job name field takes a tap while confetti falls",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "confetti cleared once landed",
+      "expected": 0,
+      "observed": 0,
+      "pass": true
+    },
+    {
+      "name": "saved Bar shift",
+      "expected": null,
+      "observed": null,
+      "pass": true
+    },
+    {
+      "name": "Bar pay 26 Oct - 8 Nov",
+      "expected": "$52.50",
+      "observed": "$52.50",
+      "pass": true
+    },
+    {
+      "name": "Bar overtime hours",
+      "expected": "0.00 h",
+      "observed": "0.00 h",
+      "pass": true
+    },
+    {
+      "name": "Warehouse total pay",
+      "expected": "$1,425.00",
+      "observed": "$1,425.00",
+      "pass": true
+    },
+    {
+      "name": "Warehouse regular hours",
+      "expected": "48.00 h",
+      "observed": "48.00 h",
+      "pass": true
+    },
+    {
+      "name": "Warehouse overtime hours",
+      "expected": "13.50 h",
+      "observed": "13.50 h",
+      "pass": true
+    },
+    {
+      "name": "Warehouse double time hours",
+      "expected": "1.50 h",
+      "observed": "1.50 h",
+      "pass": true
+    },
+    {
+      "name": "Warehouse hours and shift count",
+      "expected": "63h over 9 shifts",
+      "observed": "63h over 9 shifts",
+      "pass": true
+    },
+    {
+      "name": "Warehouse pay split bar (screen reader)",
+      "expected": "Pay split. Regular $960.00, overtime $405.00, double time $60.00.",
+      "observed": "Pay split. Regular $960.00, overtime $405.00, double time $60.00.",
+      "pass": true
+    },
+    {
+      "name": "two files handed to the share sheet",
+      "expected": 2,
+      "observed": 2,
+      "pass": true
+    },
+    {
+      "name": "review requested exactly once",
+      "expected": 1,
+      "observed": 1,
+      "pass": true
+    },
+    {
+      "name": "CSV shift rows",
+      "expected": 9,
+      "observed": 9,
+      "pass": true
+    },
+    {
+      "name": "CSV total pay row",
+      "expected": "Total pay,1425.00",
+      "observed": "Total pay,1425.00",
+      "pass": true
+    },
+    {
+      "name": "CSV DST night worked hours",
+      "expected": "9.00",
+      "observed": "9.00",
+      "pass": true
+    },
+    {
+      "name": "CSV Sunday overnight row (workday, end, OT h)",
+      "expected": [
+        "2026-11-08",
+        "2026-11-09 03:00",
+        "4.00"
+      ],
+      "observed": [
+        "2026-11-08",
+        "2026-11-09 03:00",
+        "4.00"
+      ],
+      "pass": true
+    },
+    {
+      "name": "CSV Bar shift not in Warehouse file",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "name": "motion on: week chart still growing on first frame",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "name": "motion on: hours roll up on first frame",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "reduce motion: week chart already at rest on first frame",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "reduce motion: hours shown without rolling",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "name": "Settings switches the app to dark",
+      "expected": "Brightness.dark",
+      "observed": "Brightness.dark",
+      "pass": true
+    },
+    {
+      "name": "reopened: no onboarding again",
+      "expected": 0,
+      "observed": 0,
+      "pass": true
+    },
+    {
+      "name": "reopened: still dark",
+      "expected": "Brightness.dark",
+      "observed": "Brightness.dark",
+      "pass": true
+    },
+    {
+      "name": "reopened: this week hours kept",
+      "expected": "8h 15m",
+      "observed": "8h 15m",
+      "pass": true
+    },
+    {
+      "name": "reopened: two jobs kept (switcher shown)",
+      "expected": 1,
+      "observed": 1,
+      "pass": true
+    }
+  ]
+}

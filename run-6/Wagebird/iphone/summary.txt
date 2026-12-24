@@ -1,0 +1,31 @@
+Device: gate-iphone (gate-iphone (6E120DC3-255B-4309-B688-06BD0F5AB214) (Booted) )
+FAIL launch: the app was not running after launch, or iOS wrote a crash report
+FAIL ads_e2e_test (387s):
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: empty
+  Actual: [
+#4      main.<anonymous closure> (file:///Users/runner/work/shift-pay/shift-pay/apps/hours_tracker/integration_test/ads_e2e_test.dart:272:5)
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: empty
+  Actual: [
+#4      main.<anonymous closure> (file:///Users/runner/work/shift-pay/shift-pay/apps/hours_tracker/integration_test/ads_e2e_test.dart:308:5)
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+  ads_e2e_test ads_e2e_test/outside_eea/result.json: 4/5 checks passed
+  ads_e2e_test ads_e2e_test/eea/result.json: 25/27 checks passed
+PASS app_e2e_test (344s)
+  app_e2e_test app_e2e_test/result.json: 54/54 checks passed
+PASS backup_e2e_test (175s)
+  backup_e2e_test backup_e2e_test/backup/result.json: 21/21 checks passed
+PASS free_build_e2e_test (170s)
+  free_build_e2e_test free_build_e2e_test/result.json: 15/15 checks passed
+PASS screens_ios_test (120s)
+  screens_ios_test screens_ios_test/screens/result.json: 8/8 checks passed
+PASS share_sheet_ios_test (141s)
+  share_sheet_ios_test share_sheet_ios_test/share/result.json: 3/3 checks passed
+PASS tour_e2e_test (129s)
+  tour_e2e_test tour_e2e_test/tour/result.json: 52/52 checks passed
