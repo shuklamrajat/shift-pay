@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:app_core/app_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -129,7 +131,19 @@ class ClockBanner extends ConsumerWidget {
             'On the clock since ${clock(open.start, use24h: use24)}',
             style: const TextStyle(fontWeight: FontWeight.w700),
           ),
-          subtitle: Text(openJob?.name ?? '', style: TextStyle(color: brand.onBrand.withValues(alpha: 0.8))),
+          subtitle: Row(
+            children: [
+              Flexible(
+                child: Text(
+                  openJob?.name ?? '',
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(color: brand.onBrand.withValues(alpha: 0.8)),
+                ),
+              ),
+              Text(' · ', style: TextStyle(color: brand.onBrand.withValues(alpha: 0.8))),
+              _EarnedSoFar(start: open.start, rateCents: open.rateCents, color: brand.onBrand),
+            ],
+          ),
           onTap: openJob == null
               ? null
               : () => Navigator.push(
@@ -170,6 +184,72 @@ class ClockBanner extends ConsumerWidget {
             final r = await ref.read(repositoryProvider).clockIn(job, ref.read(clockProvider)());
             if (!r.ok && context.mounted) showSnack(context, r.error!);
           },
+        ),
+      ),
+    );
+  }
+}
+
+/// Pay earned so far on the open shift, at the shift's own rate (overtime
+/// is worked out once the shift ends). It ticks up every second while motion
+/// is on, each new cent rolling in; with motion off it shows the figure as of
+/// the last rebuild.
+class _EarnedSoFar extends ConsumerStatefulWidget {
+  const _EarnedSoFar({required this.start, required this.rateCents, required this.color});
+  final DateTime start;
+  final int rateCents;
+  final Color color;
+
+  @override
+  ConsumerState<_EarnedSoFar> createState() => _EarnedSoFarState();
+}
+
+class _EarnedSoFarState extends ConsumerState<_EarnedSoFar> {
+  Timer? _tick;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _tick?.cancel();
+    _tick = Motion.ambient && !Motion.reduced(context)
+        ? Timer.periodic(const Duration(seconds: 1), (_) => setState(() {}))
+        : null;
+  }
+
+  @override
+  void dispose() {
+    _tick?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final now = ref.read(clockProvider)();
+    final secs = now.difference(widget.start).inSeconds.clamp(0, 1 << 31);
+    final cents = (secs * widget.rateCents / 3600).floor();
+    final text = Money.format(cents, currency: ref.watch(coreSettingsProvider).currency);
+    return Semantics(
+      label: '$text earned so far',
+      excludeSemantics: true,
+      child: AnimatedSwitcher(
+        duration: Motion.of(context, 260),
+        transitionBuilder: (child, a) => ClipRect(
+          child: SlideTransition(
+            position: Tween(
+              begin: const Offset(0, 0.6),
+              end: Offset.zero,
+            ).animate(CurvedAnimation(parent: a, curve: Curves.easeOutCubic)),
+            child: FadeTransition(opacity: a, child: child),
+          ),
+        ),
+        child: Text(
+          '$text so far',
+          key: ValueKey(text),
+          style: TextStyle(
+            color: widget.color,
+            fontWeight: FontWeight.w800,
+            fontFeatures: const [FontFeature.tabularFigures()],
+          ),
         ),
       ),
     );

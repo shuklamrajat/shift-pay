@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../ads/ads.dart';
+import '../backup/core_backup_screen.dart';
 import '../entitlements/entitlements.dart';
 import '../entitlements/paywall.dart';
 import '../tour/tour.dart';
@@ -45,6 +46,7 @@ class CoreSettingsScreen extends ConsumerWidget {
           const Divider(),
           ...appSection,
           if (appSection.isNotEmpty) const Divider(),
+          const CoreBackupTile(),
           ListTile(
             leading: const Icon(Icons.payments_outlined),
             title: const Text('Currency'),

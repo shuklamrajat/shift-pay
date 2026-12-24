@@ -9,7 +9,7 @@ field, so they are worked into the title, short and full description.
 |---|---|---|
 | App name (30) | Wagebird: Hours & Pay Tracker | 29 |
 | Short description (80) | Hours tracker, overtime calculator & timesheet. Log shifts and see your pay. | 76 |
-| Full description (4000) | below | 3835 |
+| Full description (4000) | below | 3938 |
 | Category | Business (Play) / Business (App Store) | |
 | Contains ads | Yes: one AdMob banner on the main screen (paid Pro will remove it) | |
 | In-app purchases | Yes: Pro $19.99/year with 7-day free trial, or $39.99 once | |
@@ -84,6 +84,7 @@ Wagebird is designed to feel good to use: a little bird that keeps your timeshee
 • No account and no sign-up
 • One small banner ad; nothing you enter is ever used for ads
 • Your shifts are stored on your phone and never uploaded by us
+• Back up every job and shift to a file you keep (Drive, Files or email) and restore it on a new phone
 • Exports only go where you choose to send them
 
 ❓ GOOD TO KNOW
@@ -106,5 +107,5 @@ Questions or ideas? We read every message, and the best ideas end up in the app.
 ## What's new
 
 ```text
-First release: one-tap clock in and out, daily and weekly overtime, double time, pay totals for any dates, a dark mode, and PDF and CSV timesheets with Pro.
+New: back up everything to a file you keep and restore it on a new phone, see what you've earned so far while on the clock, and no more lost edits when you tap Back.
 ```

@@ -13,6 +13,25 @@ final hoursDbProvider = Provider<HoursDb>((ref) {
   return db;
 });
 
+/// The version name in pubspec.yaml, written into backups and shown under About.
+const hoursAppVersion = '0.1.0';
+
+/// Backup and restore of every job and shift (Settings > Backup and restore).
+final hoursBackupProvider = Provider<CoreBackup>(
+  (ref) => CoreBackup(
+    db: ref.watch(hoursDbProvider),
+    app: 'wagebird',
+    appName: 'Wagebird',
+    appVersion: hoursAppVersion,
+    labels: const {'jobs': 'jobs', 'shifts': 'shifts'},
+    dir: ref.watch(coreBackupDirProvider),
+    clock: ref.watch(clockProvider),
+  ),
+);
+
+/// Puts [hoursBackupProvider] behind the shared Settings row.
+final hoursBackupOverride = coreBackupProvider.overrideWith((ref) => ref.watch(hoursBackupProvider));
+
 final repositoryProvider = Provider<HoursRepository>((ref) => HoursRepository(ref.watch(hoursDbProvider)));
 
 PayRules rulesFor(Job j) => PayRules(

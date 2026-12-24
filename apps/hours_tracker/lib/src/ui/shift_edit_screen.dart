@@ -21,6 +21,10 @@ class _ShiftEditScreenState extends ConsumerState<ShiftEditScreen> {
   late final TextEditingController _date, _start, _end, _break, _rate, _note;
   String? _error;
   bool _saving = false;
+  late final String _opened;
+
+  String _snap() => formSnapshot([_date, _start, _end, _break, _rate, _note]);
+  bool get _dirty => _snap() != _opened;
 
   @override
   void initState() {
@@ -33,9 +37,12 @@ class _ShiftEditScreenState extends ConsumerState<ShiftEditScreen> {
     _break = TextEditingController(text: '${s?.unpaidBreakMin ?? 0}');
     _rate = TextEditingController(text: Money.plain(s?.rateCents ?? widget.job.rateCents));
     _note = TextEditingController(text: s?.note ?? '');
-    for (final c in [_date, _start, _end, _break]) {
+    // Every field rebuilds the screen: the hint uses the times, and Back
+    // asks before throwing away any edit.
+    for (final c in [_date, _start, _end, _break, _rate, _note]) {
       c.addListener(() => setState(() {}));
     }
+    _opened = _snap();
   }
 
   @override
@@ -111,93 +118,103 @@ class _ShiftEditScreenState extends ConsumerState<ShiftEditScreen> {
       final nextDay = dateOnly(t.$2!) != dateOnly(t.$1);
       hint = '${nextDay ? 'Ends the next day · ' : ''}${hm(span < 0 ? 0 : span)} worked';
     }
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(widget.shift == null ? 'Add shift' : 'Edit shift'),
-        // Why Save was refused (an overlapping shift, say). Pinned here: as the
-        // form's last line it sat under the keyboard on the Fold unfolded.
-        bottom: _error == null
-            ? null
-            : PreferredSize(
-                preferredSize: const Size.fromHeight(48),
-                child: Container(
-                  width: double.infinity,
-                  color: Theme.of(context).colorScheme.errorContainer,
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                  child: Text(
-                    _error!,
-                    key: const Key('shift-error'),
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(color: Theme.of(context).colorScheme.onErrorContainer),
+    return LeaveGuard(
+      dirty: _dirty && !_saving,
+      title: widget.shift == null ? 'Discard this shift?' : 'Discard changes?',
+      body: widget.shift == null ? 'It hasn’t been saved.' : 'Your edits to this shift won’t be saved.',
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(widget.shift == null ? 'Add shift' : 'Edit shift'),
+          // Why Save was refused (an overlapping shift, say). Pinned here: as the
+          // form's last line it sat under the keyboard on the Fold unfolded.
+          bottom: _error == null
+              ? null
+              : PreferredSize(
+                  preferredSize: const Size.fromHeight(48),
+                  child: Container(
+                    width: double.infinity,
+                    color: Theme.of(context).colorScheme.errorContainer,
+                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                    child: Text(
+                      _error!,
+                      key: const Key('shift-error'),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(color: Theme.of(context).colorScheme.onErrorContainer),
+                    ),
                   ),
                 ),
+          actions: [
+            TextButton(key: const Key('save-shift'), onPressed: _saving ? null : _save, child: const Text('Save')),
+            if (widget.shift != null)
+              IconButton(
+                key: const Key('delete-shift'),
+                tooltip: 'Delete shift',
+                icon: const Icon(Icons.delete_outline),
+                onPressed: _delete,
               ),
-        actions: [
-          TextButton(key: const Key('save-shift'), onPressed: _saving ? null : _save, child: const Text('Save')),
-          if (widget.shift != null)
-            IconButton(
-              key: const Key('delete-shift'),
-              tooltip: 'Delete shift',
-              icon: const Icon(Icons.delete_outline),
-              onPressed: _delete,
-            ),
-        ],
-      ),
-      body: Form(
-        key: _form,
-        child: ListView(
-          padding: const EdgeInsets.all(16),
-          children: [
-            Text(widget.job.name, style: Theme.of(context).textTheme.titleMedium),
-            const SizedBox(height: 12),
-            DateField(controller: _date, label: 'Date the shift starts', fieldKey: const Key('shift-date')),
-            const SizedBox(height: 12),
-            Row(
-              children: [
-                Expanded(
-                  child: TimeField(controller: _start, label: 'Start', fieldKey: const Key('shift-start')),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: TimeField(controller: _end, label: 'End', fieldKey: const Key('shift-end'), optional: _isOpen),
-                ),
-              ],
-            ),
-            if (hint != null)
-              Padding(
-                padding: const EdgeInsets.only(top: 6),
-                child: Text(hint, key: const Key('shift-hint')),
-              ),
-            const SizedBox(height: 12),
-            TextFormField(
-              key: const Key('shift-break'),
-              controller: _break,
-              keyboardType: TextInputType.number,
-              decoration: const InputDecoration(labelText: 'Unpaid break (minutes)'),
-              validator: (v) => int.tryParse(v?.trim() ?? '') == null ? 'Whole minutes, e.g. 30' : null,
-            ),
-            const SizedBox(height: 12),
-            TextFormField(
-              key: const Key('shift-rate'),
-              controller: _rate,
-              keyboardType: const TextInputType.numberWithOptions(decimal: true),
-              decoration: const InputDecoration(labelText: 'Hourly rate for this shift'),
-              validator: (v) => Money.parse(v ?? '') == null ? 'An amount like 18.50' : null,
-            ),
-            const SizedBox(height: 12),
-            TextFormField(
-              key: const Key('shift-note'),
-              controller: _note,
-              decoration: const InputDecoration(labelText: 'Note (optional)'),
-            ),
-            const SizedBox(height: 20),
-            FilledButton(
-              key: const Key('save-shift-bottom'),
-              onPressed: _saving ? null : _save,
-              child: const Text('Save shift'),
-            ),
           ],
+        ),
+        body: Form(
+          key: _form,
+          child: ListView(
+            padding: const EdgeInsets.all(16),
+            children: [
+              Text(widget.job.name, style: Theme.of(context).textTheme.titleMedium),
+              const SizedBox(height: 12),
+              DateField(controller: _date, label: 'Date the shift starts', fieldKey: const Key('shift-date')),
+              const SizedBox(height: 12),
+              Row(
+                children: [
+                  Expanded(
+                    child: TimeField(controller: _start, label: 'Start', fieldKey: const Key('shift-start')),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: TimeField(
+                      controller: _end,
+                      label: 'End',
+                      fieldKey: const Key('shift-end'),
+                      optional: _isOpen,
+                    ),
+                  ),
+                ],
+              ),
+              if (hint != null)
+                Padding(
+                  padding: const EdgeInsets.only(top: 6),
+                  child: Text(hint, key: const Key('shift-hint')),
+                ),
+              const SizedBox(height: 12),
+              TextFormField(
+                key: const Key('shift-break'),
+                controller: _break,
+                keyboardType: TextInputType.number,
+                decoration: const InputDecoration(labelText: 'Unpaid break (minutes)'),
+                validator: (v) => int.tryParse(v?.trim() ?? '') == null ? 'Whole minutes, e.g. 30' : null,
+              ),
+              const SizedBox(height: 12),
+              TextFormField(
+                key: const Key('shift-rate'),
+                controller: _rate,
+                keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                decoration: const InputDecoration(labelText: 'Hourly rate for this shift'),
+                validator: (v) => Money.parse(v ?? '') == null ? 'An amount like 18.50' : null,
+              ),
+              const SizedBox(height: 12),
+              TextFormField(
+                key: const Key('shift-note'),
+                controller: _note,
+                decoration: const InputDecoration(labelText: 'Note (optional)'),
+              ),
+              const SizedBox(height: 20),
+              FilledButton(
+                key: const Key('save-shift-bottom'),
+                onPressed: _saving ? null : _save,
+                child: const Text('Save shift'),
+              ),
+            ],
+          ),
         ),
       ),
     );

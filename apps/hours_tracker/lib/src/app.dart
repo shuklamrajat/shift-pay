@@ -1,6 +1,7 @@
 import 'package:app_core/app_core.dart';
 import 'package:flutter/material.dart';
 
+import 'data/repository.dart';
 import 'ui/home_screen.dart';
 import 'ui/logo.dart';
 import 'ui/scenes.dart';
@@ -9,6 +10,7 @@ const featureMultipleJobs = 'multiple_jobs';
 const featureExport = 'export';
 
 const hoursConfig = AppConfig(
+  version: hoursAppVersion,
   appName: 'Wagebird',
   tagline: 'Hours and overtime, worked out for you',
   privacyPolicyUrl: 'https://shuklamrajat.github.io/widdle-privacy/wagebird/',

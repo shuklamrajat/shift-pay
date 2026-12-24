@@ -247,8 +247,21 @@ void main() {
       // An overlapping shift must be refused and not saved.
       final overlapErr = await addShift('2026-11-05', '19:00', '21:00');
       log.check('overlapping Thu 19:00-21:00 refused', true, overlapErr?.contains('overlaps') ?? false);
+      // Back from a form with unsaved times asks first. Keep editing stays on
+      // the form with what was typed; Discard then leaves without saving.
       await tester.pageBack();
       await tester.pumpAndSettle();
+      log.check('Back on the unsaved shift asks to discard', true, find.byKey(const Key('discard-dialog')).evaluate().isNotEmpty);
+      await tapKey('keep-editing');
+      log.check(
+        'Keep editing stays on the form with the typed start time',
+        '19:00',
+        tester.widget<TextFormField>(find.byKey(const Key('shift-start'))).controller?.text,
+      );
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      await tapKey('discard');
+      log.check('Discard leaves the form', true, find.byKey(const Key('save-shift')).evaluate().isEmpty);
       final countAfterOverlap = (await db.select(db.shifts).get()).length;
       log.check('overlap not stored (shift count)', 10, countAfterOverlap);
 
@@ -282,6 +295,11 @@ void main() {
         'clock banner shows while on the clock',
         1,
         find.byKey(const Key('clock-banner-open')).evaluate().length,
+      );
+      log.check(
+        'clock banner shows pay earned so far (none yet at clock in)',
+        true,
+        find.text(r'$0.00 so far').evaluate().isNotEmpty,
       );
       clock.now = DateTime(2026, 11, 10, 13, 15, 42);
       await tapKey('clock-out');
