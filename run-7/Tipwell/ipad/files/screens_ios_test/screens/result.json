@@ -1,0 +1,51 @@
+{
+  "scenario": "tip_tracker: main screens at device size",
+  "timeZone": "EST",
+  "inputs": {},
+  "files": [],
+  "passed": true,
+  "checks": [
+    {
+      "name": "welcome: drawn at 2064x2752 with no error",
+      "expected": [],
+      "observed": [],
+      "pass": true
+    },
+    {
+      "name": "job_setup: drawn at 2064x2752 with no error",
+      "expected": [],
+      "observed": [],
+      "pass": true
+    },
+    {
+      "name": "shifts: drawn at 2064x2752 with no error",
+      "expected": [],
+      "observed": [],
+      "pass": true
+    },
+    {
+      "name": "log_shift: drawn at 2064x2752 with no error",
+      "expected": [],
+      "observed": [],
+      "pass": true
+    },
+    {
+      "name": "stats: drawn at 2064x2752 with no error",
+      "expected": [],
+      "observed": [],
+      "pass": true
+    },
+    {
+      "name": "jobs: drawn at 2064x2752 with no error",
+      "expected": [],
+      "observed": [],
+      "pass": true
+    },
+    {
+      "name": "settings: drawn at 2064x2752 with no error",
+      "expected": [],
+      "observed": [],
+      "pass": true
+    }
+  ]
+}
