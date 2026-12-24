@@ -1,0 +1,14 @@
+﻿Timesheet,Warehouse
+Period,2026-11-09 to 2026-11-15
+
+Workday,Start,End,Unpaid break (min),Worked (h),Regular (h),Overtime (h),Double time (h),Rate,Pay,Note
+2026-11-09,2026-11-09 08:00,2026-11-09 12:00,0,4.00,4.00,0.00,0.00,20.00,80.00,
+
+Total hours,4.00
+Regular hours,4.00
+Overtime hours,0.00
+Double time hours,0.00
+Regular pay,80.00
+Overtime pay,0.00
+Double time pay,0.00
+Total pay,80.00
