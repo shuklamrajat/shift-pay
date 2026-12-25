@@ -1,0 +1,1 @@
+25238	0	UIKitApplication:com.studioswiddle.tipwell[21e6][rb-legacy]

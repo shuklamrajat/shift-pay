@@ -1,0 +1,6 @@
+Device: gate-iphone (gate-iphone (06F01DD5-80FF-4C47-ACF0-511C58F034B2) (Booted) )
+PASS launch twice on its own
+PASS app_e2e_test (478s)
+  app_e2e_test app_e2e_test/result.json: 121/121 checks passed
+PASS screens_ios_test (111s)
+  screens_ios_test screens_ios_test/screens/result.json: 7/7 checks passed
