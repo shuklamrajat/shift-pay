@@ -1,0 +1,111 @@
+{
+  "scenario": "hours_tracker: Wagebird as shipped now: every Pro feature free, privacy link",
+  "timeZone": "EST",
+  "inputs": {},
+  "files": [
+    "timesheet.csv"
+  ],
+  "passed": true,
+  "checks": [
+    {
+      "name": "desktop build shows no ad",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "name": "Monday 08:00-12:00 counted this week",
+      "expected": "4h",
+      "observed": "4h",
+      "pass": true
+    },
+    {
+      "name": "second job: no paywall",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "name": "two jobs saved",
+      "expected": [
+        "Warehouse",
+        "Bar"
+      ],
+      "observed": [
+        "Warehouse",
+        "Bar"
+      ],
+      "pass": true
+    },
+    {
+      "name": "export: no paywall",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "name": "timesheet has the Monday shift at $20/h",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "Settings says Pro is free for now",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "tapping the Pro row opens no paywall",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "name": "privacy policy opens this app's own page",
+      "expected": [
+        "https://shuklamrajat.github.io/widdle-privacy/wagebird/"
+      ],
+      "observed": [
+        "https://shuklamrajat.github.io/widdle-privacy/wagebird/"
+      ],
+      "pass": true
+    },
+    {
+      "name": "no error after the link opened",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "name": "no browser: the address is shown instead",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "About row names the app, its version and its maker",
+      "expected": "Wagebird | Hours and overtime, worked out for you\nVersion 0.1.0 · Made by Devs at Widdle Studios",
+      "observed": "Wagebird | Hours and overtime, worked out for you\nVersion 0.1.0 · Made by Devs at Widdle Studios",
+      "pass": true
+    },
+    {
+      "name": "About row shows the drawn logo, not the plain brand dot",
+      "expected": 1,
+      "observed": 1,
+      "pass": true
+    },
+    {
+      "name": "after a restart: still no paywall for another job",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "name": "nothing about Pro was stored on the phone",
+      "expected": [],
+      "observed": [],
+      "pass": true
+    }
+  ]
+}
