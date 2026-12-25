@@ -1,0 +1,19 @@
+12-25 07:20:22.169   564   598 W ActivityManager: Slow operation: 80ms so far, now at startProcess: returned from zygote!
+12-25 07:20:22.174   564   598 W ActivityManager: Slow operation: 84ms so far, now at startProcess: done updating battery stats
+12-25 07:20:22.174   564   598 W ActivityManager: Slow operation: 84ms so far, now at startProcess: building log message
+12-25 07:20:22.174   564   598 W ActivityManager: Slow operation: 84ms so far, now at startProcess: starting to update pids map
+12-25 07:20:22.175   564   598 W ActivityManager: Slow operation: 85ms so far, now at startProcess: done updating pids map
+12-25 07:25:08.309  1076  1221 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 1221 (bt_stack_manage), pid 1076 (droid.bluetooth)
+12-25 07:26:42.623   564   588 W ActivityManager: Slow operation: 75ms so far, now at startProcess: done creating new process record
+12-25 07:26:42.623   564   588 W ActivityManager: Slow operation: 75ms so far, now at startProcess: stepping in to startProcess
+12-25 07:26:42.639   564   588 W ActivityManager: Slow operation: 91ms so far, now at startProcess: done starting proc!
+12-25 07:27:21.039   564   598 W ActivityManager: Slow operation: 109ms so far, now at startProcess: returned from zygote!
+12-25 07:27:21.039   564   598 W ActivityManager: Slow operation: 109ms so far, now at startProcess: done updating battery stats
+12-25 07:27:21.039   564   598 W ActivityManager: Slow operation: 109ms so far, now at startProcess: building log message
+12-25 07:27:21.039   564   598 W ActivityManager: Slow operation: 109ms so far, now at startProcess: starting to update pids map
+12-25 07:27:21.039   564   598 W ActivityManager: Slow operation: 109ms so far, now at startProcess: done updating pids map
+12-25 07:28:21.969   564   598 W ActivityManager: Slow operation: 215ms so far, now at startProcess: returned from zygote!
+12-25 07:28:21.973   564   598 W ActivityManager: Slow operation: 219ms so far, now at startProcess: done updating battery stats
+12-25 07:28:21.973   564   598 W ActivityManager: Slow operation: 219ms so far, now at startProcess: building log message
+12-25 07:28:21.978   564   598 W ActivityManager: Slow operation: 224ms so far, now at startProcess: starting to update pids map
+12-25 07:28:21.982   564   598 W ActivityManager: Slow operation: 229ms so far, now at startProcess: done updating pids map
