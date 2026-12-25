@@ -1,0 +1,10 @@
+Device: pixel_6 API 35, part: tests
+PASS ads_e2e_test (112s)
+PASS app_e2e_test (114s)
+PASS backup_e2e_test (88s)
+PASS free_build_e2e_test (70s)
+PASS screens_ios_test (44s)
+PASS share_sheet_ios_test (43s)
+RETRY tour_e2e_test: the test never started (the emulator's debug link dropped while loading)
+PASS tour_e2e_test (101s)
+RESULT: tests on pixel_6 API 35 passed

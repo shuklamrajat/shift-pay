@@ -1,0 +1,6 @@
+12-25 01:36:34.420   556   589 W ActivityManager: Slow operation: 51ms so far, now at startProcess: done updating pids map
+12-25 01:36:41.078   556   589 W ActivityManager: Slow operation: 98ms so far, now at startProcess: returned from zygote!
+12-25 01:36:41.078   556   589 W ActivityManager: Slow operation: 98ms so far, now at startProcess: done updating battery stats
+12-25 01:36:41.078   556   589 W ActivityManager: Slow operation: 98ms so far, now at startProcess: building log message
+12-25 01:36:41.078   556   589 W ActivityManager: Slow operation: 98ms so far, now at startProcess: starting to update pids map
+12-25 01:36:41.078   556   589 W ActivityManager: Slow operation: 98ms so far, now at startProcess: done updating pids map
