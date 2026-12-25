@@ -1,0 +1,4 @@
+Device: pixel_fold API 35, part: tests
+PASS app_e2e_test (166s)
+PASS screens_ios_test (46s)
+RESULT: tests on pixel_fold API 35 passed
