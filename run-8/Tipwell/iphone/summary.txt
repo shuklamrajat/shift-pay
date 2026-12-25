@@ -1,0 +1,7 @@
+Device: gate-iphone (gate-iphone (1883A717-04C1-4BA0-A5EC-675A85D2F6E8) (Booted) )
+PASS launch twice on its own
+RETRY app_e2e_test: the test never started on the simulator (stuck on the launch screen)
+PASS app_e2e_test (882s)
+  app_e2e_test app_e2e_test/result.json: 121/121 checks passed
+PASS screens_ios_test (134s)
+  screens_ios_test screens_ios_test/screens/result.json: 7/7 checks passed
