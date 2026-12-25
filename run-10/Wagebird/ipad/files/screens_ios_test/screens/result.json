@@ -1,0 +1,57 @@
+{
+  "scenario": "hours_tracker: main screens at device size",
+  "timeZone": "EST",
+  "inputs": {},
+  "files": [],
+  "passed": true,
+  "checks": [
+    {
+      "name": "welcome: drawn at 2064x2752 with no error",
+      "expected": [],
+      "observed": [],
+      "pass": true
+    },
+    {
+      "name": "job_setup: drawn at 2064x2752 with no error",
+      "expected": [],
+      "observed": [],
+      "pass": true
+    },
+    {
+      "name": "week: drawn at 2064x2752 with no error",
+      "expected": [],
+      "observed": [],
+      "pass": true
+    },
+    {
+      "name": "pay: drawn at 2064x2752 with no error",
+      "expected": [],
+      "observed": [],
+      "pass": true
+    },
+    {
+      "name": "jobs: drawn at 2064x2752 with no error",
+      "expected": [],
+      "observed": [],
+      "pass": true
+    },
+    {
+      "name": "on_the_clock: drawn at 2064x2752 with no error",
+      "expected": [],
+      "observed": [],
+      "pass": true
+    },
+    {
+      "name": "settings: drawn at 2064x2752 with no error",
+      "expected": [],
+      "observed": [],
+      "pass": true
+    },
+    {
+      "name": "backup: drawn at 2064x2752 with no error",
+      "expected": [],
+      "observed": [],
+      "pass": true
+    }
+  ]
+}
