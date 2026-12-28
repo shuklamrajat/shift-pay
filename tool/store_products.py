@@ -181,6 +181,9 @@ def apple(bundle, name, out, apply):
             have_trial = {o['relationships']['territory']['data']['id'] for o in
                           all_pages(f'/subscriptions/{sub_id}/introductoryOffers?include=territory&limit=200')}
             plan['countries_priced_now'], plan['countries_with_trial_now'] = len(have_prices), len(have_trial)
+            review_screenshot(call, sub_id, name, plan)
+            state = call('GET', f'/subscriptions/{sub_id}')['data']['attributes'].get('state')
+            plan['apple_state_now'] = state
             if have_prices != have_trial:
                 plan['blockers'].append('Trial missing in: ' + ', '.join(sorted(have_prices - have_trial)))
     else:
@@ -190,6 +193,37 @@ def apple(bundle, name, out, apply):
         plan['actions_on_apply'] = ['create group "%s Pro"' % name, 'create pro_annual ONE_YEAR',
                                     'price $9.99 + equalized', '7-day free trial in every priced country']
     return plan
+
+
+def review_screenshot(call, sub_id, name, plan):
+    """Apple needs one picture of the purchase screen to review the
+    subscription. It comes from store/review-shots/<App>.png, rendered at
+    iPhone size by the app's own end-to-end test."""
+    import hashlib
+    import requests
+    path = os.path.join(HERE, '..', 'store', 'review-shots', f'{name}.png')
+    have = call('GET', f'/subscriptions/{sub_id}/appStoreReviewScreenshot', ok=(200, 404)).get('data')
+    if have:
+        plan['review_screenshot'] = 'already there'
+        return
+    if not os.path.exists(path):
+        plan['blockers'].append(f'No review screenshot at store/review-shots/{name}.png')
+        return
+    data = open(path, 'rb').read()
+    shot = call('POST', '/subscriptionAppStoreReviewScreenshots', {'data': {
+        'type': 'subscriptionAppStoreReviewScreenshots',
+        'attributes': {'fileName': f'{name.lower()}-pro-review.png', 'fileSize': len(data)},
+        'relationships': {'subscription': {'data': {'type': 'subscriptions', 'id': sub_id}}}}})['data']
+    for op in shot['attributes']['uploadOperations']:
+        part = data[op['offset']:op['offset'] + op['length']]
+        r = requests.request(op['method'], op['url'], data=part,
+                             headers={h['name']: h['value'] for h in op['requestHeaders']}, timeout=120)
+        if r.status_code >= 300:
+            raise SystemExit(f'review screenshot upload failed: {r.status_code}')
+    call('PATCH', f"/subscriptionAppStoreReviewScreenshots/{shot['id']}", {'data': {
+        'type': 'subscriptionAppStoreReviewScreenshots', 'id': shot['id'],
+        'attributes': {'uploaded': True, 'sourceFileChecksum': hashlib.md5(data).hexdigest()}}})
+    plan['actions'].append('uploaded the review screenshot')
 
 
 # ---------------------------------------------------------------- Play ----
