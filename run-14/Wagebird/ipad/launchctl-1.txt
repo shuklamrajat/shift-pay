@@ -1,0 +1,1 @@
+23309	0	UIKitApplication:com.studioswiddle.wagebird[bc26][rb-legacy]
