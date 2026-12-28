@@ -1,0 +1,8 @@
+12-28 10:23:31.619  1073  1192 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 1192 (bt_stack_manage), pid 1073 (droid.bluetooth)
+12-28 10:25:04.588   558   592 W ActivityManager: Slow operation: 100ms so far, now at startProcess: done updating pids map
+12-28 10:25:43.507   558   592 W ActivityManager: Slow operation: 92ms so far, now at startProcess: asking zygote to start proc
+12-28 10:25:43.522   558   592 W ActivityManager: Slow operation: 107ms so far, now at startProcess: returned from zygote!
+12-28 10:25:43.523   558   592 W ActivityManager: Slow operation: 107ms so far, now at startProcess: done updating battery stats
+12-28 10:25:43.523   558   592 W ActivityManager: Slow operation: 107ms so far, now at startProcess: building log message
+12-28 10:25:43.523   558   592 W ActivityManager: Slow operation: 107ms so far, now at startProcess: starting to update pids map
+12-28 10:25:43.523   558   592 W ActivityManager: Slow operation: 108ms so far, now at startProcess: done updating pids map
