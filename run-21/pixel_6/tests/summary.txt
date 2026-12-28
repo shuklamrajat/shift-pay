@@ -1,13 +1,10 @@
 Device: pixel_6 API 35, part: tests
-PASS ads_e2e_test (79s)
-FAIL app_e2e_test (84s):
-══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
-The following TestFailure was thrown running a test:
-Expected: empty
-  Actual: [
-#4      main.<anonymous closure> (file:///home/runner/work/shift-pay/shift-pay/apps/hours_tracker/integration_test/app_e2e_test.dart:449:5)
-#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
-#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
-PASS free_build_e2e_test (50s)
-STOPPED tour_e2e_test: the emulator stopped answering (149s)
-RESULT: tests on pixel_6 API 35 FAILED
+PASS ads_e2e_test (121s)
+PASS app_e2e_test (120s)
+PASS backup_e2e_test (101s)
+PASS billing_e2e_test (90s)
+PASS screens_ios_test (50s)
+PASS share_sheet_ios_test (50s)
+PASS store_ids_e2e_test (70s)
+PASS tour_e2e_test (70s)
+RESULT: tests on pixel_6 API 35 passed
