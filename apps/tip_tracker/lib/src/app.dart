@@ -20,6 +20,7 @@ const tipsConfig = AppConfig(
   tagline: 'Every tip, every shift, never lost',
   privacyPolicyUrl: 'https://shuklamrajat.github.io/widdle-privacy/tipwell/',
   androidPackage: 'com.studioswiddle.tipwell',
+  storeProductId: 'pro_annual',
   seedColor: Color(0xFF2E7D32),
   accentColor: gold,
   gradientEndColor: Color(0xFF00695C),

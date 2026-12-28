@@ -22,15 +22,21 @@ jobs:
       fail-fast: false
       matrix:
         app:
-          - { name: Wagebird, id: com.studioswiddle.wagebird }
-          - { name: Tipwell, id: com.studioswiddle.tipwell }
-          - { name: Wrenchnote, id: com.studioswiddle.wrenchnote }
-          - { name: Housetally, id: com.studioswiddle.housetally }
+          - { name: Wagebird, id: com.studioswiddle.wagebird, repo: shuklamrajat/shift-pay, config: apps/hours_tracker/lib/src/app.dart }
+          - { name: Tipwell, id: com.studioswiddle.tipwell, repo: shuklamrajat/shift-pay, config: apps/tip_tracker/lib/src/app.dart }
+          - { name: Wrenchnote, id: com.studioswiddle.wrenchnote, repo: shuklamrajat/fuel-service-log, config: apps/fuel_log/lib/src/app.dart }
+          - { name: Housetally, id: com.studioswiddle.housetally, repo: shuklamrajat/home-inventory, config: apps/home_inventory/lib/src/app.dart }
     env:
       ASC_KEY_ID: ${{ secrets.ASC_KEY_ID || '23CY62U443' }}
       ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID || '6c533719-2e08-486f-a289-b5af02a9047e' }}
     steps:
       - uses: actions/checkout@v4
+      # The app's own config says which store id it sells Pro under.
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ matrix.app.repo }}
+          ref: gate/pro
+          path: app-src
       - name: Mode
         id: mode
         env:
@@ -50,13 +56,13 @@ jobs:
         run: |
           export KEY_PATH="$RUNNER_TEMP/key.p8" KEY_ID="$ASC_KEY_ID" ISSUER_ID="$ASC_ISSUER_ID"
           umask 077; printf '%s\n' "$ASC_KEY_P8" > "$KEY_PATH"
-          python3 tool/store_products.py apple "${{ matrix.app.id }}" "${{ matrix.app.name }}" out $FLAGS
+          python3 tool/store_products.py apple "${{ matrix.app.id }}" "${{ matrix.app.name }}" out "app-src/${{ matrix.app.config }}" $FLAGS
       - name: Google Play
         if: always()
         env:
           PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
           FLAGS: ${{ steps.mode.outputs.flags }}
-        run: python3 tool/store_products.py play "${{ matrix.app.id }}" "${{ matrix.app.name }}" out $FLAGS
+        run: python3 tool/store_products.py play "${{ matrix.app.id }}" "${{ matrix.app.name }}" out "app-src/${{ matrix.app.config }}" $FLAGS
       - name: Remove the key
         if: always()
         run: rm -f "$RUNNER_TEMP/key.p8"

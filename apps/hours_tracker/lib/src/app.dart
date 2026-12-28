@@ -15,6 +15,7 @@ const hoursConfig = AppConfig(
   tagline: 'Hours and overtime, worked out for you',
   privacyPolicyUrl: 'https://shuklamrajat.github.io/widdle-privacy/wagebird/',
   androidPackage: 'com.studioswiddle.wagebird',
+  storeProductId: 'wagebird_pro_annual',
   seedColor: Color(0xFF00897B),
   accentColor: Color(0xFFFFB300),
   gradientEndColor: Color(0xFF01579B),

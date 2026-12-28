@@ -3,7 +3,11 @@
 in App Store Connect and Google Play for one app.
 
   store_products.py apple BUNDLE_ID APP_NAME OUT_DIR [--apply]
-  store_products.py play  PACKAGE   APP_NAME OUT_DIR [--apply]
+  store_products.py play  PACKAGE   APP_NAME OUT_DIR [--apply] [--activate]
+
+The product id is the app's own (AppConfig.storeProductId: pro_annual for
+Tipwell, <app>_pro_annual for the rest), because Apple wants product ids
+unique across the whole developer account.
 
 Without --apply it only reads and writes OUT_DIR/<store>-plan.json: what
 exists now, the price it would set in each country, and anything that blocks
@@ -14,8 +18,8 @@ version, and Play's base plan and offer are created inactive unless
 --activate is given too.
 
 What could go wrong, written down before the code:
-  1. The product id differs from the app's (pro_annual): the paywall finds
-     nothing. The id is one constant here and checked against app_core.
+  1. The product id differs from the app's: the paywall finds nothing. The
+     id is read from the app's own config, never typed here.
   2. An older Pro (e.g. $19.99) already exists: the plan lists it and apply
      refuses to make a second subscription next to it.
   3. Apple has no $9.99 price point in the US: the plan fails loudly.
@@ -35,18 +39,22 @@ import os
 import re
 import sys
 
-PRODUCT_ID = 'pro_annual'
+APP_DIRS = {'Wagebird': 'apps/hours_tracker', 'Tipwell': 'apps/tip_tracker',
+            'Wrenchnote': 'apps/fuel_log', 'Housetally': 'apps/home_inventory'}
+REPOS = {'Wagebird': 'shift-pay', 'Tipwell': 'shift-pay', 'Wrenchnote': 'fuel-service-log',
+         'Housetally': 'home-inventory'}
+PRODUCT_ID = None  # set in main() from the app's config
 BASE_PLAN = 'yearly'
 TRIAL_OFFER = 'free-trial-7d'
 USD = '9.99'
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
-def check_product_id():
-    src = open(os.path.join(HERE, '..', 'packages', 'app_core', 'lib', 'src', 'entitlements', 'store.dart')).read()
-    m = re.search(r"const proProductId = '([^']+)'", src)
-    if not m or m.group(1) != PRODUCT_ID:
-        raise SystemExit(f'app_core sells {m and m.group(1)!r}, this script sets up {PRODUCT_ID!r}')
+def product_id(name, config_text):
+    m = re.search(r"storeProductId: '([^']+)'", config_text)
+    if not m:
+        raise SystemExit(f'{name} has no storeProductId in its app.dart')
+    return m.group(1)
 
 
 def description(name):
@@ -141,7 +149,18 @@ def apple(bundle, name, out, apply):
                       all_pages(f'/subscriptions/{sub_id}/introductoryOffers?include=territory&limit=200')}
         plan['countries_priced_now'], plan['countries_with_trial_now'] = len(have_prices), len(have_trial)
         if apply and not plan['blockers']:
+            has_avail = bool(call('GET', f'/subscriptions/{sub_id}/subscriptionAvailability', ok=(200, 404)).get('data'))
+            if not has_avail:
+                terrs = sorted(set(prices) - {'CHN'})  # the app itself is not sold in China mainland
+                call('POST', '/subscriptionAvailabilities', {'data': {
+                    'type': 'subscriptionAvailabilities', 'attributes': {'availableInNewTerritories': True},
+                    'relationships': {
+                        'subscription': {'data': {'type': 'subscriptions', 'id': sub_id}},
+                        'availableTerritories': {'data': [{'type': 'territories', 'id': t} for t in terrs]}}}})
+                plan['actions'].append(f'made it available in {len(terrs)} countries')
             for terr, point in [('USA', usd[0])] + [(p['relationships']['territory']['data']['id'], p) for p in eq]:
+                if terr == 'CHN':
+                    continue
                 if terr not in have_prices:
                     call('POST', '/subscriptionPrices', {'data': {
                         'type': 'subscriptionPrices', 'attributes': {'preserveCurrentPrice': False},
@@ -252,10 +271,11 @@ def play(package, name, out, apply, activate):
 
 
 def main():
+    global PRODUCT_ID
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
-    store, ident, name, out = args
+    store, ident, name, out, config = args
     apply, activate = '--apply' in sys.argv, '--activate' in sys.argv
-    check_product_id()
+    PRODUCT_ID = product_id(name, open(config).read())
     os.makedirs(out, exist_ok=True)
     plan = apple(ident, name, out, apply) if store == 'apple' else play(ident, name, out, apply, activate)
     plan['mode'] = 'apply' if apply else 'plan'
