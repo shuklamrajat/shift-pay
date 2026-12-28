@@ -1,3 +1,4 @@
 Device: pixel_6 API 35, part: release
-Release APK session: 22/22 checks passed
-RESULT: release on pixel_6 API 35 passed
+Release APK session: 21/22 checks passed
+  FAIL timesheet CSV export: the share sheet opens: want True, got 'False'
+RESULT: release on pixel_6 API 35 FAILED
