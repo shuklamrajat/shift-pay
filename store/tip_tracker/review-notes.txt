@@ -1,0 +1,13 @@
+Hello App Review team,
+
+Thank you for reviewing Tipwell. Here is the information you asked for.
+
+1. Screen recording: attached. It was recorded on the iPhone simulator running the latest iOS, because we do not have a physical iPhone available for recording right now; we test every build on iPhone and iPad simulators before submitting. It starts at launch and shows setting up a serving job with a tip-out, logging two shifts with cash and card tips, the stats, buying Tipwell Pro, and then adding a second job, which is a Pro feature. The simulator has no App Store account, so in the recording the purchase is answered by a test store; on a device the purchase goes through the App Store sheet as usual. Tipwell has no accounts, no sign-in and no shared user content.
+2. Purpose and audience: Tipwell is a tip and shift tracker for servers, bartenders, delivery drivers and other tipped workers. It records tips, tip-outs and hours, and shows real hourly pay and a rough tax set-aside.
+3. Setup: no login or sample files are needed. On first launch, tap Next through the welcome pages, choose a role, enter a job name and hourly wage, and tap Save. Tap Add shift to log a shift. Stats shows totals by week, month and year. Settings holds backup and the Pro row.
+4. External services: Google AdMob shows one banner ad to free users. Apple's StoreKit handles the Pro subscription. There is no server of our own, no analytics service and no AI service; all data stays on the device.
+5. Regions: the app works the same in every region. Currency is chosen in Settings.
+6. Regulated industry: not applicable. The tax set-aside is labelled in the app as a rough guide, not tax advice.
+7. In-App Purchase: one auto-renewable subscription, Tipwell Pro yearly (pro_annual), $9.99 a year with a 7-day free trial. It unlocks CSV and PDF exports, more than one job, and removes the ad. Open Settings, then the Pro row, to see it.
+
+Devs at Widdle Studios
