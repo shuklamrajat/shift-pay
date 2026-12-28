@@ -1,0 +1,5 @@
+12-28 10:59:01.977   557   583 W ActivityManager: Slow operation: 57ms so far, now at startProcess: done creating new process record
+12-28 10:59:01.978   557   583 W ActivityManager: Slow operation: 58ms so far, now at startProcess: stepping in to startProcess
+12-28 10:59:01.982   557   583 W ActivityManager: Slow operation: 62ms so far, now at startProcess: done starting proc!
+12-28 10:59:45.653   557   593 W ActivityManager: Slow operation: 167ms so far, now at startProcess: asking zygote to start proc
+12-28 10:59:45.747   557   593 W ActivityManager: Slow operation: 260ms so far, now at startProcess: returned from zygote!
