@@ -36,7 +36,28 @@ jobs:
     # Quick check on a Linux machine, so a missing key shows in seconds
     # rather than after waiting for a Mac.
     runs-on: ubuntu-latest
+    outputs:
+      apps: ${{ steps.which.outputs.apps }}
     steps:
+      - name: Which app to upload
+        id: which
+        env:
+          PICKED: ${{ inputs.app || github.ref_name }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          apps = [
+            {"dir": "apps/hours_tracker", "name": "Wagebird", "bundle": "com.studioswiddle.wagebird", "admob_banner": "ca-app-pub-4772684050013957/9534839423"},
+            {"dir": "apps/tip_tracker", "name": "Tipwell", "bundle": "com.studioswiddle.tipwell", "admob_banner": "ca-app-pub-4772684050013957/8233511834"},
+          ]
+          picked = os.environ["PICKED"].lower()
+          pick = [a for a in apps if picked in (a["name"].lower(), "testflight/" + a["name"].lower()) or picked.startswith("testflight/" + a["name"].lower() + "/")]
+          if not pick:
+              raise SystemExit(f"::error::No app matches {picked!r}")
+          print("Uploading", pick[0]["name"])
+          open(os.environ["GITHUB_OUTPUT"], "a").write("apps=" + json.dumps(pick) + "\n")
+          PY
+
       - name: Is the App Store Connect key secret there?
         env:
           ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
@@ -53,9 +74,8 @@ jobs:
     timeout-minutes: 90
     strategy:
       matrix:
-        app:
-          - { dir: apps/hours_tracker, name: Wagebird, bundle: com.studioswiddle.wagebird, admob_banner: 'ca-app-pub-4772684050013957/9534839423' }
-          - { dir: apps/tip_tracker, name: Tipwell, bundle: com.studioswiddle.tipwell, admob_banner: 'ca-app-pub-4772684050013957/8233511834' }
+        # Only the picked app, so the other one doesn't hold a Mac for nothing.
+        app: ${{ fromJSON(needs.key.outputs.apps) }}
     env:
       TEAM_ID: BTHTLB8L65
     steps:
