@@ -1,0 +1,1 @@
+15483	0	UIKitApplication:com.studioswiddle.tipwell[bd64][rb-legacy]

@@ -1,0 +1,13 @@
+Device: gate-ipad (gate-ipad (DC21E26E-9202-4790-A128-83F03F2B369F) (Booted) )
+PASS launch twice on its own
+RETRY app_e2e_test: the test never started on the simulator (stuck on the launch screen)
+PASS app_e2e_test (787s)
+  app_e2e_test app_e2e_test/result.json: 121/121 checks passed
+PASS billing_e2e_test (142s)
+  billing_e2e_test billing_e2e_test/result.json: 31/31 checks passed
+PASS review_shot_test (81s)
+  review_shot_test review_shot_test/result.json: 4/4 checks passed
+PASS review_walkthrough_test (193s)
+  review_walkthrough_test review_walkthrough_test/result.json: 5/5 checks passed
+PASS screens_ios_test (111s)
+  screens_ios_test screens_ios_test/screens/result.json: 7/7 checks passed
