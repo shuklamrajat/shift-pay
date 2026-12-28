@@ -1,11 +1,39 @@
-11-13 13:02:16.700   566   598 W ActivityManager: Slow operation: 55ms so far, now at startProcess: returned from zygote!
-11-13 13:02:16.700   566   598 W ActivityManager: Slow operation: 55ms so far, now at startProcess: done updating battery stats
-11-13 13:02:16.700   566   598 W ActivityManager: Slow operation: 55ms so far, now at startProcess: building log message
-11-13 13:02:16.700   566   598 W ActivityManager: Slow operation: 55ms so far, now at startProcess: starting to update pids map
-11-13 13:02:16.700   566   598 W ActivityManager: Slow operation: 55ms so far, now at startProcess: done updating pids map
-11-13 13:06:29.125  1096  1178 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 1178 (bt_stack_manage), pid 1096 (droid.bluetooth)
-11-13 13:08:05.034   566   598 W ActivityManager: Slow operation: 68ms so far, now at startProcess: returned from zygote!
-11-13 13:08:05.035   566   598 W ActivityManager: Slow operation: 68ms so far, now at startProcess: done updating battery stats
-11-13 13:08:05.035   566   598 W ActivityManager: Slow operation: 68ms so far, now at startProcess: building log message
-11-13 13:08:05.035   566   598 W ActivityManager: Slow operation: 69ms so far, now at startProcess: starting to update pids map
-11-13 13:08:05.035   566   598 W ActivityManager: Slow operation: 69ms so far, now at startProcess: done updating pids map
+12-28 16:55:19.600   559   596 W ActivityManager: Slow operation: 277ms so far, now at startProcess: returned from zygote!
+12-28 16:55:19.601   559   596 W ActivityManager: Slow operation: 278ms so far, now at startProcess: done updating battery stats
+12-28 16:55:19.601   559   596 W ActivityManager: Slow operation: 278ms so far, now at startProcess: building log message
+12-28 16:55:19.601   559   596 W ActivityManager: Slow operation: 278ms so far, now at startProcess: starting to update pids map
+12-28 16:55:19.602   559   596 W ActivityManager: Slow operation: 278ms so far, now at startProcess: done updating pids map
+12-28 16:55:23.187   559  1992 W ActivityManager: Slow operation: 63ms so far, now at startProcess: done updating battery stats
+12-28 16:55:23.187   559  1992 W ActivityManager: Slow operation: 63ms so far, now at startProcess: building log message
+12-28 16:55:23.187   559  1992 W ActivityManager: Slow operation: 63ms so far, now at startProcess: starting to update pids map
+12-28 16:55:23.187   559  1992 W ActivityManager: Slow operation: 63ms so far, now at startProcess: done updating pids map
+12-28 16:55:23.191   559   596 W ActivityManager: Slow operation: 66ms so far, now at startProcess: returned from zygote!
+12-28 16:59:43.563  1066  1191 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 1191 (bt_stack_manage), pid 1066 (droid.bluetooth)
+12-28 16:59:46.682   559   596 W ActivityManager: Slow operation: 109ms so far, now at startProcess: returned from zygote!
+12-28 16:59:46.741   559   596 W ActivityManager: Slow operation: 168ms so far, now at startProcess: done updating battery stats
+12-28 16:59:46.741   559   596 W ActivityManager: Slow operation: 168ms so far, now at startProcess: building log message
+12-28 16:59:46.741   559   596 W ActivityManager: Slow operation: 168ms so far, now at startProcess: starting to update pids map
+12-28 16:59:46.742   559   596 W ActivityManager: Slow operation: 169ms so far, now at startProcess: done updating pids map
+12-28 17:01:32.431   559   596 W ActivityManager: Slow operation: 58ms so far, now at startProcess: returned from zygote!
+12-28 17:01:32.433   559   596 W ActivityManager: Slow operation: 60ms so far, now at startProcess: done updating battery stats
+12-28 17:01:32.434   559   596 W ActivityManager: Slow operation: 60ms so far, now at startProcess: building log message
+12-28 17:01:32.434   559   596 W ActivityManager: Slow operation: 60ms so far, now at startProcess: starting to update pids map
+12-28 17:01:32.434   559   596 W ActivityManager: Slow operation: 60ms so far, now at startProcess: done updating pids map
+12-28 17:01:36.850   559  1428 W ActivityManager: Slow operation: 69ms so far, now at startProcess: done updating battery stats
+12-28 17:01:36.850   559  1428 W ActivityManager: Slow operation: 72ms so far, now at startProcess: building log message
+12-28 17:01:36.850   559  1428 W ActivityManager: Slow operation: 72ms so far, now at startProcess: starting to update pids map
+12-28 17:01:36.850   559  1428 W ActivityManager: Slow operation: 72ms so far, now at startProcess: done updating pids map
+12-28 17:01:36.853   559   596 W ActivityManager: Slow operation: 75ms so far, now at startProcess: returned from zygote!
+12-28 17:03:11.361   559   585 W ActivityManager: Slow operation: 75ms so far, now at startProcess: done creating new process record
+12-28 17:03:11.361   559   585 W ActivityManager: Slow operation: 75ms so far, now at startProcess: stepping in to startProcess
+12-28 17:03:11.362   559   585 W ActivityManager: Slow operation: 76ms so far, now at startProcess: done starting proc!
+12-28 17:03:11.496   559   596 W ActivityManager: Slow operation: 134ms so far, now at startProcess: returned from zygote!
+12-28 17:03:11.496   559   596 W ActivityManager: Slow operation: 134ms so far, now at startProcess: done updating battery stats
+12-28 17:03:11.513   559   596 W ActivityManager: Slow operation: 151ms so far, now at startProcess: building log message
+12-28 17:03:11.513   559   596 W ActivityManager: Slow operation: 152ms so far, now at startProcess: starting to update pids map
+12-28 17:03:11.562   559   596 W ActivityManager: Slow operation: 201ms so far, now at startProcess: done updating pids map
+12-28 17:03:13.912   559   596 W ActivityManager: Slow operation: 62ms so far, now at startProcess: returned from zygote!
+12-28 17:03:13.914   559   596 W ActivityManager: Slow operation: 64ms so far, now at startProcess: done updating battery stats
+12-28 17:03:13.914   559   596 W ActivityManager: Slow operation: 64ms so far, now at startProcess: building log message
+12-28 17:03:13.914   559   596 W ActivityManager: Slow operation: 64ms so far, now at startProcess: starting to update pids map
+12-28 17:03:13.914   559   596 W ActivityManager: Slow operation: 64ms so far, now at startProcess: done updating pids map
