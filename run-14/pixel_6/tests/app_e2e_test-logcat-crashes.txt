@@ -1,0 +1,17 @@
+12-28 01:56:09.651   556   589 W ActivityManager: Slow operation: 101ms so far, now at startProcess: returned from zygote!
+12-28 01:56:09.651   556   589 W ActivityManager: Slow operation: 101ms so far, now at startProcess: done updating battery stats
+12-28 01:56:09.651   556   589 W ActivityManager: Slow operation: 101ms so far, now at startProcess: building log message
+12-28 01:56:09.651   556   589 W ActivityManager: Slow operation: 101ms so far, now at startProcess: starting to update pids map
+12-28 01:56:09.693   556   589 W ActivityManager: Slow operation: 143ms so far, now at startProcess: done updating pids map
+12-28 01:56:14.404   556   589 W ActivityManager: Slow operation: 120ms so far, now at startProcess: returned from zygote!
+12-28 01:56:14.404   556   589 W ActivityManager: Slow operation: 120ms so far, now at startProcess: done updating battery stats
+12-28 01:56:14.404   556   589 W ActivityManager: Slow operation: 120ms so far, now at startProcess: building log message
+12-28 01:56:14.404   556   589 W ActivityManager: Slow operation: 120ms so far, now at startProcess: starting to update pids map
+12-28 01:56:14.404   556   589 W ActivityManager: Slow operation: 120ms so far, now at startProcess: done updating pids map
+12-28 01:57:11.952   556   589 W ZygoteProcess: Got error connecting to zygote, retrying. msg= Connection refused
+12-28 01:57:12.002   556   589 W ZygoteProcess: Got error connecting to zygote, retrying. msg= Connection refused
+12-28 01:57:12.139   556   589 W ActivityManager: Slow operation: 227ms so far, now at startProcess: returned from zygote!
+12-28 01:57:12.139   556   589 W ActivityManager: Slow operation: 228ms so far, now at startProcess: done updating battery stats
+12-28 01:57:12.140   556   589 W ActivityManager: Slow operation: 228ms so far, now at startProcess: building log message
+12-28 01:57:12.140   556   589 W ActivityManager: Slow operation: 228ms so far, now at startProcess: starting to update pids map
+12-28 01:57:12.141   556   589 W ActivityManager: Slow operation: 230ms so far, now at startProcess: done updating pids map
