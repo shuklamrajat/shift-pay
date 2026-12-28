@@ -1,0 +1,10 @@
+Device: pixel_6 API 35, part: tests
+FAIL ads_e2e_test (80s):
+PASS app_e2e_test (131s)
+PASS backup_e2e_test (90s)
+PASS billing_e2e_test (90s)
+PASS screens_ios_test (50s)
+FAIL share_sheet_ios_test (40s):
+PASS store_ids_e2e_test (60s)
+PASS tour_e2e_test (60s)
+RESULT: tests on pixel_6 API 35 FAILED

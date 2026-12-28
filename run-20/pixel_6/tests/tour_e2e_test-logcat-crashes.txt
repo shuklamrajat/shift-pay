@@ -1,0 +1,3 @@
+12-28 11:40:50.125   557   583 W ActivityManager: Slow operation: 60ms so far, now at startProcess: done creating new process record
+12-28 11:40:50.125   557   583 W ActivityManager: Slow operation: 60ms so far, now at startProcess: stepping in to startProcess
+12-28 11:40:50.127   557   583 W ActivityManager: Slow operation: 62ms so far, now at startProcess: done starting proc!
