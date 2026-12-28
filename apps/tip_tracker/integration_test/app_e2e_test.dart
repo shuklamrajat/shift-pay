@@ -502,7 +502,7 @@ void main() {
       // ---------------- backup: save off the phone ----------------
       await tapKey('tab-settings');
       log.check('About names the version and the maker', true,
-          (await text('settings-about-text')).endsWith('Version 0.1.0 · Made by Devs at Widdle Studios'));
+          (await text('settings-about-text')).endsWith('Version 0.2.0 · Made by Devs at Widdle Studios'));
       await tapKey('settings-backup');
       log.check('last backup is the daily one from today', true, (await text('backup-last')).startsWith('Today'));
       log.check('never saved off the phone yet', 'Never saved off this phone', await text('backup-offdevice'));

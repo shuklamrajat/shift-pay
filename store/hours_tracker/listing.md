@@ -11,8 +11,8 @@ field, so they are worked into the title, short and full description.
 | Short description (80) | Hours tracker, overtime calculator & timesheet. Log shifts and see your pay. | 76 |
 | Full description (4000) | below | 3938 |
 | Category | Business (Play) / Business (App Store) | |
-| Contains ads | Yes: one AdMob banner on the main screen (paid Pro will remove it) | |
-| In-app purchases | Yes: Pro $19.99/year with 7-day free trial, or $39.99 once | |
+| Contains ads | Yes: one AdMob banner on the main screen (Pro removes it) | |
+| In-app purchases | Yes: Pro $9.99/year with a 7-day free trial (product id pro_annual) | |
 | Target search terms | hours tracker, overtime calculator, pay calculator, timesheet, shift tracker, work hours, time card, paycheck calculator, wage calculator, shift log | |
 
 App Store (later): subtitle "Shifts, overtime & paycheck" (27/30), keywords "hours,overtime,timesheet,shift,pay,wage,timecard,paycheck,clock,work,tracker,calculator" (87/100).
@@ -97,7 +97,7 @@ WHO IT'S FOR
 Hourly workers who want to check their pay: nurses and carers on 12-hour shifts, retail and restaurant staff, warehouse and factory teams, security, drivers, contractors and anyone working more than one job. If you've ever wondered whether your overtime was paid right, Wagebird gives you the numbers to check.
 
 FREE AND PRO
-Wagebird is free for one job with unlimited shifts, overtime rules and pay totals. Wagebird Pro adds timesheet export and more jobs: $19.99 a year with a 7-day free trial, or $39.99 once for life. Prices may vary by country and are shown in the app before you buy.
+Wagebird is free for one job with unlimited shifts, overtime rules and pay totals. Wagebird Pro adds timesheet export, more jobs and no ads: $9.99 a year after a 7-day free trial. The price in your country is shown in the app before you buy. Cancel anytime in Google Play.
 
 Wagebird is a calculator to help you check your pay. Overtime law differs by country, state and contract, so confirm the rules that apply to you with your employer or payslip.
 

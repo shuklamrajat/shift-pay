@@ -14,7 +14,7 @@ final hoursDbProvider = Provider<HoursDb>((ref) {
 });
 
 /// The version name in pubspec.yaml, written into backups and shown under About.
-const hoursAppVersion = '0.1.0';
+const hoursAppVersion = '0.2.0';
 
 /// Backup and restore of every job and shift (Settings > Backup and restore).
 final hoursBackupProvider = Provider<CoreBackup>(

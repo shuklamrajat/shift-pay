@@ -20,7 +20,7 @@ review until Rajat has seen it and said yes.
 | Privacy policy URL | https://shuklamrajat.github.io/widdle-privacy/wagebird/ | |
 | Support URL | https://shuklamrajat.github.io/widdle-privacy/wagebird/support/ | |
 | Copyright | 2026 Widdle Studios | |
-| Price | Free, with one banner ad | |
+| Price | Free, with one banner ad; Pro $9.99/year subscription (7-day free trial) | |
 | Age rating | 4+ (no objectionable content; one banner ad) | |
 
 ## Screenshots Apple needs
@@ -68,7 +68,7 @@ Every total splits into regular, overtime and double-time hours, each with its o
 🐦 MEET WAGEBIRD
 Wagebird is designed to feel good to use: a little bird that keeps your timesheet honest, smooth animations, charts that grow as your week fills up, and a calm dark mode for night shifts. Prefer less movement? Wagebird follows your phone's reduce-motion setting.
 
-📄 TIMESHEETS FOR PAYROLL
+📄 TIMESHEETS FOR PAYROLL (PRO)
 • Export a PDF timesheet for your manager, payroll or your own records
 • Export CSV for Excel, Google Sheets or Numbers
 • Track more than one job, each with its own hourly rate and overtime rules
@@ -89,10 +89,8 @@ Wagebird is designed to feel good to use: a little bird that keeps your timeshee
 WHO IT'S FOR
 Hourly workers who want to check their pay: nurses and carers on 12-hour shifts, retail and restaurant staff, warehouse and factory teams, security, drivers, contractors and anyone working more than one job. If you've ever wondered whether your overtime was paid right, Wagebird gives you the numbers to check.
 
-FREE
-Every feature, timesheet export and more than one job included, is free for now. One small banner ad keeps it that way.
+FREE AND PRO
+Wagebird is free for one job with unlimited shifts, overtime rules and pay totals. Wagebird Pro adds timesheet export, more jobs and no ads: $9.99 a year after a 7-day free trial. Pro renews yearly unless cancelled at least 24 hours before the period ends; manage or cancel it in your Apple Account settings. Terms of Use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 
 Wagebird is a calculator to help you check your pay. Overtime law differs by country, state and contract, so confirm the rules that apply to you with your employer or payslip.
-
-Questions or ideas? We read every message, and the best ideas end up in the app.
 ```

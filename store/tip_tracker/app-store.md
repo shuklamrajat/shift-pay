@@ -20,7 +20,7 @@ review until Rajat has seen it and said yes.
 | Privacy policy URL | https://shuklamrajat.github.io/widdle-privacy/tipwell/ | |
 | Support URL | https://shuklamrajat.github.io/widdle-privacy/tipwell/support/ | |
 | Copyright | 2026 Widdle Studios | |
-| Price | Free, with one banner ad | |
+| Price | Free, with one banner ad; Pro $9.99/year subscription (7-day free trial) | |
 | Age rating | 4+ (no objectionable content; one banner ad) | |
 
 ## Screenshots Apple needs
@@ -79,7 +79,7 @@ No account, no login, nothing to get locked out of. Your tips stay on your phone
 • Moving to a new phone? Restore your backup on the first screen
 • If something on the phone gets damaged, Tipwell helps you export what's readable and restore
 
-📄 EXPORT FOR TAXES OR YOUR RECORDS
+📄 EXPORT FOR TAXES OR YOUR RECORDS (PRO)
 • A PDF report for any week, month or year
 • A spreadsheet (CSV) for Excel, Google Sheets or your accountant
 
@@ -94,7 +94,8 @@ No account, no login, nothing to get locked out of. Your tips stay on your phone
 • Pick your currency in Settings
 • Light or dark theme, or follow your phone
 
-Tipwell is free. Exports and more than one job are free for now too.
+FREE AND PRO
+Tipwell is free for one job with unlimited shifts, tip-outs and pay periods. Tipwell Pro adds the PDF and CSV exports, more jobs and no ads: $9.99 a year after a 7-day free trial. Pro renews yearly unless cancelled at least 24 hours before the period ends; manage or cancel it in your Apple Account settings. Terms of Use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 
 The tax set-aside is a rough guide, not tax advice. Check what you owe with a tax professional.
 

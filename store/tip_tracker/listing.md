@@ -16,7 +16,7 @@ listing sends it to Google review: it waits for Rajat's yes.
 | Full description (4000) | below | 3170 |
 | Category | Finance (Play) / Finance (App Store) | |
 | Contains ads | Yes: one AdMob banner above the bottom tabs, never over the shift form | |
-| In-app purchases | No for now: export and more jobs are free until billing is live | |
+| In-app purchases | Yes: Pro $9.99/year with a 7-day free trial (product id pro_annual) | |
 | Target search terms | tip tracker, tips tracker, server tips, bartender tips, tip out calculator, tip log, shift tracker, hourly rate, cash tips, waitress tips | |
 
 App Store (later): subtitle "Tips, tip-out & hourly pay" (26/30), keywords "tips,tracker,server,bartender,tipout,waiter,waitress,shift,cash,hourly,income,log" (78/100).
@@ -94,7 +94,7 @@ No account, no login, nothing to get locked out of. Your tips stay on your phone
 • Moving to a new phone? Restore your backup on the first screen
 • If something on the phone gets damaged, Tipwell helps you export what's readable and restore
 
-📄 EXPORT FOR TAXES OR YOUR RECORDS
+📄 EXPORT FOR TAXES OR YOUR RECORDS (PRO)
 • A PDF report for any week, month or year
 • A spreadsheet (CSV) for Excel, Google Sheets or your accountant
 
@@ -109,7 +109,8 @@ No account, no login, nothing to get locked out of. Your tips stay on your phone
 • Pick your currency in Settings
 • Light or dark theme, or follow your phone
 
-Tipwell is free. Exports and more than one job are free for now too.
+FREE AND PRO
+Tipwell is free for one job with unlimited shifts, tip-outs and pay periods. Tipwell Pro adds the PDF and CSV exports, more jobs and no ads: $9.99 a year after a 7-day free trial. The price in your country is shown in the app before you buy. Cancel anytime in Google Play.
 
 The tax set-aside is a rough guide, not tax advice. Check what you owe with a tax professional.
 

@@ -317,14 +317,14 @@ void main() {
       // Second job is a Pro feature: the paywall must appear first.
       await tapKey('tab-jobs');
       await tapKey('add-job');
-      await waitFor(find.byKey(const Key('offer-pro_lifetime')));
+      await waitFor(find.byKey(const Key('offer-pro_annual')));
       log.check('paywall shown for a second job', 1, find.byKey(const Key('paywall')).evaluate().length);
       await shots.take('3_pro');
       // Buying Pro sets off confetti. It falls over the next screen and must
       // not get in the way of using it.
-      await reveal(find.byKey(const Key('offer-pro_lifetime')));
+      await reveal(find.byKey(const Key('offer-pro_annual')));
       await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const Key('offer-pro_lifetime')));
+      await tester.tap(find.byKey(const Key('offer-pro_annual')));
       var sawConfetti = false;
       final confettiEnd = DateTime.now().add(const Duration(seconds: 15));
       final jobName = find.byKey(const Key('job-name'));
