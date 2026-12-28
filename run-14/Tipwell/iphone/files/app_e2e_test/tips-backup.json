@@ -12,7 +12,7 @@
   "from": "2026-11-09",
   "to": "2026-11-20"
  },
- "sha256": "acf550e15e7e34bac02f8ae0dd85192299febf332a227254ba2e12cc2b8444cc",
+ "sha256": "e2e61130c0f8cf3ab3f919ba32b3ebf8382f4e31f72e838d79c796a8c74781d6",
  "data": {
   "jobs": [
    {
@@ -25,7 +25,7 @@
     "tracksSales": true,
     "colorIndex": 0,
     "archived": false,
-    "createdAt": 1798210673,
+    "createdAt": 1798447185,
     "payKind": "biweekly",
     "payAnchor": "2026-01-05"
    },
@@ -39,7 +39,7 @@
     "tracksSales": true,
     "colorIndex": 1,
     "archived": true,
-    "createdAt": 1798210767,
+    "createdAt": 1798447290,
     "payKind": "weekly",
     "payAnchor": "2026-01-05"
    }

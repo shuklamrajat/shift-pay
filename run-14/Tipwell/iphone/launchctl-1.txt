@@ -1,1 +1,1 @@
-25238	0	UIKitApplication:com.studioswiddle.tipwell[21e6][rb-legacy]
+15399	0	UIKitApplication:com.studioswiddle.tipwell[8a72][rb-legacy]
