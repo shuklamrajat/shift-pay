@@ -80,8 +80,9 @@ void main() {
     // does too (that once broke a zero-length AnimatedSize mid-layout).
     tester.platformDispatcher.accessibilityFeaturesTestValue = const FakeAccessibilityFeatures(disableAnimations: true);
     addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
-    tester.view.physicalSize = const Size(1080, 1920);
-    tester.view.devicePixelRatio = 2.625;
+    final (surface, ratio) = shotSurface;
+    tester.view.physicalSize = shotsDir.isEmpty ? const Size(1080, 1920) : surface;
+    tester.view.devicePixelRatio = shotsDir.isEmpty ? 2.625 : ratio;
     addTearDown(tester.view.reset);
 
     final log = E2eLog('tipwell: two weeks, two jobs, backup and restore', artifactRoot);

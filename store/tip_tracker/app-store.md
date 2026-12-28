@@ -18,10 +18,10 @@ review until Rajat has seen it and said yes.
 | Primary category | Finance | |
 | Secondary category | Business | |
 | Privacy policy URL | https://shuklamrajat.github.io/widdle-privacy/tipwell/ | |
-| Support URL | needs a page before submission (the privacy site can host one) | |
+| Support URL | https://shuklamrajat.github.io/widdle-privacy/tipwell/support/ | |
 | Copyright | 2026 Widdle Studios | |
 | Price | Free, with one banner ad | |
-| Age rating | 4+ (no objectionable content; the ad is a test unit until real iPhone ad units exist) | |
+| Age rating | 4+ (no objectionable content; one banner ad) | |
 
 ## Screenshots Apple needs
 
