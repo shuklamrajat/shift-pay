@@ -1,0 +1,10 @@
+Device: gate-iphone (gate-iphone (D3E8FDEA-FE2B-4C33-A57B-390E12ACDA4C) (Booted) )
+PASS launch twice on its own
+FAIL app_e2e_test (276s):
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: <-6>
+  Actual: <-5>
+#4      main.<anonymous closure> (file:///Users/runner/work/shift-pay/shift-pay/apps/pump_log/integration_test/app_e2e_test.dart:90:5)
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:29)
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
