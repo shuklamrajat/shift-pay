@@ -50,6 +50,12 @@ def read_listing(store_dir):
     return fields, desc
 
 
+def apple_text(text):
+    """The Play description minus emoji, which Apple refuses in descriptions."""
+    out = re.sub('[\U0001F000-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF\uFE0F\u200D\u2049\u203C\u2139\u2194-\u21AA\u231A-\u23FF]', '', text)
+    return '\n'.join(ln.strip() if ln.strip() else '' for ln in out.split('\n'))
+
+
 def png_size(path):
     with open(path, 'rb') as f:
         head = f.read(24)
@@ -119,7 +125,7 @@ def main(bundle, store_dir, build_number):
     locs = call('GET', f"/appStoreVersions/{v['id']}/appStoreVersionLocalizations")['data']
     loc = next(x for x in locs if x['attributes']['locale'] == 'en-US')
     call('PATCH', f"/appStoreVersionLocalizations/{loc['id']}", {'data': {'type': 'appStoreVersionLocalizations', 'id': loc['id'], 'attributes': {
-        'description': desc, 'keywords': fields['Keywords'], 'promotionalText': fields['Promotional text'],
+        'description': apple_text(desc), 'keywords': fields['Keywords'], 'promotionalText': fields['Promotional text'],
         'supportUrl': fields['Support URL']}}})
     print('Description, keywords, promotional text and support URL set')
 
