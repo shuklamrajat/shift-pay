@@ -14,14 +14,13 @@ permissions:
 
 jobs:
   video:
-    runs-on: macos-latest
+    runs-on: macos-15
     timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
         app:
           - { dir: apps/hours_tracker, bundle: com.studioswiddle.wagebird, name: Wagebird }
-          - { dir: apps/tip_tracker, bundle: com.studioswiddle.tipwell, name: Tipwell }
     env:
       APP_DIR: ${{ matrix.app.dir }}
       BUNDLE: ${{ matrix.app.bundle }}
