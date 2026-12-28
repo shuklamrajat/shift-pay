@@ -1,3 +1,4 @@
 Device: pixel_fold API 35, part: release
-Release APK session: 27/27 checks passed
-RESULT: release on pixel_fold API 35 passed
+Release APK session: 26/27 checks passed
+  FAIL timesheet CSV export: the share sheet opens: want True, got 'False'
+RESULT: release on pixel_fold API 35 FAILED

@@ -1,8 +1,8 @@
 {
-  "package": "com.shuklamrajat.wagebird",
+  "package": "com.studioswiddle.wagebird",
   "device": "pixel_fold API 35",
   "apk": "universal.apk",
-  "passed": true,
+  "passed": false,
   "emulator_stopped": false,
   "android_stalls_not_the_app": [],
   "checks": [
@@ -105,8 +105,8 @@
     {
       "check": "timesheet CSV export: the share sheet opens",
       "want": true,
-      "got": true,
-      "ok": true
+      "got": false,
+      "ok": false
     },
     {
       "check": "timesheet CSV export: still running after closing the share sheet",
