@@ -49,7 +49,7 @@ Got dependencies in `/Users/runner/work/shift-pay/shift-pay`!
 Try `flutter pub outdated` for more information.
 00:00 +0: loading /Users/runner/work/shift-pay/shift-pay/apps/hours_tracker/integration_test/review_walkthrough_test.dart
 Running Xcode build...                                          
-Xcode build done.                                           150.7s
+Xcode build done.                                           97.6s
 00:00 +0: Wagebird walkthrough for App Review
-01:44 +1: (tearDownAll)
-01:59 +1: All tests passed!
+01:51 +1: (tearDownAll)
+01:56 +1: All tests passed!
