@@ -42,7 +42,7 @@ jobs:
           BUILD: ${{ steps.app.outputs.build }}
         run: |
           [ -d "apps/$DIR" ] || { echo "::error::apps/$DIR is not in this repo"; exit 1; }
-          pip install -q pyjwt cryptography requests
+          pip install -q pyjwt cryptography requests pillow
           export KEY_PATH="$RUNNER_TEMP/key.p8" KEY_ID="$ASC_KEY_ID" ISSUER_ID="$ASC_ISSUER_ID"
           umask 077; printf '%s\n' "$ASC_KEY_P8" > "$KEY_PATH"
           export VERSION=$(sed -n 's/^version: *\([0-9.]*\).*/\1/p' "apps/$DIR/pubspec.yaml")
