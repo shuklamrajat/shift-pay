@@ -70,21 +70,20 @@ def apple(bundle, name, out, apply):
             data += r.get('data', [])
             link = (r.get('links') or {}).get('next')
             nxt = link.split('/v1', 1)[1] if link else None
-            nxt = '/v1' + nxt if nxt else None
         return data
 
     plan = {'store': 'apple', 'bundle': bundle, 'product': PRODUCT_ID, 'blockers': [], 'actions': []}
-    apps = call('GET', f'/v1/apps?filter[bundleId]={bundle}')['data']
+    apps = call('GET', f'/apps?filter[bundleId]={bundle}')['data']
     if not apps:
         raise SystemExit(f'No app with bundle id {bundle}')
     app_id = apps[0]['id']
     plan['app_id'] = app_id
 
-    groups = all_pages(f'/v1/apps/{app_id}/subscriptionGroups?limit=50')
+    groups = all_pages(f'/apps/{app_id}/subscriptionGroups?limit=50')
     plan['existing_groups'] = [g['attributes']['referenceName'] for g in groups]
     subs = []
     for g in groups:
-        for s in all_pages(f"/v1/subscriptionGroups/{g['id']}/subscriptions?limit=50"):
+        for s in all_pages(f"/subscriptionGroups/{g['id']}/subscriptions?limit=50"):
             subs.append((g, s))
     plan['existing_subscriptions'] = [
         {'productId': s['attributes']['productId'], 'state': s['attributes'].get('state'),
@@ -93,7 +92,7 @@ def apple(bundle, name, out, apply):
     if others:
         plan['blockers'].append('Other subscriptions already exist: '
                                 + ', '.join(s['attributes']['productId'] for s in others))
-    in_app = all_pages(f'/v1/apps/{app_id}/inAppPurchasesV2?limit=50')
+    in_app = all_pages(f'/apps/{app_id}/inAppPurchasesV2?limit=50')
     plan['existing_in_app_purchases'] = [p['attributes'].get('productId') for p in in_app]
 
     mine = [(g, s) for g, s in subs if s['attributes']['productId'] == PRODUCT_ID]
@@ -102,22 +101,22 @@ def apple(bundle, name, out, apply):
 
     if apply and not plan['blockers']:
         if not group:
-            group = call('POST', '/v1/subscriptionGroups', {'data': {
+            group = call('POST', '/subscriptionGroups', {'data': {
                 'type': 'subscriptionGroups', 'attributes': {'referenceName': f'{name} Pro'},
                 'relationships': {'app': {'data': {'type': 'apps', 'id': app_id}}}}})['data']
-            call('POST', '/v1/subscriptionGroupLocalizations', {'data': {
+            call('POST', '/subscriptionGroupLocalizations', {'data': {
                 'type': 'subscriptionGroupLocalizations', 'attributes': {'name': f'{name} Pro', 'locale': 'en-US'},
                 'relationships': {'subscriptionGroup': {'data': {'type': 'subscriptionGroups', 'id': group['id']}}}}})
             plan['actions'].append('created subscription group')
         if not sub:
-            sub = call('POST', '/v1/subscriptions', {'data': {
+            sub = call('POST', '/subscriptions', {'data': {
                 'type': 'subscriptions',
                 'attributes': {'name': f'{name} Pro yearly', 'productId': PRODUCT_ID,
                                'subscriptionPeriod': 'ONE_YEAR', 'familySharable': False, 'groupLevel': 1,
                                'reviewNote': (f'{name} Pro unlocks: {description(name)} Open Settings, then the '
                                               f'Pro row, to see the paywall. No sign-in is needed.')},
                 'relationships': {'group': {'data': {'type': 'subscriptionGroups', 'id': group['id']}}}}})['data']
-            call('POST', '/v1/subscriptionLocalizations', {'data': {
+            call('POST', '/subscriptionLocalizations', {'data': {
                 'type': 'subscriptionLocalizations',
                 'attributes': {'name': f'{name} Pro', 'locale': 'en-US', 'description': description(name)},
                 'relationships': {'subscription': {'data': {'type': 'subscriptions', 'id': sub['id']}}}}})
@@ -126,32 +125,32 @@ def apple(bundle, name, out, apply):
     # Price: the US $9.99 point and Apple's own equalized prices elsewhere.
     sub_id = sub['id'] if sub else None
     if sub_id:
-        points = all_pages(f'/v1/subscriptions/{sub_id}/pricePoints?filter[territory]=USA&limit=200')
+        points = all_pages(f'/subscriptions/{sub_id}/pricePoints?filter[territory]=USA&limit=200')
         usd = [p for p in points if p['attributes']['customerPrice'] == USD]
         if not usd:
             raise SystemExit(f'Apple has no {USD} US price point for this subscription')
-        eq = all_pages(f"/v1/subscriptionPricePoints/{usd[0]['id']}/equalizations?limit=200&include=territory")
+        eq = all_pages(f"/subscriptionPricePoints/{usd[0]['id']}/equalizations?limit=200&include=territory")
         prices = {'USA': USD}
         for p in eq:
             terr = p['relationships']['territory']['data']['id']
             prices[terr] = p['attributes']['customerPrice']
         plan['prices'] = prices
         have_prices = {pr['relationships']['territory']['data']['id'] for pr in
-                       all_pages(f'/v1/subscriptions/{sub_id}/prices?include=territory&limit=200')}
+                       all_pages(f'/subscriptions/{sub_id}/prices?include=territory&limit=200')}
         have_trial = {o['relationships']['territory']['data']['id'] for o in
-                      all_pages(f'/v1/subscriptions/{sub_id}/introductoryOffers?include=territory&limit=200')}
+                      all_pages(f'/subscriptions/{sub_id}/introductoryOffers?include=territory&limit=200')}
         plan['countries_priced_now'], plan['countries_with_trial_now'] = len(have_prices), len(have_trial)
         if apply and not plan['blockers']:
             for terr, point in [('USA', usd[0])] + [(p['relationships']['territory']['data']['id'], p) for p in eq]:
                 if terr not in have_prices:
-                    call('POST', '/v1/subscriptionPrices', {'data': {
+                    call('POST', '/subscriptionPrices', {'data': {
                         'type': 'subscriptionPrices', 'attributes': {'preserveCurrentPrice': False},
                         'relationships': {
                             'subscription': {'data': {'type': 'subscriptions', 'id': sub_id}},
                             'subscriptionPricePoint': {'data': {'type': 'subscriptionPricePoints', 'id': point['id']}},
                             'territory': {'data': {'type': 'territories', 'id': terr}}}}})
                 if terr not in have_trial:
-                    call('POST', '/v1/subscriptionIntroductoryOffers', {'data': {
+                    call('POST', '/subscriptionIntroductoryOffers', {'data': {
                         'type': 'subscriptionIntroductoryOffers',
                         'attributes': {'duration': 'ONE_WEEK', 'offerMode': 'FREE_TRIAL', 'numberOfPeriods': 1},
                         'relationships': {
@@ -159,9 +158,9 @@ def apple(bundle, name, out, apply):
                             'territory': {'data': {'type': 'territories', 'id': terr}}}}})
             plan['actions'].append(f'priced and trialled in {len(prices)} countries')
             have_prices = {pr['relationships']['territory']['data']['id'] for pr in
-                           all_pages(f'/v1/subscriptions/{sub_id}/prices?include=territory&limit=200')}
+                           all_pages(f'/subscriptions/{sub_id}/prices?include=territory&limit=200')}
             have_trial = {o['relationships']['territory']['data']['id'] for o in
-                          all_pages(f'/v1/subscriptions/{sub_id}/introductoryOffers?include=territory&limit=200')}
+                          all_pages(f'/subscriptions/{sub_id}/introductoryOffers?include=territory&limit=200')}
             plan['countries_priced_now'], plan['countries_with_trial_now'] = len(have_prices), len(have_trial)
             if have_prices != have_trial:
                 plan['blockers'].append('Trial missing in: ' + ', '.join(sorted(have_prices - have_trial)))
@@ -202,8 +201,12 @@ def play(package, name, out, apply, activate):
     others = [s['productId'] for s in subs if s['productId'] != PRODUCT_ID]
     if others:
         plan['blockers'].append('Other subscriptions already exist: ' + ', '.join(others))
-    conv = p.call('POST', f'{base}/pricing:convertRegionPrices', 'convert $9.99',
-                  json={'price': {'currencyCode': 'USD', 'units': '9', 'nanos': 990000000}})
+    try:
+        conv = p.call('POST', f'{base}/pricing:convertRegionPrices', 'convert $9.99',
+                      json={'price': {'currencyCode': 'USD', 'units': '9', 'nanos': 990000000}})
+    except PlayError as e:
+        plan['blockers'].append(f'Cannot read Play prices: {e}')
+        return plan
     regions = {}
     for code, v in conv.get('convertedRegionPrices', {}).items():
         pr = v['price']
