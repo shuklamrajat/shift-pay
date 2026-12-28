@@ -1,0 +1,4 @@
+12-28 12:01:23.934   557   593 W ActivityManager: Slow operation: 52ms so far, now at startProcess: done updating battery stats
+12-28 12:01:23.935   557   593 W ActivityManager: Slow operation: 52ms so far, now at startProcess: building log message
+12-28 12:01:23.935   557   593 W ActivityManager: Slow operation: 52ms so far, now at startProcess: starting to update pids map
+12-28 12:01:23.957   557   593 W ActivityManager: Slow operation: 74ms so far, now at startProcess: done updating pids map
