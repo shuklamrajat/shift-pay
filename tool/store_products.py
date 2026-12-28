@@ -159,8 +159,9 @@ def apple(bundle, name, out, apply):
                         'availableTerritories': {'data': [{'type': 'territories', 'id': t} for t in terrs]}}}})
                 plan['actions'].append(f'made it available in {len(terrs)} countries')
             for terr, point in [('USA', usd[0])] + [(p['relationships']['territory']['data']['id'], p) for p in eq]:
-                if terr == 'CHN':
-                    continue
+                # China mainland gets a price too, though the app isn't sold
+                # there: App Store Connect won't add a subscription for review
+                # while any territory lacks one.
                 if terr not in have_prices:
                     call('POST', '/subscriptionPrices', {'data': {
                         'type': 'subscriptionPrices', 'attributes': {'preserveCurrentPrice': False},
