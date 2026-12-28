@@ -694,8 +694,8 @@ def tipwell():
     rotate(False)
     adb('shell', 'input', 'keyevent', 'KEYCODE_BACK')
     time.sleep(2)
-    paywall_opens('week CSV export', lambda: (tap('Stats'), tap_scrolled('Export this period'),
-                                                  tap('Spreadsheet (CSV)')))
+    # Tipwell asks for Pro on the export button itself, before CSV or PDF.
+    paywall_opens('week export', lambda: (tap('Stats'), tap_scrolled('Export this period')))
     tap('Shifts')
 
     def after_reopen():
