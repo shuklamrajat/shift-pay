@@ -1,0 +1,4 @@
+Device: pixel_fold API 35, part: release
+Release APK session: 19/20 checks passed
+  FAIL the session finished without an error: want None, got '"Spreadsheet (CSV)" never appeared. On screen: [\'Back\', \'CSV and PDF reports for any week, month or year.\', \'Every feature, no ads.\', \'Everything you enter stays on this device. There is no account and no server, so there is nothing to log in to or get locked out of.\', \'Export\', \'More than one job\','
+RESULT: release on pixel_fold API 35 FAILED
