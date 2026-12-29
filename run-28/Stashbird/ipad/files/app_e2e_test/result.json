@@ -1,0 +1,65 @@
+{
+  "scenario": "stashbird: ten days of exclusive pumping, stash, backup and restore",
+  "timeZone": "EST",
+  "inputs": {
+    "scenario": [
+      "Days 1-6: 06:00, 13:00, 20:00 (20 min) L 60+5d+10k R 55+5d+10k mL",
+      "Day 7 (oz): timer 07:10-07:32 L3.5 R3.25 -> freezer; 10:40 L3 R3; 14:30 total 5 -> 4 oz fridge; timer 23:40-00:15 L2.5 R2.25",
+      "Day 8 (mL): timer 05:30-05:55 120/110; 09:00 95/90 (fixed to 95/95); 12:30 0/0; 16:00 100/100 -> fridge; 20:00 90/85",
+      "Day 9: forgotten timer 01:00, ended 01:25 110/100; 14:00 100/95; 20:00 105/100; bags 150 freezer 20 Nov, 120 deep 15 Oct, 90 fridge 4 Dec",
+      "Day 10: 06:30 115/105; 11:00 100/100; bag 2 used, bag 3 used then undone, bag 5 thawed 9 Dec 18:00 then tossed 10 Dec 19:00"
+    ]
+  },
+  "files": [],
+  "passed": true,
+  "checks": [
+    {
+      "name": "first launch shows the welcome",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "Back on the welcome goes to the previous page",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "no sessions yet",
+      "expected": "No sessions yet",
+      "observed": "No sessions yet",
+      "pass": true
+    },
+    {
+      "name": "History starts empty, with a way to the timer",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "the empty state’s button goes to the timer",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "first session is celebrated",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "next pump counts from the end: 06:20 + 3 h",
+      "expected": "Due 9:20 AM · in 2h 55m",
+      "observed": "Due 9:20 AM · in 2h 55m",
+      "pass": true
+    },
+    {
+      "name": "a reminder is planned for the due time",
+      "expected": "next-pump@2026-12-01T09:20:00.000",
+      "observed": "next-pump@2026-12-01T09:20:00.000",
+      "pass": true
+    }
+  ]
+}
