@@ -1,0 +1,33 @@
+name: App Store review status
+
+# Read-only check of all four apps' App Store review state (tool/asc_status.py).
+# Changes nothing at Apple. Start it by pushing a branch named status/<anything>.
+
+on:
+  push:
+    branches: ['status/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  status:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID || '23CY62U443' }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID || '6c533719-2e08-486f-a289-b5af02a9047e' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read review state
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          pip install -q pyjwt cryptography requests
+          export KEY_PATH="$RUNNER_TEMP/key.p8" KEY_ID="$ASC_KEY_ID" ISSUER_ID="$ASC_ISSUER_ID"
+          umask 077; printf '%s\n' "$ASC_KEY_P8" > "$KEY_PATH"
+          python3 tool/asc_status.py com.studioswiddle.wagebird com.studioswiddle.tipwell com.studioswiddle.wrenchnote com.studioswiddle.housetally
+      - name: Remove the key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/key.p8"
