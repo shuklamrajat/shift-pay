@@ -1,0 +1,67 @@
+{
+  "scenario": "hours_tracker: Pro under its own store id",
+  "timeZone": "EST",
+  "inputs": {},
+  "files": [],
+  "passed": true,
+  "checks": [
+    {
+      "name": "the config sells wagebird_pro_annual",
+      "expected": "wagebird_pro_annual",
+      "observed": "wagebird_pro_annual",
+      "pass": true
+    },
+    {
+      "name": "3. another product's purchase does not unlock Pro",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "name": "1. the store was asked for wagebird_pro_annual only",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "1. the paywall shows the store price",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "2. the store was asked to sell wagebird_pro_annual",
+      "expected": [
+        "wagebird_pro_annual"
+      ],
+      "observed": [
+        "wagebird_pro_annual"
+      ],
+      "pass": true
+    },
+    {
+      "name": "2. Pro is on after the store says purchased",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "4. the purchase was completed with the store",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "6. the manage link opens the store",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "5. after a reinstall the restored wagebird_pro_annual turns Pro on",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    }
+  ]
+}
