@@ -256,13 +256,13 @@ class StatsTab extends ConsumerWidget {
       for (final j in jobs.where((j) => by.containsKey(j.id)))
         () {
           final jt = Totals(by[j.id]!.map(mathOf));
-          return ListTile(
+          return ChoiceTile(
             key: Key('stats-job-${j.id}'),
             leading: CircleAvatar(radius: 8, backgroundColor: jobColor(j.colorIndex)),
             title: Text(j.name),
             subtitle: Text('${jt.count} shifts · ${hoursLabel(jt.minutes)}'),
-            trailing: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
+            choice: Column(
+              mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
                 Text(money(jt.takeHome), style: const TextStyle(fontWeight: FontWeight.w700)),
