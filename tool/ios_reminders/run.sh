@@ -75,7 +75,10 @@ held() {
 now=0
 soon() { now=$(date +%s); at=$(( (now / 60 + ${1:-3}) * 60 )); } # a whole minute, a few minutes from now
 
-settings=Settings never=''
+settings=Settings never='' clock_hour=''
+# Apps that speak at one hour of the day: the next time it is that hour.
+on_the_hour() { now=$(date +%s); at=$(date -v"$clock_hour"H -v0M -v0S +%s); [ "$at" -gt $((now + 60)) ] || at=$(date -v+1d -v"$clock_hour"H -v0M -v0S +%s); }
+midnight() { date -r "$at" -v0H -v0M -v0S "$@" +%s; }
 case $app in
   tipwell)
     title='How was your shift?' opens='Save shift'
@@ -92,8 +95,26 @@ case $app in
     seed() { pref pump.day_interval_min -int 180; pref pump.night_interval_min -int 180; }
     due() { local e=$(( at - 10800 )); sql "delete from sessions; insert into sessions(id,start_ms,end_ms,day,left_tenths,right_tenths,created_ms,updated_ms) values(1,$((e - 1200))000,${e}000,'$(date -r "$e" +%Y-%m-%d)',900,850,${e}000,${e}000);"; }
     gone() { sql "delete from sessions;"; } ;;
+  glowshelf)
+    title='Evening routine' opens='Cleanser'
+    seed() { sql "insert into products(id,name,area,category,status,created_at) values(1,'Cleanser','skincare','cleanser','inUse',${now}000); insert into routines(id,name,time_of_day,created_at) values(1,'Evening','evening',${now}000); insert into routine_steps(routine_id,product_id) values(1,1);"; }
+    due() { sql "delete from usage_log; update routines set reminder_minute=$(( $(date -r "$at" +%-H) * 60 + $(date -r "$at" +%-M) ));"; }
+    gone() { sql "insert into usage_log(product_id,day,routine_id,created_at) values(1,'$(date -r "$at" +%Y-%m-%d)',1,${now}000);"; } ;;
+  wrenchnote)
+    title='Oil change for Civic' opens='Oil change' clock_hour=9
+    seed() { sql "insert into vehicles(id,name) values(1,'Civic');"; }
+    due() { sql "delete from reminders; insert into reminders(id,vehicle_id,title,interval_days,last_done_date) values(1,1,'Oil change',30,$(midnight -v+7d -v-30d));"; }
+    gone() { sql "delete from reminders;"; } ;;
+  housetally)
+    title='Warranty ending soon' opens='Dishwasher' clock_hour=10
+    seed() { sql "insert into rooms(id,name) select 90,'Kitchen' where not exists (select 1 from rooms where id=90);"; }
+    due() { sql "delete from items; insert into items(id,room_id,name,warranty_expires,created_at) values(1,90,'Dishwasher',$(midnight -v+7d),$now);"; }
+    gone() { sql "delete from items;"; } ;;
   *) echo "no story for $app"; exit 2 ;;
 esac
+# `soon N`: a whole minute N minutes from now, or the app's own hour.
+[ -n "$clock_hour" ] && soon() { on_the_hour; }
+wait_for() { echo $(( at - $(date +%s) + 90 )); }
 
 # ---- Yes, then the app closed, then the reminder, then a tap.
 fresh; soon 6; seed; due
@@ -106,14 +127,16 @@ n=$(wc -l < "$out/pending-1-allowed.txt" | tr -d ' ')
 sit open-four-times testOpenAndClose TIMES=4
 held 2-opened-again
 check "opening the app again never doubles one" "$n" "$(wc -l < "$out/pending-2-opened-again.txt" | tr -d ' ')"
-sit app-killed testWaitAndTap "TITLE=$title" SHOT=killed WAIT=420 "OPENS=$opens" "NEVER_SAYS=$never"
+sit app-killed testWaitAndTap "TITLE=$title" SHOT=killed "WAIT=$(wait_for)" "OPENS=$opens" "NEVER_SAYS=$never"
 
 # ---- The phone restarted before the time, the app not opened after.
-xcrun simctl terminate "$udid" "$bundle" >/dev/null 2>&1; soon 6; due
-sit before-restart testOpenAndClose
-xcrun simctl shutdown "$udid"; sleep 5; boot
-held 3-after-restart
-sit after-restart testWaitAndTap "TITLE=$title" SHOT=restarted WAIT=480 "OPENS=$opens" "NEVER_SAYS=$never"
+if [ -z "$clock_hour" ]; then
+  xcrun simctl terminate "$udid" "$bundle" >/dev/null 2>&1; soon 6; due
+  sit before-restart testOpenAndClose
+  xcrun simctl shutdown "$udid"; sleep 5; boot
+  held 3-after-restart
+  sit after-restart testWaitAndTap "TITLE=$title" SHOT=restarted "WAIT=$(wait_for)" "OPENS=$opens" "NEVER_SAYS=$never"
+fi
 
 # ---- Changed, then gone.
 xcrun simctl terminate "$udid" "$bundle" >/dev/null 2>&1; soon 40; due; sit edited testOpenAndClose; held 4-edited
