@@ -270,8 +270,7 @@ void main() {
       await type('shift-card', '95');
       await save();
       log.check('% of sales rule without sales is refused', 'Enter your sales so the tip-out can be worked out.', await error());
-      await tester.drag(find.byKey(const Key('shift-form')), const Offset(0, 3000)); // back to the top of the form
-      await tester.pumpAndSettle();
+      await d.reveal(find.byKey(const Key('overnight-note')));
       log.check('overnight shift is explained', true, d.exists('overnight-note'));
       await type('shift-sales', '980');
       await save();

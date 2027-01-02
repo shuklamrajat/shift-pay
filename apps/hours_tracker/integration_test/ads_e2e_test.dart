@@ -302,6 +302,29 @@ void main() {
       await r.launch();
       await d.waitUntil(() => layout.bannerShown, 'banner on the next launch');
       log.check('next launch: the banner shows and sits on the navigation', true, layout.bannerSitsOnNav);
+
+      // The phone turned on its side with the ad up: Add and the ad together
+      // would leave a quarter of the screen for the week itself.
+      tester.view.devicePixelRatio = 3;
+      addTearDown(tester.view.reset);
+      tester.view.physicalSize = const Size(1206, 2622);
+      await tester.pumpAndSettle();
+      final asked = ads.bannerRequests;
+      tester.view.physicalSize = const Size(2622, 1206); // an iPhone 17 on its side
+      await tester.pumpAndSettle();
+      await saveScreen(tester, '$artifactRoot/outside_eea/sideways.png');
+      final add = tester.getRect(find.byKey(const Key('add-shift')));
+      log.check('(#18) sideways: the ad steps aside, Add stays, half the screen is left', [false, 0.0, true], [
+        layout.bannerShown,
+        layout.spaceAboveNav,
+        add.top >= 402 / 2 && add.bottom <= layout.navTop,
+      ]);
+      tester.view.physicalSize = const Size(1206, 2622);
+      await tester.pumpAndSettle();
+      log.check('(#18) upright again: the same ad is back, none was asked for', [true, asked], [
+        layout.bannerSitsOnNav,
+        ads.bannerRequests,
+      ]);
     } finally {
       await r.finish();
       semantics.dispose();
