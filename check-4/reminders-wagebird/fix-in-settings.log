@@ -1,0 +1,126 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun /Users/runner/work/shift-pay/shift-pay/out/.dd/Build/Products/ReminderProof_iphonesimulator26.5-arm64.xctestrun -destination id=4024FEFF-4446-430B-9F0A-1686D869C87B "-only-testing:ReminderProof/ReminderProof/test2FixInSettings"
+
+2027-01-02 14:19:12.180 xcodebuild[51204:149786] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2027-01-02 14:19:12.283 xcodebuild[51204:149786] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:4024FEFF-4446-430B-9F0A-1686D869C87B, OS:26.5, name:reminders-wagebird }
+{ platform:iOS Simulator, arch:x86_64, id:4024FEFF-4446-430B-9F0A-1686D869C87B, OS:26.5, name:reminders-wagebird }
+2027-01-02 14:19:30.866 xcodebuild[51204:149786] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2027-01-02 14:19:31.272 xcodebuild[51204:149786] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2027-01-02 14:19:51.786382+1030 ReminderProof-Runner[52590:153513] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2027-01-02 14:19:54.951.
+Test Suite 'ReminderProof.xctest' started at 2027-01-02 14:19:54.951.
+Test Suite 'ReminderProof' started at 2027-01-02 14:19:54.952.
+Test Case '-[ReminderProof.ReminderProof test2FixInSettings]' started.
+    t =     0.00s Start Test at 2027-01-02 14:19:54.952
+    t =     0.14s Set Up
+    t =     0.45s Open com.studioswiddle.wagebird
+    t =     0.45s     Launch com.studioswiddle.wagebird
+    t =     0.45s         Terminate com.studioswiddle.wagebird:50548
+    t =     2.66s         Setting up automation session
+objc[52590]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x10656c310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x1064d0398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =     3.10s         Wait for com.studioswiddle.wagebird to idle
+    t =    14.69s Waiting 3.0s for Any (First Match) to exist
+    t =    15.74s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    15.74s         Checking existence of `Any (First Match)`
+    t =    15.77s Checking existence of `Any (First Match)`
+    t =    15.78s Find the Any (First Match)
+    t =    15.85s Checking existence of `"Settings" Button`
+    t =    15.87s Find the "Settings" Button
+    t =    15.94s Checking existence of `"Settings" Button`
+    t =    15.97s Find the "Settings" Button
+    t =    16.16s Checking existence of `"Settings" Button`
+    t =    16.18s Find the "Settings" Button
+    t =    16.30s Checking existence of `"Settings" Button`
+    t =    16.34s Find the "Settings" Button
+    t =    16.47s Checking existence of `"Settings" Button`
+    t =    16.49s Find the "Settings" Button
+    t =    16.65s Checking existence of `"Settings" Button`
+    t =    16.67s Find the "Settings" Button
+    t =    16.93s Checking existence of `"Settings" Button`
+    t =    17.07s Find the "Settings" Button
+    t =    17.32s Checking existence of `"Settings" Button`
+    t =    17.35s Tap "Settings" Button
+    t =    17.35s     Wait for com.studioswiddle.wagebird to idle
+    t =    17.40s     Find the "Settings" Button
+    t =    17.55s     Check for interrupting elements affecting "Settings" Button
+    t =    17.90s     Synthesize event
+    t =    18.21s     Wait for com.studioswiddle.wagebird to idle
+    t =    20.26s Waiting 5.0s for Any (First Match) to exist
+    t =    21.31s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    21.31s         Checking existence of `Any (First Match)`
+    t =    21.51s Waiting 3.0s for Any (First Match) to exist
+    t =    22.55s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    22.55s         Checking existence of `Any (First Match)`
+    t =    22.59s Checking existence of `Any (First Match)`
+    t =    22.62s Find the Any (First Match)
+    t =    22.67s Checking existence of `"Open iPhone Settings" Button`
+    t =    22.69s Find the "Open iPhone Settings" Button
+    t =    22.75s Checking existence of `"Open iPhone Settings" Button`
+    t =    22.78s Find the "Open iPhone Settings" Button
+    t =    22.86s Checking existence of `"Open iPhone Settings" Button`
+    t =    22.92s Find the "Open iPhone Settings" Button
+    t =    22.97s Checking existence of `"Open iPhone Settings" Button`
+    t =    22.99s Find the "Open iPhone Settings" Button
+    t =    23.05s Checking existence of `"Open iPhone Settings" Button`
+    t =    23.08s Find the "Open iPhone Settings" Button
+    t =    23.15s Checking existence of `"Open iPhone Settings" Button`
+    t =    23.16s Find the "Open iPhone Settings" Button
+    t =    23.23s Checking existence of `"Open iPhone Settings" Button`
+    t =    23.25s Find the "Open iPhone Settings" Button
+    t =    23.30s Checking existence of `"Open iPhone Settings" Button`
+    t =    23.34s Tap "Open iPhone Settings" Button
+    t =    23.34s     Wait for com.studioswiddle.wagebird to idle
+    t =    23.34s     Find the "Open iPhone Settings" Button
+    t =    23.37s     Check for interrupting elements affecting "Open iPhone Settings" Button
+    t =    23.45s     Synthesize event
+    t =    24.11s     Wait for com.studioswiddle.wagebird to idle
+    t =    24.67s Wait for com.apple.Preferences to become Running Foreground
+    t =    28.45s Waiting 10.0s for Any (First Match) to exist
+    t =    29.45s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    29.45s         Checking existence of `Any (First Match)`
+    t =    32.62s         Capturing element debug description
+    t =    33.48s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    33.53s         Checking existence of `Any (First Match)`
+    t =    35.13s         Capturing element debug description
+    t =    35.48s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    35.58s         Checking existence of `Any (First Match)`
+    t =    35.95s         Capturing element debug description
+    t =    36.56s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    36.57s         Checking existence of `Any (First Match)`
+    t =    36.89s         Capturing element debug description
+    t =    37.47s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    37.47s         Checking existence of `Any (First Match)`
+    t =    37.71s         Capturing element debug description
+    t =    38.46s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    38.46s         Checking existence of `Any (First Match)`
+    t =    38.59s         Capturing element debug description
+    t =    38.59s     Checking existence of `Any (First Match)`
+    t =    38.72s Collecting debug information to assist test failure triage
+    t =    38.72s     Requesting snapshot of accessibility hierarchy for app with pid 53190
+    t =    39.13s Requesting snapshot of accessibility hierarchy for app with pid 32981
+    t =    39.55s Requesting snapshot of accessibility hierarchy for app with pid 32981
+/Users/runner/work/shift-pay/shift-pay/tool/ios_reminders/Tests/ReminderProof.swift:93: error: -[ReminderProof.ReminderProof test2FixInSettings] : XCTAssertTrue failed
+    t =    40.65s Tear Down
+Test Case '-[ReminderProof.ReminderProof test2FixInSettings]' failed (41.418 seconds).
+Test Suite 'ReminderProof' failed at 2027-01-02 14:20:36.371.
+	 Executed 1 test, with 1 failure (0 unexpected) in 41.418 (41.419) seconds
+Test Suite 'ReminderProof.xctest' failed at 2027-01-02 14:20:36.371.
+	 Executed 1 test, with 1 failure (0 unexpected) in 41.418 (41.420) seconds
+Test Suite 'Selected tests' failed at 2027-01-02 14:20:36.372.
+	 Executed 1 test, with 1 failure (0 unexpected) in 41.418 (41.421) seconds
+2027-01-02 14:21:15.810 xcodebuild[51204:149786] [MT] IDETestOperationsObserverDebug: 104.511 elapsed -- Testing started completed.
+2027-01-02 14:21:15.811 xcodebuild[51204:149786] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2027-01-02 14:21:15.812 xcodebuild[51204:149786] [MT] IDETestOperationsObserverDebug: 104.511 sec, +104.511 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/Library/Developer/Xcode/DerivedData/ReminderProof-coyilridonrafjfepocpxlgekpex/Logs/Test/Test-ReminderProof-2027.01.02_14-19-12-+1030.xcresult
+
+Failing tests:
+	ReminderProof.test2FixInSettings()
+
+** TEST EXECUTE FAILED **
+
+Testing started
