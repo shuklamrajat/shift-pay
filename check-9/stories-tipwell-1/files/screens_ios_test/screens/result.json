@@ -1,0 +1,27 @@
+{
+  "scenario": "tip_tracker: main screens at device size",
+  "timeZone": "EST",
+  "inputs": {},
+  "files": [],
+  "passed": false,
+  "checks": [
+    {
+      "name": "welcome: drawn at 2064x2752 with no error",
+      "expected": [],
+      "observed": [],
+      "pass": true
+    },
+    {
+      "name": "job_setup: drawn at 2064x2752 with no error",
+      "expected": [],
+      "observed": [],
+      "pass": true
+    },
+    {
+      "name": "no exception",
+      "expected": "none",
+      "observed": "Bad state: Timed out waiting for Found 0 widgets with key [<'add-shift'>]: []\n#0      E2eDriver.waitUntil (package:e2e_driver/e2e_driver.dart:23:40)\n<asynchronous suspension>\n#1      main.<anonymous closure> (file:///Users/runner/work/shift-pay/shift-pay/apps/tip_tracker/integration_test/screens_ios_test.dart:93:7)\n<asynchronous suspension>\n#2      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)\n<asynchronous suspension>\n#3      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)\n<asynchronous suspension>\n#4      StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)\n<asynchronous suspension>\n",
+      "pass": false
+    }
+  ]
+}

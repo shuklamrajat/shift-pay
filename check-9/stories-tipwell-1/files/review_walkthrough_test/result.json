@@ -1,0 +1,15 @@
+{
+  "scenario": "tip_tracker: App Review walkthrough",
+  "timeZone": "EST",
+  "inputs": {},
+  "files": [],
+  "passed": true,
+  "checks": [
+    {
+      "name": "opens on the welcome pages",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    }
+  ]
+}

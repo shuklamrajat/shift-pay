@@ -1,0 +1,185 @@
+{
+  "scenario": "tipwell: how was your shift?",
+  "timeZone": "EST",
+  "inputs": {
+    "shown": [
+      "2026-11-14 01:30:00.000 tips-2026-11-13@2026-11-14T01:30:00.000 \"How was your shift?\" \"Log it while you remember.\""
+    ]
+  },
+  "files": [],
+  "passed": true,
+  "checks": [
+    {
+      "name": "nothing asked, no card before a shift",
+      "expected": "0 | false",
+      "observed": "0 | false",
+      "pass": true
+    },
+    {
+      "name": "the first shift brings the card",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "the next two Fridays, 30 minutes after her usual end",
+      "expected": [
+        "2026-11-13 23:30",
+        "2026-11-20 23:30"
+      ],
+      "observed": [
+        "2026-11-13 23:30",
+        "2026-11-20 23:30"
+      ],
+      "pass": true
+    },
+    {
+      "name": "logged at 1:10 AM, it is Saturday’s shift [2]",
+      "expected": "2026-11-07",
+      "observed": "2026-11-07",
+      "pass": true
+    },
+    {
+      "name": "nights that end after midnight are asked after midnight [2]",
+      "expected": [
+        "2026-11-14 01:30",
+        "2026-11-15 01:30",
+        "2026-11-21 01:30",
+        "2026-11-22 01:30"
+      ],
+      "observed": [
+        "2026-11-14 01:30",
+        "2026-11-15 01:30",
+        "2026-11-21 01:30",
+        "2026-11-22 01:30"
+      ],
+      "pass": true
+    },
+    {
+      "name": "the words",
+      "expected": "How was your shift? / Log it while you remember.",
+      "observed": "How was your shift? / Log it while you remember.",
+      "pass": true
+    },
+    {
+      "name": "it asks with the app closed",
+      "expected": "2026-11-14 01:30 How was your shift?",
+      "observed": "2026-11-14 01:30 How was your shift?",
+      "pass": true
+    },
+    {
+      "name": "a tap opens a new shift on that Friday [2]",
+      "expected": "Fri, Nov 13",
+      "observed": "Fri, Nov 13",
+      "pass": true
+    },
+    {
+      "name": "logging it clears the lock screen [1]",
+      "expected": 0,
+      "observed": 0,
+      "pass": true
+    },
+    {
+      "name": "the middle end is 11 PM again, so 11:30 PM; tonight is Saturday’s [1, 2]",
+      "expected": [
+        "2026-11-14 23:30",
+        "2026-11-20 23:30",
+        "2026-11-21 23:30",
+        "2026-11-27 23:30",
+        "2026-11-28 23:30"
+      ],
+      "observed": [
+        "2026-11-14 23:30",
+        "2026-11-20 23:30",
+        "2026-11-21 23:30",
+        "2026-11-27 23:30",
+        "2026-11-28 23:30"
+      ],
+      "pass": true
+    },
+    {
+      "name": "tonight is logged and one Wednesday is no habit [1, 3]",
+      "expected": [
+        "2026-11-20 23:30",
+        "2026-11-21 23:30",
+        "2026-11-27 23:30",
+        "2026-11-28 23:30"
+      ],
+      "observed": [
+        "2026-11-20 23:30",
+        "2026-11-21 23:30",
+        "2026-11-27 23:30",
+        "2026-11-28 23:30"
+      ],
+      "pass": true
+    },
+    {
+      "name": "deleted: tonight is asked again [4]",
+      "expected": "2026-11-14 23:30",
+      "observed": "2026-11-14 23:30",
+      "pass": true
+    },
+    {
+      "name": "Undo: it isn’t [4]",
+      "expected": [
+        "2026-11-20 23:30",
+        "2026-11-21 23:30",
+        "2026-11-27 23:30",
+        "2026-11-28 23:30"
+      ],
+      "observed": [
+        "2026-11-20 23:30",
+        "2026-11-21 23:30",
+        "2026-11-27 23:30",
+        "2026-11-28 23:30"
+      ],
+      "pass": true
+    },
+    {
+      "name": "a tap leaves the half-typed shift alone [6]",
+      "expected": "99",
+      "observed": "99",
+      "pass": true
+    },
+    {
+      "name": "Thursdays too, because she said so [5]",
+      "expected": "2026-11-19 23:30",
+      "observed": "2026-11-19 23:30",
+      "pass": true
+    },
+    {
+      "name": "and no Saturdays",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "name": "10:15 AM reads as the morning after",
+      "expected": "10:15 AM, the morning after",
+      "observed": "10:15 AM, the morning after",
+      "pass": true
+    },
+    {
+      "name": "and is planned so",
+      "expected": [
+        "2026-11-20 10:15",
+        "2026-11-21 10:15",
+        "2026-11-27 10:15",
+        "2026-11-28 10:15"
+      ],
+      "observed": [
+        "2026-11-20 10:15",
+        "2026-11-21 10:15",
+        "2026-11-27 10:15",
+        "2026-11-28 10:15"
+      ],
+      "pass": true
+    },
+    {
+      "name": "her choice outlives a restart",
+      "expected": 4,
+      "observed": 4,
+      "pass": true
+    }
+  ]
+}
