@@ -128,11 +128,11 @@ class ShiftsTab extends ConsumerWidget {
           Card(
             key: const Key('backup-nudge'),
             margin: const EdgeInsets.fromLTRB(16, 4, 16, 4),
-            child: ListTile(
+            child: ChoiceTile(
               leading: const Icon(Icons.cloud_upload_outlined),
               title: Text(offDevice == null ? 'Save a backup off this phone' : 'Time for a fresh backup'),
               subtitle: Text('${all.length} shifts are only on this phone. One tap saves them to Drive or email.'),
-              trailing: FilledButton.tonal(
+              choice: FilledButton.tonal(
                 key: const Key('backup-nudge-save'),
                 onPressed: () => saveBackupOffDevice(context, ref),
                 child: const Text('Save'),
@@ -360,13 +360,13 @@ class _ShiftRow extends ConsumerWidget {
     final v = await showModalBottomSheet<String>(
       context: context,
       builder: (c) => SafeArea(
-        child: Column(
+        child: SingleChildScrollView(child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             ListTile(key: const Key('row-duplicate'), leading: const Icon(Icons.copy), title: const Text('Duplicate'), subtitle: const Text('Same job and hours, today’s date'), onTap: () => Navigator.pop(c, 'dup')),
             ListTile(key: const Key('row-delete'), leading: const Icon(Icons.delete_outline), title: const Text('Delete'), onTap: () => Navigator.pop(c, 'del')),
           ],
-        ),
+        )),
       ),
     );
     if (!context.mounted) return;

@@ -291,10 +291,10 @@ void main() {
       await tapKey('hours-plus');
       await tapKey('hours-plus');
       await tapKey('hours-plus');
-      final stepped = tester.widget<TextField>(find.byKey(const Key('shift-hours'))).controller!.text;
+      final stepped = await d.fieldText('shift-hours');
       await tapKey('hours-minus');
       log.check('+ and − move the hours a quarter at a time', '5.75 then 5.5',
-          '$stepped then ${tester.widget<TextField>(find.byKey(const Key('shift-hours'))).controller!.text}');
+          '$stepped then ${await d.fieldText('shift-hours')}');
       await tester.pumpAndSettle();
       log.check('s3 rule tip-out', r'Tip-out $18.30', await text('tipout-auto'));
       await tapKey('tipout-edit');
@@ -344,7 +344,8 @@ void main() {
 
       // ---------------- edit, discard, delete + undo ----------------
       await tapKey('shift-row-1');
-      log.check('edit shows saved card amount', '141.50', tester.widget<TextField>(find.byKey(const Key('shift-card'))).controller!.text);
+      await d.reveal(find.byKey(const Key('shift-card')));
+      log.check('edit shows saved card amount', '141.50', await d.fieldText('shift-card'));
       await type('shift-card', '151.50');
       await save();
       log.check('s1 after fixing card tips', r'$210.15', await text('shift-row-total-1'));
@@ -379,8 +380,8 @@ void main() {
       await tapKey('add-shift');
       await d.waitFor(find.byKey(const Key('draft-resume')));
       await tapKey('draft-resume');
-      log.check('draft brings back the start time', '17:00', tester.widget<TextField>(find.byKey(const Key('shift-start'))).controller!.text);
-      log.check('draft brings back the cash', '50', tester.widget<TextField>(find.byKey(const Key('shift-cash'))).controller!.text);
+      log.check('draft brings back the start time', '17:00', await d.fieldText('shift-start'));
+      log.check('draft brings back the cash', '50', await d.fieldText('shift-cash'));
       await back();
       await tapKey('discard');
       log.check('discarded draft is gone', null, prefs.getString(TipPrefs.draftKey));

@@ -127,23 +127,7 @@ class _ShiftEditScreenState extends ConsumerState<ShiftEditScreen> {
           title: Text(widget.shift == null ? 'Add shift' : 'Edit shift'),
           // Why Save was refused (an overlapping shift, say). Pinned here: as the
           // form's last line it sat under the keyboard on the Fold unfolded.
-          bottom: _error == null
-              ? null
-              : PreferredSize(
-                  preferredSize: Size.fromHeight(MediaQuery.textScalerOf(context).scale(40) + 24),
-                  child: Container(
-                    width: double.infinity,
-                    color: Theme.of(context).colorScheme.errorContainer,
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                    child: Text(
-                      _error!,
-                      key: const Key('shift-error'),
-                      maxLines: 3,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(color: Theme.of(context).colorScheme.onErrorContainer),
-                    ),
-                  ),
-                ),
+          bottom: _error == null ? null : errorBar(context, _error!, key: const Key('shift-error')),
           actions: [
             TextButton(key: const Key('save-shift'), onPressed: _saving ? null : _save, child: const Text('Save')),
             if (widget.shift != null)

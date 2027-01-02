@@ -175,24 +175,19 @@ class _PayTabState extends ConsumerState<PayTab> {
         if (s != null && range != null)
           Padding(
             padding: const EdgeInsets.all(12),
-            child: Row(
+            child: SideBySide(
               children: [
-                Expanded(
-                  child: OutlinedButton.icon(
-                    key: const Key('export-csv'),
-                    icon: const Icon(Icons.table_chart_outlined),
-                    label: const Text('CSV'),
-                    onPressed: s.shifts.isEmpty ? null : () => _export(job, s, range.$1, range.$2, pdf: false),
-                  ),
+                OutlinedButton.icon(
+                  key: const Key('export-csv'),
+                  icon: const Icon(Icons.table_chart_outlined),
+                  label: const Text('CSV'),
+                  onPressed: s.shifts.isEmpty ? null : () => _export(job, s, range.$1, range.$2, pdf: false),
                 ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: FilledButton.icon(
-                    key: const Key('export-pdf'),
-                    icon: const Icon(Icons.picture_as_pdf_outlined),
-                    label: const Text('PDF timesheet'),
-                    onPressed: s.shifts.isEmpty ? null : () => _export(job, s, range.$1, range.$2, pdf: true),
-                  ),
+                FilledButton.icon(
+                  key: const Key('export-pdf'),
+                  icon: const Icon(Icons.picture_as_pdf_outlined),
+                  label: const Text('PDF timesheet'),
+                  onPressed: s.shifts.isEmpty ? null : () => _export(job, s, range.$1, range.$2, pdf: true),
                 ),
               ],
             ),
@@ -201,31 +196,37 @@ class _PayTabState extends ConsumerState<PayTab> {
     );
   }
 
-  Widget _line(String label, int min, int cents, String Function(int) m, String key, Color color) => Padding(
-    padding: const EdgeInsets.symmetric(vertical: 6),
-    child: Row(
-      children: [
-        Container(
-          width: 10,
-          height: 10,
-          decoration: BoxDecoration(color: color, shape: BoxShape.circle),
-        ),
-        const SizedBox(width: 10),
-        Expanded(child: Text(label)),
-        Text('${decimalHours(min)} h', key: Key('$key-hours')),
-        const SizedBox(width: 16),
-        SizedBox(
-          width: 110,
-          child: Text(
-            m(cents),
-            key: Key('$key-pay'),
-            textAlign: TextAlign.right,
-            style: const TextStyle(fontWeight: FontWeight.w700),
-          ),
-        ),
-      ],
-    ),
-  );
+  Widget _line(String label, int min, int cents, String Function(int) m, String key, Color color) {
+    final dot = Container(
+      width: 10,
+      height: 10,
+      decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+    );
+    final hours = Text('${decimalHours(min)} h', key: Key('$key-hours'));
+    final pay = Text(m(cents), key: Key('$key-pay'), textAlign: TextAlign.right, style: const TextStyle(fontWeight: FontWeight.w700));
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      // Name, hours and pay on one line; the figures go under the name once
+      // the text is large.
+      child: bigText(context)
+          ? Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(children: [dot, const SizedBox(width: 10), Expanded(child: Text(label))]),
+                Padding(
+                  padding: const EdgeInsets.only(left: 20, top: 2),
+                  child: SizedBox(
+                    width: double.infinity,
+                    child: Wrap(alignment: WrapAlignment.spaceBetween, spacing: 12, children: [hours, pay]),
+                  ),
+                ),
+              ],
+            )
+          : Row(
+              children: [dot, const SizedBox(width: 10), Expanded(child: Text(label)), hours, const SizedBox(width: 16), SizedBox(width: 110, child: pay)],
+            ),
+    );
+  }
 }
 
 /// Total pay counting up, with a bar showing how it splits between regular,

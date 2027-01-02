@@ -35,10 +35,10 @@ class SettingsTab extends ConsumerWidget {
           trailing: const Icon(Icons.chevron_right),
           onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const BackupScreen())),
         ),
-        ListTile(
+        ChoiceTile(
           leading: const Icon(Icons.calendar_view_week),
           title: const Text('Week starts on'),
-          trailing: DropdownButton<int>(
+          choice: DropdownButton<int>(
             key: const Key('settings-week-start'),
             value: s.weekStartsOn,
             items: const [
@@ -49,11 +49,11 @@ class SettingsTab extends ConsumerWidget {
             onChanged: (v) => v == null ? null : n.setWeekStart(v),
           ),
         ),
-        ListTile(
+        ChoiceTile(
           leading: const Icon(Icons.payments_outlined),
           title: const Text('Pay period'),
           subtitle: s.payKind == PayPeriodKind.semimonthly ? const Text('1st to 15th, 16th to month end') : null,
-          trailing: DropdownButton<PayPeriodKind>(
+          choice: DropdownButton<PayPeriodKind>(
             key: const Key('settings-pay-kind'),
             value: s.payKind,
             items: const [

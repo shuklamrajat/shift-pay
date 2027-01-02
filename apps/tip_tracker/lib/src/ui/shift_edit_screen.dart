@@ -493,7 +493,7 @@ class _ShiftEditScreenState extends ConsumerState<ShiftEditScreen> {
                         key: const Key('shift-hours'),
                         controller: _hours,
                         keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                        decoration: const InputDecoration(labelText: 'Hours worked', hintText: '6.5 or 6:30', prefixIcon: Icon(Icons.timelapse)),
+                        decoration: const InputDecoration(labelText: 'Hours', hintText: '6.5 or 6:30', prefixIcon: Icon(Icons.timelapse)),
                       ),
                     ),
                   ),
@@ -538,7 +538,7 @@ class _ShiftEditScreenState extends ConsumerState<ShiftEditScreen> {
               MoneyField(
                 controller: _tipIn,
                 fieldKey: const Key('shift-tipin'),
-                label: 'Tip-in from coworkers',
+                label: 'Tip-in received',
                 icon: Icons.move_down,
                 symbol: symbol,
                 helper: 'What servers tipped out to you',
@@ -562,29 +562,25 @@ class _ShiftEditScreenState extends ConsumerState<ShiftEditScreen> {
                 child: Padding(
                   padding: const EdgeInsets.fromLTRB(12, 8, 8, 8),
                   child: _tipOutEdited
-                      ? Row(
-                          children: [
-                            Expanded(
-                              child: MoneyField(
-                                controller: _tipOut,
-                                fieldKey: const Key('shift-tipout'),
-                                label: 'Tip-out (edited)',
-                                icon: Icons.call_split,
-                                symbol: symbol,
-                              ),
-                            ),
-                            TextButton(
-                              key: const Key('tipout-reset'),
-                              onPressed: () {
-                                setState(() {
-                                  _tipOutEdited = false;
-                                  _tipOut.clear();
-                                });
-                                _changed();
-                              },
-                              child: const Text('Use rule'),
-                            ),
-                          ],
+                      ? HeadAndControl(
+                          head: MoneyField(
+                            controller: _tipOut,
+                            fieldKey: const Key('shift-tipout'),
+                            label: 'Tip-out (edited)',
+                            icon: Icons.call_split,
+                            symbol: symbol,
+                          ),
+                          control: TextButton(
+                            key: const Key('tipout-reset'),
+                            onPressed: () {
+                              setState(() {
+                                _tipOutEdited = false;
+                                _tipOut.clear();
+                              });
+                              _changed();
+                            },
+                            child: const Text('Use rule'),
+                          ),
                         )
                       : Row(
                           children: [
@@ -633,7 +629,7 @@ class _ShiftEditScreenState extends ConsumerState<ShiftEditScreen> {
               controller: _note,
               maxLength: 500,
               maxLines: 2,
-              decoration: const InputDecoration(labelText: 'Notes', hintText: 'Section, drawer count, anything to remember', prefixIcon: Icon(Icons.edit_note)),
+              decoration: const InputDecoration(labelText: 'Notes', hintText: 'Section, drawer count…', prefixIcon: Icon(Icons.edit_note)),
             ),
             const SizedBox(height: 8),
             _SummaryCard(math: math, money: money),

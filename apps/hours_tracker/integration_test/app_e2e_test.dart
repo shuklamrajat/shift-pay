@@ -318,7 +318,7 @@ void main() {
       // Second job is a Pro feature: the paywall must appear first.
       await tapKey('tab-jobs');
       await tapKey('add-job');
-      await waitFor(find.byKey(const Key('offer-pro_annual')));
+      await E2eDriver(tester).waitSeen('offer-pro_annual');
       log.check('paywall shown for a second job', 1, find.byKey(const Key('paywall')).evaluate().length);
       await shots.take('3_pro');
       // Buying Pro sets off confetti. It falls over the next screen and must

@@ -269,7 +269,7 @@ class _JobEditScreenState extends ConsumerState<JobEditScreen> {
             MoneyField(
               controller: _wage,
               fieldKey: const Key('job-wage'),
-              label: 'Hourly wage (before tips)',
+              label: 'Wage before tips',
               icon: Icons.schedule,
               symbol: symbol,
               helper: 'Leave empty if you only earn tips',

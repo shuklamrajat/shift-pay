@@ -76,10 +76,10 @@ class StatsTab extends ConsumerWidget {
             key: const Key('stats-kind'),
             showSelectedIcon: false,
             segments: const [
-              ButtonSegment(value: PeriodKind.week, label: Text('Week')),
-              ButtonSegment(value: PeriodKind.month, label: Text('Month')),
-              ButtonSegment(value: PeriodKind.year, label: Text('Year')),
-              ButtonSegment(value: PeriodKind.all, label: Text('All')),
+              ButtonSegment(value: PeriodKind.week, label: FitOneLine(child: Text('Week'))),
+              ButtonSegment(value: PeriodKind.month, label: FitOneLine(child: Text('Month'))),
+              ButtonSegment(value: PeriodKind.year, label: FitOneLine(child: Text('Year'))),
+              ButtonSegment(value: PeriodKind.all, label: FitOneLine(child: Text('All'))),
             ],
             selected: {kind},
             onSelectionChanged: (s) => ref.read(statsPeriodProvider.notifier).kind(s.first),
@@ -197,12 +197,29 @@ class StatsTab extends ConsumerWidget {
     );
   }
 
-  Widget _row(String a, String b, String key, {Color? dot}) => ListTile(
-    dense: true,
-    leading: dot == null ? const SizedBox(width: 12) : CircleAvatar(radius: 6, backgroundColor: dot),
-    minLeadingWidth: 12,
-    title: Text(a),
-    trailing: Text(b, key: Key(key), style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15)),
+  Widget _row(String a, String b, String key, {Color? dot}) => Builder(
+    builder: (context) {
+      final mark = dot == null ? const SizedBox(width: 12) : CircleAvatar(radius: 6, backgroundColor: dot);
+      final amount = Text(b, key: Key(key), style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15));
+      if (!bigText(context)) return ListTile(dense: true, leading: mark, minLeadingWidth: 12, title: Text(a), trailing: amount);
+      // The amount goes under a long name once the text is large.
+      return Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        child: Row(
+          children: [
+            mark,
+            const SizedBox(width: 16),
+            Expanded(
+              child: Wrap(
+                alignment: WrapAlignment.spaceBetween,
+                spacing: 12,
+                children: [Text(a, style: Theme.of(context).textTheme.bodyMedium), amount],
+              ),
+            ),
+          ],
+        ),
+      );
+    },
   );
 
   /// Best night of the week by real hourly rate. Needs two shifts on a
@@ -329,13 +346,13 @@ class StatsTab extends ConsumerWidget {
     final kind = await showModalBottomSheet<String>(
       context: context,
       builder: (c) => SafeArea(
-        child: Column(
+        child: SingleChildScrollView(child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             ListTile(key: const Key('export-csv'), leading: const Icon(Icons.table_view_outlined), title: const Text('Spreadsheet (CSV)'), onTap: () => Navigator.pop(c, 'csv')),
             ListTile(key: const Key('export-pdf'), leading: const Icon(Icons.picture_as_pdf_outlined), title: const Text('Report (PDF)'), onTap: () => Navigator.pop(c, 'pdf')),
           ],
-        ),
+        )),
       ),
     );
     if (kind == null) return;
