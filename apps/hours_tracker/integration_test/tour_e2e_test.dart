@@ -35,7 +35,6 @@ const artifactRoot = String.fromEnvironment('ARTIFACT_DIR', defaultValue: 'test-
 const dir = '$artifactRoot/tour';
 const addKey = 'add-shift';
 const replayTab = 'tab-pay';
-const addHiddenOnReplayTab = true;
 const formKey = 'shift-date';
 const homeTab = 'tab-week';
 
@@ -101,7 +100,9 @@ void main() {
       return f.evaluate().isEmpty ? null : tester.getRect(f);
     }
 
-    Rect target(String key) => tester.getRect(find.byKey(Key(key))).inflate(8);
+    // 'a|b' is whichever of the two is on screen.
+    Rect target(String key) =>
+        tester.getRect(find.byWidgetPredicate((w) => key.split('|').any((k) => w.key == Key(k)))).inflate(8);
     bool near(Rect? a, Rect b) =>
         a != null &&
         (a.left - b.left).abs() < 1 &&
@@ -224,20 +225,8 @@ void main() {
       await d.tapKey('open-settings');
       await d.tapKey('settings-tour');
       await d.waitFor(find.byKey(const Key('tour')));
-      if (addHiddenOnReplayTab) {
-        final card = tester.getRect(find.byKey(const Key('tour-card')));
-        final screen = tester.getRect(find.byKey(const Key('tour')));
-        log.check(
-          'launch 4 (#8): stop 1 has no spotlight when its control is off screen',
-          [expectedStops[0].$2, null],
-          [title(), spot()],
-        );
-        log.check('launch 4 (#8): its card sits in the middle', true, (card.center.dy - screen.center.dy).abs() < 2);
-        await saveScreen(tester, '$dir/no_target.png');
-        log.files['no_target.png'] = '$dir/no_target.png';
-      } else {
-        await checkStop(0, 'launch 4 (another tab)');
-      }
+      // The tour brings the first tab back, so stop 1 has its control.
+      await checkStop(0, 'launch 4 (another tab)');
       await tapTour('tour-next');
       await checkStop(1, 'launch 4');
       await tapTour('tour-skip');

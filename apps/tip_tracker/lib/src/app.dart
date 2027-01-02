@@ -12,7 +12,7 @@ const featureExport = 'export';
 const featureMultipleJobs = 'multiple_jobs';
 
 /// Kept in step with pubspec.yaml's version name.
-const tipsAppVersion = '0.2.0';
+const tipsAppVersion = '0.3.0';
 
 const tipsConfig = AppConfig(
   appName: 'Tipwell',
@@ -25,6 +25,12 @@ const tipsConfig = AppConfig(
   accentColor: gold,
   gradientEndColor: Color(0xFF00695C),
   paywallScene: proScene,
+  reminders: ReminderCopy(
+    cardTitle: 'Want a nudge after your shift?',
+    cardBody: 'We ask on the nights you usually work, unless you’ve already logged it.',
+    what: 'A nudge to log your tips after a shift',
+    nothingYet: 'On. Pick the nights you work below.',
+  ),
   logo: tipLogo,
   privacyNote:
       'Everything you enter stays on this device. There is no account and no server, so there is nothing to log in to or get locked out of.',
@@ -50,7 +56,7 @@ const tipsConfig = AppConfig(
   ],
   tour: [
     TourStep(
-      target: 'add-shift',
+      target: 'empty-add-shift|add-shift',
       icon: Icons.add_card,
       title: 'Log a shift',
       body: 'Tap here at the end of every shift. The tip-out and your real hourly rate work themselves out.',

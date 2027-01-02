@@ -265,7 +265,7 @@ class StatsTab extends ConsumerWidget {
     int weekStartsOn,
     DateTime now,
   ) {
-    String dm(DateTime d) => '${d.day} ${_months[d.month - 1]}';
+    String dm(DateTime d) => PhoneFormat.current.monthDay(d);
     switch (p.kind) {
       case PeriodKind.week:
         return [
@@ -275,7 +275,7 @@ class StatsTab extends ConsumerWidget {
               final k = dayKey(d);
               return (
                 label: weekdayShort[d.weekday - 1],
-                title: '${weekdayShort[d.weekday - 1]} ${dm(d)}',
+                title: PhoneFormat.current.weekdayDate(d),
                 shifts: shifts.where((s) => s.day == k).toList(),
                 hi: k == dayKey(now),
               );

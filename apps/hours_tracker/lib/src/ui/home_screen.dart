@@ -25,6 +25,16 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    // A tapped reminder opens the week, where Clock out is.
+    // The tour points at the first tab, wherever it was replayed from.
+    ref.listen(tourControllerProvider.select((t) => t.active), (_, on) {
+      if (on) setState(() => _tab = 0);
+    });
+    ref.listen(reminderTapProvider, (_, tap) {
+      if (tap == null) return;
+      if (backToHome(context)) setState(() => _tab = 0);
+      WidgetsBinding.instance.addPostFrameCallback((_) => ref.read(reminderTapProvider.notifier).done());
+    });
     final jobsAsync = ref.watch(jobsProvider);
     final jobs = jobsAsync.value;
     final job = ref.watch(currentJobProvider);
@@ -82,18 +92,18 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           ),
         ],
       ),
-      floatingActionButton: _tab == 0
-          ? FloatingActionButton.extended(
-              key: const Key('add-shift'),
-              icon: const Icon(Icons.add),
-              label: const Text('Add shift'),
-              onPressed: () => Navigator.push(
-                context,
-                MaterialPageRoute(builder: (_) => ShiftEditScreen(job: ref.read(currentJobProvider)!)),
-              ),
-            )
-          : null,
       bottomNavigationBar: AdDock(
+        add: DockedAdd(
+          buttonKey: const Key('add-shift'),
+          icon: Icons.add,
+          label: 'Add shift',
+          onPressed: _tab != 0
+              ? null
+              : () => Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => ShiftEditScreen(job: ref.read(currentJobProvider)!)),
+                ),
+        ),
         child: NavigationBar(
           selectedIndex: _tab,
           onDestinationSelected: (i) => setState(() => _tab = i),
@@ -116,7 +126,6 @@ class ClockBanner extends ConsumerWidget {
     final open = ref.watch(openShiftProvider).value;
     final job = ref.watch(currentJobProvider);
     final jobs = ref.watch(jobsProvider).value ?? const [];
-    final use24 = MediaQuery.of(context).alwaysUse24HourFormat;
 
     if (open != null) {
       final openJob = jobs.where((j) => j.id == open.jobId).firstOrNull;
@@ -128,7 +137,7 @@ class ClockBanner extends ConsumerWidget {
           textColor: brand.onBrand,
           leading: const _LivePulse(),
           title: Text(
-            'On the clock since ${clock(open.start, use24h: use24)}',
+            'On the clock since ${clock(open.start)}',
             style: const TextStyle(fontWeight: FontWeight.w700),
           ),
           subtitle: Row(

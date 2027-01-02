@@ -217,16 +217,17 @@ void main() {
       await tester.pumpAndSettle();
       log.check('rule preview while typing', 'Tip-out 3% of sales', await text('rule-preview'));
       await tapIn('job-pay-kind', 'Every 2 wks');
-      log.check('pay period starts from the Settings anchor', 'Mon 5 Jan 2026', await text('job-pay-anchor-label'));
+      log.check('pay period starts from the Settings anchor', 'Mon, Jan 5, 2026', await text('job-pay-anchor-label'));
       await shots.take('02_job_setup');
       await tapKey('job-save');
-      await d.waitFor(find.byKey(const Key('add-shift')));
+      await d.waitFor(find.byKey(const Key('empty-add-shift')));
       await skipTourIfShown();
+      log.check('an empty list has one Add button, its own', false, d.exists('add-shift'));
       log.check('empty shifts state', true, d.exists('shifts-empty'));
 
       // ---------------- s1: a normal Monday ----------------
       await tapKey('empty-add-shift'); // the empty state's own button
-      log.check('s1 date defaults to today', 'Mon 9 Nov', await text('shift-date-label'));
+      log.check('s1 date defaults to today', 'Mon, Nov 9', await text('shift-date-label'));
       await type('shift-start', '16:00');
       await type('shift-end', '23:00');
       await type('shift-break', '30');
@@ -255,7 +256,7 @@ void main() {
       // ---------------- s2: overnight, logged after midnight, with mistakes ----------------
       clock.now = DateTime(2026, 11, 11, 1, 30);
       await tapKey('add-shift');
-      log.check('after midnight the day defaults to last night', 'Tue 10 Nov', await text('shift-date-label'));
+      log.check('after midnight the day defaults to last night', 'Tue, Nov 10', await text('shift-date-label'));
       await type('shift-start', '10:00');
       await type('shift-end', '10:20');
       await type('shift-break', '30');
@@ -335,9 +336,9 @@ void main() {
       log.check('best hourly rate is celebrated', true, (await snackText()).contains('best hourly rate'));
       log.check('s4 row', r'$462.50', await text('shift-row-total-4'));
       log.check('this week on the Shifts tab', r'$929.41', await text('week-total'));
-      log.check('all jobs: the Settings pay period (weekly)', r'Weekly pay 9 Nov to 15 Nov: $929.41', await text('pay-period-total'));
+      log.check('all jobs: the Settings pay period (weekly)', r'Weekly pay Nov 9 to Nov 15: $929.41', await text('pay-period-total'));
       await tapKey('filter-job-1');
-      log.check('Luna picked: its own every-2-weeks pay period', r'Every 2 weeks pay 9 Nov to 22 Nov: $466.91', await text('pay-period-total'));
+      log.check('Luna picked: its own every-2-weeks pay period', r'Every 2 weeks pay Nov 9 to Nov 22: $466.91', await text('pay-period-total'));
       await tapKey('filter-all');
 
       // ---------------- edit, discard, delete + undo ----------------
@@ -407,7 +408,7 @@ void main() {
       await tapKey('add-shift');
       log.check('job stays Luna after a Luna shift', true, tester.widget<ChoiceChip>(find.byKey(const Key('shift-job-1'))).selected);
       await tapKey('day-yesterday');
-      log.check('Yesterday chip sets Friday', 'Fri 20 Nov', await text('shift-date-label'));
+      log.check('Yesterday chip sets Friday', 'Fri, Nov 20', await text('shift-date-label'));
       await type('shift-hours', '6');
       await type('shift-cash', '150');
       await type('shift-card', '150');
@@ -425,7 +426,7 @@ void main() {
       log.check('this week hourly', r'$37.55/h', await text('stats-rate'));
       log.check('this week hours', '12h', await text('stats-hours'));
       await tapKey('stats-prev');
-      log.check('last week title', '9 Nov 2026 to 15 Nov 2026', await text('stats-period'));
+      log.check('last week title', 'Nov 9, 2026 to Nov 15, 2026', await text('stats-period'));
       log.check('last week take-home', r'$939.41', await text('stats-takehome'));
       log.check('last week hourly', r'$36.48/h', await text('stats-rate'));
       log.check('last week hours', '25h 45m', await text('stats-hours'));
@@ -437,7 +438,7 @@ void main() {
       log.check('last week wages', r'$73.51', await text('stats-wages'));
       log.check('last week tax set-aside 15%', r'$140.91', await text('stats-tax'));
       await tapKey('stats-bar-4'); // Friday's bar
-      log.check('tapping a day’s bar names it', 'Fri 13 Nov', await text('stats-bar-title'));
+      log.check('tapping a day’s bar names it', 'Fri, Nov 13', await text('stats-bar-title'));
       log.check('and shows its numbers', r'$528.22 take-home · 12h · $44.02/h · 2 shifts', (await text('stats-bar-numbers')).replaceAll('\u2060', ''));
       {
         // Readable: WCAG asks 4.5:1 for body text.
@@ -461,7 +462,7 @@ void main() {
       log.check('November hours', '37h 45m', await text('stats-hours'));
       log.check('November tax set-aside', r'$208.50', await text('stats-tax'));
       await tapKey('stats-bar-2');
-      log.check('a month’s week bar', r'9 Nov to 15 Nov: $939.41 take-home · 25h 45m · $36.48/h · 4 shifts',
+      log.check('a month’s week bar', r'Nov 9 to Nov 15: $939.41 take-home · 25h 45m · $36.48/h · 4 shifts',
           '${await text('stats-bar-title')}: ${(await text('stats-bar-numbers')).replaceAll('\u2060', '')}');
       await tapKey('stats-bar-close');
       log.check('best night', 'Fridays pay best', await text('stats-best-day'));
@@ -502,7 +503,7 @@ void main() {
       // ---------------- backup: save off the phone ----------------
       await tapKey('tab-settings');
       log.check('About names the version and the maker', true,
-          (await text('settings-about-text')).endsWith('Version 0.2.0 · Made by Devs at Widdle Studios'));
+          (await text('settings-about-text')).endsWith('Version 0.3.0 · Made by Devs at Widdle Studios'));
       await tapKey('settings-backup');
       log.check('last backup is the daily one from today', true, (await text('backup-last')).startsWith('Today'));
       log.check('never saved off the phone yet', 'Never saved off this phone', await text('backup-offdevice'));
@@ -569,7 +570,7 @@ void main() {
       diskFull = false;
       await tapKey('backup-row-${daily.uri.pathSegments.last}');
       await d.waitFor(find.byKey(const Key('restore-preview')));
-      log.check('preview of the 15 Nov backup', '4 shifts and 2 jobs, 9 Nov 2026 to 13 Nov 2026', await text('restore-preview-counts'));
+      log.check('preview of the 15 Nov backup', '4 shifts and 2 jobs, Nov 9, 2026 to Nov 13, 2026', await text('restore-preview-counts'));
       await shots.take('07_restore_preview');
       await tapKey('restore-confirm');
       await d.waitFor(find.textContaining('Restored 4 shifts'));
@@ -577,7 +578,7 @@ void main() {
       final safety = phone.backups.listSync().firstWhere((f) => f.path.contains('tips-safety-')) as File;
       await tapKey('backup-row-${safety.uri.pathSegments.last}');
       await d.waitFor(find.byKey(const Key('restore-preview')));
-      log.check('the safety copy holds what was replaced', '6 shifts and 2 jobs, 9 Nov 2026 to 20 Nov 2026', await text('restore-preview-counts'));
+      log.check('the safety copy holds what was replaced', '6 shifts and 2 jobs, Nov 9, 2026 to Nov 20, 2026', await text('restore-preview-counts'));
       await tapKey('restore-confirm');
       await d.waitFor(find.textContaining('Restored 6 shifts'));
       log.check('each restore kept a safety copy', 2, phone.backups.listSync().where((f) => f.path.contains('tips-safety-')).length);
@@ -597,7 +598,7 @@ void main() {
       nextPick = backupBytes;
       await tapKey('first-run-restore');
       await d.waitFor(find.byKey(const Key('restore-preview')));
-      log.check('new phone preview', '6 shifts and 2 jobs, 9 Nov 2026 to 20 Nov 2026', await text('restore-preview-counts'));
+      log.check('new phone preview', '6 shifts and 2 jobs, Nov 9, 2026 to Nov 20, 2026', await text('restore-preview-counts'));
       await tapKey('restore-confirm');
       await d.waitFor(find.byKey(const Key('add-shift')));
       await skipTourIfShown();

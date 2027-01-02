@@ -1,4 +1,4 @@
-import 'package:intl/intl.dart';
+import 'package:app_core/app_core.dart' show PhoneFormat, parseClock;
 
 String hm(int minutes) {
   final h = minutes ~/ 60, m = minutes % 60;
@@ -16,9 +16,10 @@ String isoDate(DateTime d) => '${d.year}-${d.month.toString().padLeft(2, '0')}-$
 
 String hhmm(DateTime d) => '${d.hour.toString().padLeft(2, '0')}:${d.minute.toString().padLeft(2, '0')}';
 
-String clock(DateTime d, {required bool use24h}) => use24h ? hhmm(d) : DateFormat.jm().format(d);
+/// "2:30 PM" or "14:30", and "Fri, Nov 20" or "Fri 20 Nov": the phone's way.
+String clock(DateTime d) => PhoneFormat.current.time(d);
 
-String dayLabel(DateTime d) => DateFormat('EEE d MMM').format(d);
+String dayLabel(DateTime d) => PhoneFormat.current.weekdayDate(d);
 
 DateTime? parseIsoDate(String s) {
   final m = RegExp(r'^\s*(\d{4})-(\d{1,2})-(\d{1,2})\s*$').firstMatch(s);
@@ -29,23 +30,5 @@ DateTime? parseIsoDate(String s) {
   return dt;
 }
 
-/// Parses what people type for a time: "6", "06:00", "6:30", "1830",
-/// "6am", "6:30 pm", "12am". Returns minutes after midnight or null.
-int? parseTimeOfDay(String input) {
-  final s = input.trim().toLowerCase().replaceAll('.', '').replaceAll(' ', '');
-  final m = RegExp(r'^(\d{1,2})(?::?(\d{2}))?(am|pm|a|p)?$').firstMatch(s);
-  if (m == null) return null;
-  var h = int.parse(m.group(1)!);
-  final min = int.parse(m.group(2) ?? '0');
-  final ap = m.group(3);
-  if (min > 59) return null;
-  if (ap != null) {
-    if (h < 1 || h > 12) return null;
-    final pm = ap.startsWith('p');
-    if (h == 12) h = 0;
-    if (pm) h += 12;
-  } else if (h > 23) {
-    return null;
-  }
-  return h * 60 + min;
-}
+/// Parses what people type for a time. Minutes after midnight or null.
+int? parseTimeOfDay(String input) => parseClock(input);

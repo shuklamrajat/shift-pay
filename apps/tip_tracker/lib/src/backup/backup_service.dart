@@ -30,7 +30,7 @@ final backupDirProvider = Provider<Future<Directory> Function()>((ref) {
 });
 
 /// The app version written into backups (pubspec's version name).
-const tipsBackupAppVersion = '0.2.0';
+const tipsBackupAppVersion = '0.3.0';
 
 /// How backup bytes reach the disk. Tests swap it to act out a full phone.
 final backupFileWriterProvider = Provider<BackupFileWriter>((ref) => _writeFlushed);

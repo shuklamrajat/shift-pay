@@ -1,7 +1,6 @@
+import 'package:app_core/app_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-
-import '../domain/time_format.dart';
 
 /// Digits and one decimal point, two decimals at most, $99,999.99 at most.
 class MoneyInputFormatter extends TextInputFormatter {
@@ -86,19 +85,8 @@ class TimeField extends StatelessWidget {
       onChanged: (_) => onChanged?.call(),
       decoration: InputDecoration(
         labelText: label,
-        hintText: '18:30',
-        suffixIcon: IconButton(
-          tooltip: 'Pick a time',
-          icon: const Icon(Icons.access_time),
-          onPressed: () async {
-            final m = parseTimeOfDay(controller.text) ?? 17 * 60;
-            final t = await showTimePicker(context: context, initialTime: TimeOfDay(hour: m ~/ 60, minute: m % 60));
-            if (t != null) {
-              controller.text = '${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}';
-              onChanged?.call();
-            }
-          },
-        ),
+        hintText: PhoneFormat.current.minute(18 * 60 + 30),
+        suffixIcon: ClockSuffix(controller: controller, onChanged: onChanged, startAt: 17 * 60),
       ),
     ));
   }

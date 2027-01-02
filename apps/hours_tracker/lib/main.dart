@@ -11,7 +11,7 @@ Future<void> main() async {
   final prefs = await SharedPreferences.getInstance();
   runApp(
     ProviderScope(
-      overrides: [sharedPrefsProvider.overrideWithValue(prefs), appConfigProvider.overrideWithValue(hoursConfig), hoursBackupOverride],
+      overrides: [sharedPrefsProvider.overrideWithValue(prefs), appConfigProvider.overrideWithValue(hoursConfig), hoursBackupOverride, hoursRemindersOverride],
       child: const HoursApp(),
     ),
   );

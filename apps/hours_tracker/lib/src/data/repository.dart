@@ -2,7 +2,9 @@ import 'package:app_core/app_core.dart';
 import 'package:drift/drift.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../domain/clock_reminder.dart';
 import '../domain/pay_engine.dart';
+import '../domain/time_format.dart';
 import 'database.dart';
 
 export 'database.dart';
@@ -14,7 +16,7 @@ final hoursDbProvider = Provider<HoursDb>((ref) {
 });
 
 /// The version name in pubspec.yaml, written into backups and shown under About.
-const hoursAppVersion = '0.2.0';
+const hoursAppVersion = '0.3.0';
 
 /// Backup and restore of every job and shift (Settings > Backup and restore).
 final hoursBackupProvider = Provider<CoreBackup>(
@@ -82,6 +84,14 @@ class HoursRepository {
             ..where((s) => s.end.isNull())
             ..limit(1))
           .watchSingleOrNull();
+
+  /// The job's last [n] finished shifts, newest first.
+  Stream<List<Shift>> watchLastShifts(int jobId, int n) =>
+      (db.select(db.shifts)
+            ..where((s) => s.jobId.equals(jobId) & s.end.isNotNull())
+            ..orderBy([(s) => OrderingTerm(expression: s.start, mode: OrderingMode.desc)])
+            ..limit(n))
+          .watch();
 
   /// Shifts of a job whose start falls in [from, toExclusive), open ones included.
   Stream<List<Shift>> watchShifts(int jobId, DateTime from, DateTime toExclusive) =>
@@ -192,9 +202,7 @@ class HoursRepository {
     );
   }
 
-  static String _fmt(DateTime d) =>
-      '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')} '
-      '${d.hour.toString().padLeft(2, '0')}:${d.minute.toString().padLeft(2, '0')}';
+  static String _fmt(DateTime d) => '${dayLabel(d)}, ${clock(d)}';
 }
 
 /// Currently selected job id (null = first job).
@@ -238,3 +246,22 @@ final payProvider = StreamProvider.family<(PayResult, PaySummary), PayKey>((ref,
 final weekShiftsProvider = StreamProvider.family<List<Shift>, PayKey>(
   (ref, key) => ref.watch(repositoryProvider).watchShifts(key.jobId, key.from, key.toExclusive),
 );
+
+final lastShiftsProvider = StreamProvider.family<List<Shift>, int>((ref, jobId) => ref.watch(repositoryProvider).watchLastShifts(jobId, 10));
+
+/// One check-in for a shift that runs long. Nothing while off the clock.
+final hoursRemindersOverride = reminderPlanProvider.overrideWith((ref) {
+  ref.watch(reminderPulseProvider);
+  final shifts = ref.watch(openShiftProvider);
+  if (!shifts.hasValue) return ReminderPlan.loading;
+  final open = shifts.value;
+  if (open == null) return ReminderPlan.none;
+  final last = ref.watch(lastShiftsProvider(open.jobId)).value;
+  if (last == null) return ReminderPlan.loading;
+  return clockOutPlan(
+    shiftId: open.id,
+    start: open.start,
+    usualMinutes: [for (final s in last) s.end!.difference(s.start).inMinutes],
+    now: ref.read(clockProvider)(),
+  );
+});

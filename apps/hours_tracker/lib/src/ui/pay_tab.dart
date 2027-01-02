@@ -46,7 +46,7 @@ class _PayTabState extends ConsumerState<PayTab> {
   }
 
   void _applyCustom() {
-    final f = parseIsoDate(_from.text), t = parseIsoDate(_to.text);
+    final f = PhoneFormat.current.parseInput(_from.text), t = PhoneFormat.current.parseInput(_to.text);
     if (f == null || t == null || t.isBefore(f)) {
       showSnack(context, 'Enter a start and end date, end on or after start.');
       return;

@@ -1,7 +1,6 @@
 import 'package:app_core/app_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:intl/intl.dart';
 
 import '../data/repository.dart';
 import '../domain/periods.dart';
@@ -365,7 +364,7 @@ class _JobEditScreenState extends ConsumerState<JobEditScreen> {
                 contentPadding: EdgeInsets.zero,
                 leading: const Icon(Icons.event),
                 title: const Text('A day a pay period started'),
-                subtitle: Text(DateFormat('EEE d MMM yyyy').format(_payAnchor), key: const Key('job-pay-anchor-label')),
+                subtitle: Text(PhoneFormat.current.weekdayDateYear(_payAnchor), key: const Key('job-pay-anchor-label')),
                 trailing: const Icon(Icons.edit_calendar_outlined),
                 onTap: () async {
                   final d = await showDatePicker(

@@ -88,7 +88,7 @@ void main() {
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.pumpAndSettle();
       await tester.pumpWidget(app());
-      await d.waitFor(find.byKey(const Key('add-shift')));
+      await d.waitFor(find.byWidgetPredicate((w) => w.key == const Key('add-shift') || w.key == const Key('empty-add-shift')));
       if (storeAnswers) {
         await d.waitUntil(() => prefs.getInt('core.pro.checkedAt') != before, 'start-up store check');
       } else {
@@ -117,7 +117,7 @@ void main() {
       await d.type('job-name', 'Luna Bistro');
       await d.type('job-wage', '2.13');
       await d.tapKey('job-save');
-      await d.waitFor(find.byKey(const Key('add-shift')));
+      await d.waitFor(find.byWidgetPredicate((w) => w.key == const Key('add-shift') || w.key == const Key('empty-add-shift')));
       final end = DateTime.now().add(const Duration(seconds: 4));
       while (DateTime.now().isBefore(end) && find.byKey(const Key('tour-skip')).evaluate().isEmpty) {
         await Future<void>.delayed(const Duration(milliseconds: 100));

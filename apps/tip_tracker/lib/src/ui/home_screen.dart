@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../data/repository.dart';
+import '../domain/periods.dart';
 import 'job_edit_screen.dart';
 import 'jobs_tab.dart';
 import 'settings_tab.dart';
@@ -23,8 +24,37 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   static const _titles = ['Shifts', 'Stats', 'Jobs', 'Settings'];
 
   @override
+  void initState() {
+    super.initState();
+    // The tap that launched the app came before this screen did.
+    final tap = ref.read(reminderTapProvider);
+    if (tap != null) _openFrom(tap);
+  }
+
+  /// A tapped "How was your shift?" opens a new shift on that day.
+  void _openFrom(String tap) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      ref.read(reminderTapProvider.notifier).done();
+      if (!backToHome(context)) return;
+      setState(() => _tab = 0);
+      final day = tap.startsWith('log:') ? tap.substring(4) : null;
+      final logged = ref.read(allShiftsProvider).value?.any((s) => s.day == day) ?? false;
+      if (day != null && !logged) openShiftEditor(context, ref, day: parseDay(day));
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
+    // The tour points at the first tab, wherever it was replayed from.
+    ref.listen(tourControllerProvider.select((t) => t.active), (_, on) {
+      if (on) setState(() => _tab = 0);
+    });
+    ref.listen(reminderTapProvider, (_, tap) {
+      if (tap != null) _openFrom(tap);
+    });
     final jobs = ref.watch(allJobsProvider).value;
+    final hasShifts = ref.watch(allShiftsProvider).value?.isNotEmpty ?? false;
     if (jobs == null) return const Scaffold(body: Center(child: CircularProgressIndicator()));
     if (jobs.isEmpty) return const JobEditScreen(firstRun: true);
 
@@ -36,15 +66,14 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       child: Scaffold(
         appBar: _tab == 3 ? null : AppBar(title: Text(_tab == 0 ? ref.watch(appConfigProvider).appName : _titles[_tab])),
         body: IndexedStack(index: _tab, children: const [ShiftsTab(), StatsTab(), JobsTab(), SettingsTab()]),
-        floatingActionButton: _tab == 0
-            ? FloatingActionButton.extended(
-                key: const Key('add-shift'),
-                icon: const Icon(Icons.add),
-                label: const Text('Log shift'),
-                onPressed: () => openShiftEditor(context, ref),
-              )
-            : null,
         bottomNavigationBar: AdDock(
+          // An empty list has its own, bigger button for the same thing.
+          add: DockedAdd(
+            buttonKey: const Key('add-shift'),
+            icon: Icons.add,
+            label: 'Log shift',
+            onPressed: _tab == 0 && hasShifts ? () => openShiftEditor(context, ref) : null,
+          ),
           child: NavigationBar(
             selectedIndex: _tab,
             onDestinationSelected: (i) => setState(() => _tab = i),

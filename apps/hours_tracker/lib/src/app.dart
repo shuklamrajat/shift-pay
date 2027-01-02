@@ -20,6 +20,12 @@ const hoursConfig = AppConfig(
   accentColor: Color(0xFFFFB300),
   gradientEndColor: Color(0xFF01579B),
   paywallScene: timesheetProScene,
+  reminders: ReminderCopy(
+    cardTitle: 'Forgot to clock out?',
+    cardBody: 'We can check in if a shift runs an hour past your usual, so your pay stays right.',
+    what: 'A check-in when a shift runs past your usual length',
+    nothingYet: 'On. We’ll check in if a shift runs long.',
+  ),
   logo: wagebirdLogo,
   onboarding: [
     OnboardingPage(

@@ -57,7 +57,7 @@ class _JobEditScreenState extends ConsumerState<JobEditScreen> {
     _dt = TextEditingController(text: ((j?.doublePct ?? 200) / 100).toString());
     final ws = j?.workdayStartMinute ?? 0;
     _workdayStart = TextEditingController(
-      text: '${(ws ~/ 60).toString().padLeft(2, '0')}:${(ws % 60).toString().padLeft(2, '0')}',
+      text: PhoneFormat.current.minute(ws),
     );
     _weekStart = j?.weekStartsOn ?? DateTime.monday;
     _opened = _snap();
@@ -217,11 +217,15 @@ class _JobEditScreenState extends ConsumerState<JobEditScreen> {
               TextFormField(
                 key: const Key('job-workday-start'),
                 controller: _workdayStart,
-                decoration: const InputDecoration(
+                decoration: InputDecoration(
                   labelText: 'Workday starts at',
-                  helperText: 'Night shift? Set 04:00 so a 2 am start counts toward the day before.',
+                  helperText:
+                      'Night shift? Set ${PhoneFormat.current.minute(4 * 60)} so a ${PhoneFormat.current.minute(2 * 60)} start counts toward the day before.',
+                  helperMaxLines: 3,
+                  suffixIcon: ClockSuffix(controller: _workdayStart, startAt: 0),
                 ),
-                validator: (v) => parseTimeOfDay(v ?? '') == null ? 'A time like 04:00' : null,
+                validator: (v) =>
+                    parseTimeOfDay(v ?? '') == null ? 'A time like ${PhoneFormat.current.minute(4 * 60)}' : null,
               ),
               const SizedBox(height: 8),
               Text(

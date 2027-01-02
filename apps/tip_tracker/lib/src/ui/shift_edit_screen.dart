@@ -3,7 +3,6 @@ import 'dart:convert';
 import 'package:app_core/app_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:intl/intl.dart';
 
 import '../backup/backup_service.dart';
 import '../data/repository.dart';
@@ -24,9 +23,12 @@ class ShiftSaved {
 
 /// New shift, edit shift, or a duplicate ([prefill] with no [shift]).
 class ShiftEditScreen extends ConsumerStatefulWidget {
-  const ShiftEditScreen({super.key, this.shift, this.prefill});
+  const ShiftEditScreen({super.key, this.shift, this.prefill, this.day});
   final Shift? shift;
   final Shift? prefill;
+
+  /// The day a new shift opens on, when a reminder asked about it.
+  final DateTime? day;
 
   @override
   ConsumerState<ShiftEditScreen> createState() => _ShiftEditScreenState();
@@ -59,7 +61,7 @@ class _ShiftEditScreenState extends ConsumerState<ShiftEditScreen> {
     final now = ref.read(clockProvider)();
     final settings = ref.read(tipSettingsProvider);
     final src = widget.shift ?? widget.prefill;
-    _day = widget.shift != null ? parseDay(widget.shift!.day) : defaultShiftDay(now);
+    _day = widget.shift != null ? parseDay(widget.shift!.day) : widget.day ?? defaultShiftDay(now);
     _useTimes = settings.useTimes;
     final jobs = (ref.read(allJobsProvider).value ?? const <Job>[]).where((j) => !j.archived).toList();
     final fallback = jobs.any((j) => j.id == settings.lastJobId) ? settings.lastJobId : jobs.firstOrNull?.id;
@@ -84,8 +86,8 @@ class _ShiftEditScreenState extends ConsumerState<ShiftEditScreen> {
   void _fillFrom(Shift s, {required bool copyMoney}) {
     _useTimes = s.startMinute != null;
     if (s.startMinute != null) {
-      _start.text = _hhmm(s.startMinute!);
-      _end.text = _hhmm(s.endMinute!);
+      _start.text = PhoneFormat.current.minute(s.startMinute!);
+      _end.text = PhoneFormat.current.minute(s.endMinute!);
       _break.text = s.breakMinutes == 0 ? '' : '${s.breakMinutes}';
     } else {
       _hours.text = _hoursText(s.minutes);
@@ -102,7 +104,7 @@ class _ShiftEditScreenState extends ConsumerState<ShiftEditScreen> {
     }
   }
 
-  static String _hhmm(int m) => '${(m ~/ 60).toString().padLeft(2, '0')}:${(m % 60).toString().padLeft(2, '0')}';
+
   /// The − and + buttons: a quarter hour at a time, landing on the
   /// nearest quarter, never below zero or past a full day.
   void _stepHours(int delta) {
@@ -239,7 +241,7 @@ class _ShiftEditScreenState extends ConsumerState<ShiftEditScreen> {
 
   String? _formatError(ShiftDraft d) {
     if (_useTimes) {
-      if (d.startMinute == -1 || d.endMinute == -1) return 'Use a time like 18:30 or 6:30 pm.';
+      if (d.startMinute == -1 || d.endMinute == -1) return 'Use a time like ${PhoneFormat.current.minute(18 * 60 + 30)}.';
       if (d.breakMinutes < 0) return 'Enter the break in minutes, like 30.';
     } else if (_hours.text.trim().isNotEmpty && d.typedMinutes == null) {
       return 'Enter hours like 6, 6.5 or 6:30.';
@@ -423,7 +425,7 @@ class _ShiftEditScreenState extends ConsumerState<ShiftEditScreen> {
                     key: const Key('shift-date'),
                     onPressed: _pickDay,
                     icon: const Icon(Icons.event),
-                    label: Text(DateFormat(_day.year == today.year ? 'EEE d MMM' : 'EEE d MMM yyyy').format(_day), key: const Key('shift-date-label')),
+                    label: Text(PhoneFormat.current.weekdayDateNear(_day, today), key: const Key('shift-date-label')),
                   ),
                 ),
                 const SizedBox(width: 8),

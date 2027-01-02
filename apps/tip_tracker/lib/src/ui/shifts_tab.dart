@@ -31,10 +31,10 @@ final justSavedProvider = NotifierProvider<JustSaved, int?>(JustSaved.new);
 
 /// Opens the shift editor and reacts to how it closed: saved (maybe a
 /// celebration), deleted (Undo), or backed out (nothing).
-Future<void> openShiftEditor(BuildContext context, WidgetRef ref, {Shift? shift, Shift? prefill}) async {
+Future<void> openShiftEditor(BuildContext context, WidgetRef ref, {Shift? shift, Shift? prefill, DateTime? day}) async {
   ref.read(justSavedProvider.notifier).set(null);
   final r = await Navigator.of(context).push<Object?>(
-    MaterialPageRoute(builder: (_) => ShiftEditScreen(shift: shift, prefill: prefill)),
+    MaterialPageRoute(builder: (_) => ShiftEditScreen(shift: shift, prefill: prefill, day: day)),
   );
   if (!context.mounted) return;
   if (r is ShiftSaved) {
@@ -114,8 +114,9 @@ class ShiftsTab extends ConsumerWidget {
 
     return ListView(
       key: const Key('shift-list'),
-      padding: const EdgeInsets.only(bottom: 96),
+      padding: const EdgeInsets.only(bottom: 24),
       children: [
+        const ReminderCard(margin: EdgeInsets.fromLTRB(16, 8, 16, 4)),
         _WeekHero(
           week: weekTotals,
           pay: payTotals,
@@ -179,8 +180,8 @@ class ShiftsTab extends ConsumerWidget {
   }
 
   static String _payLabel(Period p) {
-    final f = DateFormat('d MMM');
-    return '${f.format(p.from)} to ${f.format(addDays(p.to, -1))}';
+    final f = PhoneFormat.current;
+    return '${f.monthDay(p.from)} to ${f.monthDay(addDays(p.to, -1))}';
   }
 }
 
@@ -271,7 +272,7 @@ class _WeekHeader extends StatelessWidget {
         ? 'This week'
         : start == addDays(thisWeek, -7)
         ? 'Last week'
-        : 'Week of ${DateFormat('d MMM').format(start)}';
+        : 'Week of ${PhoneFormat.current.monthDay(start)}';
     return SectionHeader(
       label,
       trailing: Text('${money(totals.takeHome)} · ${money(totals.perHourCents)}/h', style: Theme.of(context).textTheme.labelLarge),
@@ -321,8 +322,8 @@ class _ShiftRow extends ConsumerWidget {
           ],
         ),
       ),
-      title: Text(showJob ? (job?.name ?? 'Job') : DateFormat('EEEE d MMM').format(d)),
-      subtitle: Text(parts.join(' · '), maxLines: 1, overflow: TextOverflow.ellipsis),
+      title: Text(showJob ? (job?.name ?? 'Job') : PhoneFormat.current.longWeekdayDate(d)),
+      subtitle: Text(parts.join(' · '), maxLines: 3, overflow: TextOverflow.ellipsis),
       trailing: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         crossAxisAlignment: CrossAxisAlignment.end,

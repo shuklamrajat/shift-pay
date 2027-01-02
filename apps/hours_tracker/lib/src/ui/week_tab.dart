@@ -36,7 +36,6 @@ class WeekTab extends ConsumerWidget {
     final pay = ref.watch(payProvider(key));
     final rows = ref.watch(weekShiftsProvider(key)).value ?? const <Shift>[];
     final currency = ref.watch(coreSettingsProvider).currency;
-    final use24 = MediaQuery.of(context).alwaysUse24HourFormat;
 
     final byId = {for (final x in pay.value?.$1.shifts ?? const <ShiftPay>[]) x.id: x};
     final summary = pay.value?.$2;
@@ -55,8 +54,9 @@ class WeekTab extends ConsumerWidget {
     var item = 0;
 
     return ListView(
-      padding: const EdgeInsets.only(bottom: 96),
+      padding: const EdgeInsets.only(bottom: 24),
       children: [
+        const ReminderCard(),
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
@@ -168,6 +168,7 @@ class WeekTab extends ConsumerWidget {
                   const SizedBox(height: 8),
                   Wrap(
                     spacing: 14,
+                    runSpacing: 4,
                     children: [
                       _Legend(color: theme.colorScheme.primary, label: 'Regular'),
                       _Legend(color: brand.accent, label: 'Overtime'),
@@ -203,8 +204,8 @@ class WeekTab extends ConsumerWidget {
                   leading: _DayNightBadge(start: s.start),
                   title: Text(
                     s.end == null
-                        ? '${clock(s.start, use24h: use24)} – now'
-                        : '${clock(s.start, use24h: use24)} – ${clock(s.end!, use24h: use24)}'
+                        ? '${clock(s.start)} – now'
+                        : '${clock(s.start)} – ${clock(s.end!)}'
                               '${dateOnly(s.end!) != dateOnly(s.start) ? ' (+1)' : ''}',
                     style: const TextStyle(fontWeight: FontWeight.w600),
                   ),

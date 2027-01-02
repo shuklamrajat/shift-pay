@@ -1,8 +1,10 @@
+import 'package:app_core/app_core.dart';
 import 'package:flutter/material.dart';
 
 import '../domain/time_format.dart';
 
-/// Date typed as YYYY-MM-DD, or picked from the calendar button.
+/// A date typed the way this phone writes dates (11/02/2026 in the US), or
+/// picked from the calendar button.
 class DateField extends StatelessWidget {
   const DateField({super.key, required this.controller, required this.label, this.fieldKey});
   final TextEditingController controller;
@@ -11,34 +13,23 @@ class DateField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final f = PhoneFormat.current;
     return TextFormField(
       key: fieldKey,
       controller: controller,
       keyboardType: TextInputType.datetime,
       decoration: InputDecoration(
         labelText: label,
-        hintText: 'YYYY-MM-DD',
-        suffixIcon: IconButton(
-          tooltip: 'Pick a date',
-          icon: const Icon(Icons.calendar_today),
-          onPressed: () async {
-            final initial = parseIsoDate(controller.text) ?? DateTime.now();
-            final d = await showDatePicker(
-              context: context,
-              initialDate: initial,
-              firstDate: DateTime(2000),
-              lastDate: DateTime(2100),
-            );
-            if (d != null) controller.text = isoDate(d);
-          },
-        ),
+        hintText: f.inputHint,
+        errorMaxLines: 3,
+        suffixIcon: DateSuffix(controller: controller, first: DateTime(2000), last: DateTime(2100), today: DateTime.now()),
       ),
-      validator: (v) => parseIsoDate(v ?? '') == null ? 'Use a date like 2026-11-02' : null,
+      validator: (v) => f.parseInput(v ?? '') == null ? 'Use a date like ${f.input(DateTime(2026, 11, 2))}' : null,
     );
   }
 }
 
-/// Time typed as 18:30 / 6:30pm, or picked from the clock button.
+/// A time typed (18:30, 6:30 PM), or picked from the clock button.
 class TimeField extends StatelessWidget {
   const TimeField({super.key, required this.controller, required this.label, this.fieldKey, this.optional = false});
   final TextEditingController controller;
@@ -48,31 +39,20 @@ class TimeField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final f = PhoneFormat.current;
     return TextFormField(
       key: fieldKey,
       controller: controller,
       keyboardType: TextInputType.datetime,
       decoration: InputDecoration(
         labelText: label,
-        hintText: optional ? 'Still working' : '09:00',
-        suffixIcon: IconButton(
-          tooltip: 'Pick a time',
-          icon: const Icon(Icons.access_time),
-          onPressed: () async {
-            final m = parseTimeOfDay(controller.text) ?? 9 * 60;
-            final t = await showTimePicker(
-              context: context,
-              initialTime: TimeOfDay(hour: m ~/ 60, minute: m % 60),
-            );
-            if (t != null) {
-              controller.text = '${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}';
-            }
-          },
-        ),
+        hintText: optional ? 'Still working' : f.minute(9 * 60),
+        errorMaxLines: 3,
+        suffixIcon: ClockSuffix(controller: controller, startAt: 9 * 60),
       ),
       validator: (v) {
         if (optional && (v == null || v.trim().isEmpty)) return null;
-        return parseTimeOfDay(v ?? '') == null ? 'Use a time like 18:30 or 6:30 pm' : null;
+        return parseTimeOfDay(v ?? '') == null ? 'Use a time like ${f.minute(18 * 60 + 30)}' : null;
       },
     );
   }

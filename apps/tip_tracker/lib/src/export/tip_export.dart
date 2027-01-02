@@ -90,7 +90,7 @@ String periodTitle(Period p) => switch (p.kind) {
 };
 
 const _months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-String _short(DateTime d) => '${d.day} ${_months[d.month - 1].substring(0, 3)} ${d.year}';
+String _short(DateTime d) => PhoneFormat.current.date(d);
 
 Future<Uint8List> shiftsPdf({
   required String appName,
@@ -130,7 +130,7 @@ Future<Uint8List> shiftsPdf({
             () {
               final m = mathOf(s);
               return [
-                s.day,
+                PhoneFormat.current.date(parseDay(s.day)),
                 jobs[s.jobId]?.name ?? '',
                 hoursLabel(s.minutes),
                 money(s.cashCents),

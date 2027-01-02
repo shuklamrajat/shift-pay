@@ -15,7 +15,12 @@ String _rulesText(Job j) {
   return 'Rules: $rules; overtime x${j.otPct / 100}, double x${j.doublePct / 100}.';
 }
 
+/// For people: the phone's own way of writing dates.
 String periodText(DateTime from, DateTime toExclusive) =>
+    '${PhoneFormat.current.date(from)} to ${PhoneFormat.current.date(DateTime(toExclusive.year, toExclusive.month, toExclusive.day - 1))}';
+
+/// For spreadsheets: always YYYY-MM-DD.
+String _periodIso(DateTime from, DateTime toExclusive) =>
     '${isoDate(from)} to ${isoDate(DateTime(toExclusive.year, toExclusive.month, toExclusive.day - 1))}';
 
 String timesheetFileBase(Job job, DateTime from, DateTime toExclusive) =>
@@ -24,7 +29,7 @@ String timesheetFileBase(Job job, DateTime from, DateTime toExclusive) =>
 String buildTimesheetCsv(Job job, PaySummary s, DateTime from, DateTime toExclusive, Map<String, String> notes) {
   final w = CsvWriter()
     ..row(['Timesheet', job.name])
-    ..row(['Period', periodText(from, toExclusive)])
+    ..row(['Period', _periodIso(from, toExclusive)])
     ..blank()
     ..row([
       'Workday',
@@ -81,7 +86,7 @@ Future<Uint8List> buildTimesheetPdf(
     meta: [
       'Period: ${periodText(from, toExclusive)}',
       _rulesText(job),
-      'Generated ${isoDate(generatedAt)} ${hhmm(generatedAt)}',
+      'Generated ${PhoneFormat.current.dateTime(generatedAt)}',
     ],
     summary: [
       ('Total hours', decimalHours(s.workedMin)),
@@ -98,9 +103,9 @@ Future<Uint8List> buildTimesheetPdf(
         rows: [
           for (final x in s.shifts)
             [
-              isoDate(x.workday),
-              hhmm(x.input.start),
-              '${hhmm(x.input.end)}${dateOnly(x.input.end) != dateOnly(x.input.start) ? ' +1' : ''}',
+              PhoneFormat.current.date(x.workday),
+              clock(x.input.start),
+              '${clock(x.input.end)}${dateOnly(x.input.end) != dateOnly(x.input.start) ? ' +1' : ''}',
               '${x.input.unpaidBreakMin}m',
               decimalHours(x.workedMin),
               decimalHours(x.regularMin),

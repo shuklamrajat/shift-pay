@@ -31,9 +31,9 @@ class _ShiftEditScreenState extends ConsumerState<ShiftEditScreen> {
     super.initState();
     final s = widget.shift;
     final now = ref.read(clockProvider)();
-    _date = TextEditingController(text: isoDate(s?.start ?? now));
-    _start = TextEditingController(text: s == null ? '' : hhmm(s.start));
-    _end = TextEditingController(text: s?.end == null ? '' : hhmm(s!.end!));
+    _date = TextEditingController(text: PhoneFormat.current.input(s?.start ?? now));
+    _start = TextEditingController(text: s == null ? '' : clock(s.start));
+    _end = TextEditingController(text: s?.end == null ? '' : clock(s!.end!));
     _break = TextEditingController(text: '${s?.unpaidBreakMin ?? 0}');
     _rate = TextEditingController(text: Money.plain(s?.rateCents ?? widget.job.rateCents));
     _note = TextEditingController(text: s?.note ?? '');
@@ -55,7 +55,7 @@ class _ShiftEditScreenState extends ConsumerState<ShiftEditScreen> {
 
   /// Start and end as moments. An end at or before the start is the next day.
   (DateTime, DateTime?)? _times() {
-    final d = parseIsoDate(_date.text);
+    final d = PhoneFormat.current.parseInput(_date.text);
     final sm = parseTimeOfDay(_start.text);
     if (d == null || sm == null) return null;
     final start = DateTime(d.year, d.month, d.day, sm ~/ 60, sm % 60);
@@ -130,7 +130,7 @@ class _ShiftEditScreenState extends ConsumerState<ShiftEditScreen> {
           bottom: _error == null
               ? null
               : PreferredSize(
-                  preferredSize: const Size.fromHeight(48),
+                  preferredSize: Size.fromHeight(MediaQuery.textScalerOf(context).scale(40) + 24),
                   child: Container(
                     width: double.infinity,
                     color: Theme.of(context).colorScheme.errorContainer,
@@ -138,7 +138,7 @@ class _ShiftEditScreenState extends ConsumerState<ShiftEditScreen> {
                     child: Text(
                       _error!,
                       key: const Key('shift-error'),
-                      maxLines: 2,
+                      maxLines: 3,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(color: Theme.of(context).colorScheme.onErrorContainer),
                     ),

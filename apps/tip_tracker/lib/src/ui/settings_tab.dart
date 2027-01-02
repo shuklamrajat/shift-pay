@@ -1,12 +1,12 @@
 import 'package:app_core/app_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:intl/intl.dart';
 
 import '../backup/backup_service.dart';
 import '../data/repository.dart';
 import '../domain/periods.dart';
 import '../domain/tip_math.dart';
+import '../domain/tip_reminder.dart';
 import 'backup_screen.dart';
 
 class SettingsTab extends ConsumerWidget {
@@ -20,6 +20,7 @@ class SettingsTab extends ConsumerWidget {
     final now = ref.watch(clockProvider)();
     final n = ref.read(tipSettingsProvider.notifier);
     return CoreSettingsScreen(
+      reminders: const ReminderTiles(extra: [_AskNights(), _AskTime()]),
       appSection: [
         ListTile(
           key: const Key('settings-backup'),
@@ -68,7 +69,7 @@ class SettingsTab extends ConsumerWidget {
             key: const Key('settings-pay-anchor'),
             leading: const SizedBox(width: 24),
             title: const Text('A pay period started on'),
-            subtitle: Text(DateFormat('EEE d MMM yyyy').format(s.payAnchor)),
+            subtitle: Text(PhoneFormat.current.weekdayDateYear(s.payAnchor)),
             onTap: () async {
               final d = await showDatePicker(context: context, initialDate: s.payAnchor, firstDate: DateTime(2020), lastDate: DateTime(2100));
               if (d != null) await n.setPayPeriod(s.payKind, d);
@@ -110,6 +111,66 @@ class SettingsTab extends ConsumerWidget {
           },
         ),
       ],
+    );
+  }
+}
+
+/// The nights to ask about. Until one is tapped they follow the shifts.
+class _AskNights extends ConsumerWidget {
+  const _AskNights();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final days = ref.watch(askTimesProvider)?.weekdays ?? const <int>{};
+    final first = PhoneFormat.current.firstWeekday;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text('Nights you work', style: Theme.of(context).textTheme.bodyLarge),
+          const SizedBox(height: 6),
+          Wrap(
+            spacing: 6,
+            runSpacing: 2,
+            children: [
+              for (var i = 0; i < 7; i++)
+                () {
+                  final d = (first - 1 + i) % 7 + 1;
+                  return FilterChip(
+                    key: Key('ask-day-$d'),
+                    label: Text(weekdayShort[d - 1]),
+                    selected: days.contains(d),
+                    showCheckmark: false,
+                    onSelected: (on) => ref.read(tipSettingsProvider.notifier).setAskDays({...days.where((x) => x != d), if (on) d}),
+                  );
+                }(),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _AskTime extends ConsumerWidget {
+  const _AskTime();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final m = ref.watch(askTimesProvider)?.minute ?? 0;
+    return ListTile(
+      key: const Key('ask-time'),
+      title: const Text('Ask at'),
+      subtitle: Text(
+        '${PhoneFormat.current.minute(m)}${m < 5 * 60 ? ', later that night' : m < morningAfter ? ', the morning after' : ''}',
+        key: const Key('ask-time-value'),
+      ),
+      trailing: const Icon(Icons.schedule),
+      onTap: () async {
+        final t = await showTimePicker(context: context, initialTime: TimeOfDay(hour: m ~/ 60, minute: m % 60), helpText: 'Ask about the shift at');
+        if (t != null) await ref.read(tipSettingsProvider.notifier).setAskMinute(t.hour * 60 + t.minute);
+      },
     );
   }
 }

@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../backup/backup_service.dart';
 import '../domain/periods.dart';
 import '../domain/tip_math.dart';
+import '../domain/tip_reminder.dart';
 import 'database.dart';
 
 export 'database.dart';
@@ -302,6 +303,11 @@ class TipPrefs {
   static const hoursModeKey = 'tips.hours_mode_times';
   static const autoBackupKey = 'tips.auto_backup';
   static const draftKey = 'tips.shift_draft';
+
+  /// The nights and the time the person chose; absent, they follow the
+  /// shifts that are logged.
+  static const askDaysKey = 'tips.ask_days';
+  static const askMinuteKey = 'tips.ask_minute';
 }
 
 class TipSettings {
@@ -313,6 +319,8 @@ class TipSettings {
     required this.lastJobId,
     required this.useTimes,
     required this.autoBackup,
+    this.askDays,
+    this.askMinute,
   });
   final int weekStartsOn;
   final PayPeriodKind payKind;
@@ -321,6 +329,8 @@ class TipSettings {
   final int? lastJobId;
   final bool useTimes;
   final bool autoBackup;
+  final Set<int>? askDays;
+  final int? askMinute;
 }
 
 class TipSettingsNotifier extends Notifier<TipSettings> {
@@ -336,6 +346,8 @@ class TipSettingsNotifier extends Notifier<TipSettings> {
       lastJobId: p.getInt(TipPrefs.lastJobKey),
       useTimes: p.getBool(TipPrefs.hoursModeKey) ?? true,
       autoBackup: p.getBool(TipPrefs.autoBackupKey) ?? true,
+      askDays: p.getStringList(TipPrefs.askDaysKey)?.map(int.parse).toSet(),
+      askMinute: p.getInt(TipPrefs.askMinuteKey),
     );
   }
 
@@ -367,6 +379,16 @@ class TipSettingsNotifier extends Notifier<TipSettings> {
     ref.invalidateSelf();
   }
 
+  Future<void> setAskDays(Set<int> days) async {
+    await _p.setStringList(TipPrefs.askDaysKey, [for (final d in days.toList()..sort()) '$d']);
+    ref.invalidateSelf();
+  }
+
+  Future<void> setAskMinute(int m) async {
+    await _p.setInt(TipPrefs.askMinuteKey, m);
+    ref.invalidateSelf();
+  }
+
   Future<void> setAutoBackup(bool v) async {
     await _p.setBool(TipPrefs.autoBackupKey, v);
     ref.invalidateSelf();
@@ -390,3 +412,22 @@ Period payPeriodFor(Job? job, TipSettings s, DateTime now) {
 }
 
 PayPeriodKind payKindFor(Job? job, TipSettings s) => job?.payKind == null ? s.payKind : payPeriodKindFromName(job!.payKind!);
+
+/// The nights and time to ask about: chosen in Settings, or what the logged
+/// shifts suggest.
+final askTimesProvider = Provider<AskTimes?>((ref) {
+  ref.watch(reminderPulseProvider);
+  final shifts = ref.watch(allShiftsProvider).value;
+  if (shifts == null) return null;
+  final s = ref.watch(tipSettingsProvider);
+  final usual = usualAskTimes([for (final x in shifts) (day: x.day, start: x.startMinute, end: x.endMinute)], ref.read(clockProvider)());
+  return AskTimes(s.askDays ?? usual.weekdays, s.askMinute ?? usual.minute);
+});
+
+final tipRemindersOverride = reminderPlanProvider.overrideWith((ref) {
+  ref.watch(reminderPulseProvider);
+  final times = ref.watch(askTimesProvider);
+  final shifts = ref.watch(allShiftsProvider).value;
+  if (times == null || shifts == null) return ReminderPlan.loading;
+  return tipPlan(times: times, loggedDays: {for (final s in shifts) s.day}, now: ref.read(clockProvider)());
+});

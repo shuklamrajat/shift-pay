@@ -4,7 +4,6 @@ import 'package:app_core/app_core.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:intl/intl.dart';
 
 import '../app.dart' show featureExport;
 import '../backup/backup_service.dart';
@@ -41,14 +40,8 @@ class LastOffDevice extends Notifier<DateTime?> {
 
 final lastOffDeviceProvider = NotifierProvider<LastOffDevice, DateTime?>(LastOffDevice.new);
 
-String whenLabel(DateTime t, DateTime now) {
-  final d = dateOnly(now).difference(dateOnly(t)).inDays;
-  final time = DateFormat.jm().format(t);
-  if (d == 0) return 'Today, $time';
-  if (d == 1) return 'Yesterday, $time';
-  if (d < 7) return '${DateFormat.EEEE().format(t)}, $time';
-  return DateFormat('d MMM yyyy').format(t);
-}
+/// "Today, 9:14 PM", "Friday, 9:14 PM" or "Nov 20, 2026".
+String whenLabel(DateTime t, DateTime now) => PhoneFormat.current.past(t, now);
 
 /// Writes a backup and hands it to the share sheet so it leaves the phone.
 Future<void> saveBackupOffDevice(BuildContext context, WidgetRef ref) async {
@@ -84,7 +77,7 @@ Future<bool> restoreFlow(BuildContext context, WidgetRef ref, Uint8List bytes) a
   }
   if (!context.mounted) return false;
   final current = ref.read(allShiftsProvider).value?.length ?? 0;
-  String day(String? k) => k == null ? '' : DateFormat('d MMM yyyy').format(parseDay(k));
+  String day(String? k) => k == null ? '' : PhoneFormat.current.date(parseDay(k));
   final go = await showDialog<bool>(
     context: context,
     builder: (c) => AlertDialog(
@@ -94,7 +87,7 @@ Future<bool> restoreFlow(BuildContext context, WidgetRef ref, Uint8List bytes) a
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Made ${DateFormat('d MMM yyyy, h:mm a').format(preview.createdAt)}'),
+          Text('Made ${PhoneFormat.current.dateTime(preview.createdAt)}'),
           const SizedBox(height: 8),
           Text(
             '${preview.shifts} shifts and ${preview.jobs} jobs'
