@@ -1,0 +1,16 @@
+tipwell on iPhone 17, com.apple.CoreSimulator.SimRuntime.iOS-26-5, 2027-01-02 13:37 +10
+PASS allow
+PASS iOS holds it for the right minute (2027-01-02T03:47Z)
+PASS open-four-times
+PASS opening the app again never doubles one (15)
+PASS app-killed
+PASS before-restart
+PASS after-restart
+PASS edited
+PASS an edit moves it (2027-01-02T04:33Z)
+PASS gone
+PASS nothing left about it (0)
+PASS deny
+FAIL fix-in-settings: -[ReminderProof.ReminderProof test2FixInSettings] : XCTAssertTrue failed 
+FAIL held again once it is allowed: want 2027-01-02T04:55Z, got 
+2 failed

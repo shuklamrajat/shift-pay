@@ -1,0 +1,44 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun /Users/runner/work/shift-pay/shift-pay/out/.dd/Build/Products/ReminderProof_iphonesimulator26.5-arm64.xctestrun -destination id=E79A2915-D451-4424-BF52-31873D49491C "-only-testing:ReminderProof/ReminderProof/testOpenAndClose"
+
+2027-01-02 13:54:32.467 xcodebuild[42359:128373] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2027-01-02 13:54:32.493 xcodebuild[42359:128373] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:E79A2915-D451-4424-BF52-31873D49491C, OS:26.5, name:reminders-tipwell }
+{ platform:iOS Simulator, arch:x86_64, id:E79A2915-D451-4424-BF52-31873D49491C, OS:26.5, name:reminders-tipwell }
+2027-01-02 13:54:35.078 xcodebuild[42359:128373] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2027-01-02 13:54:35.697 xcodebuild[42359:128373] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2027-01-02 13:54:40.485498+1000 ReminderProof-Runner[42549:129051] [Default] Running tests...
+2027-01-02 13:54:40.540828+1000 ReminderProof-Runner[42549:130239] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2027-01-02 13:54:41.356.
+Test Suite 'ReminderProof.xctest' started at 2027-01-02 13:54:41.357.
+Test Suite 'ReminderProof' started at 2027-01-02 13:54:41.357.
+Test Case '-[ReminderProof.ReminderProof testOpenAndClose]' started.
+    t =     0.00s Start Test at 2027-01-02 13:54:41.358
+2027-01-02 13:54:41.403123+1000 ReminderProof-Runner[42549:130237] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+    t =     0.05s Set Up
+    t =     0.06s Open com.studioswiddle.tipwell
+    t =     0.06s     Launch com.studioswiddle.tipwell
+    t =     1.06s         Setting up automation session
+    t =     1.41s         Wait for com.studioswiddle.tipwell to idle
+objc[42549]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x106248310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x1061a8398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =    14.22s Terminate com.studioswiddle.tipwell:43225
+    t =    16.27s Tear Down
+Test Case '-[ReminderProof.ReminderProof testOpenAndClose]' passed (17.851 seconds).
+Test Suite 'ReminderProof' passed at 2027-01-02 13:54:59.211.
+	 Executed 1 test, with 0 failures (0 unexpected) in 17.851 (17.854) seconds
+Test Suite 'ReminderProof.xctest' passed at 2027-01-02 13:54:59.212.
+	 Executed 1 test, with 0 failures (0 unexpected) in 17.851 (17.855) seconds
+Test Suite 'Selected tests' passed at 2027-01-02 13:54:59.213.
+	 Executed 1 test, with 0 failures (0 unexpected) in 17.851 (17.856) seconds
+2027-01-02 13:55:00.217 xcodebuild[42359:128373] [MT] IDETestOperationsObserverDebug: 25.039 elapsed -- Testing started completed.
+2027-01-02 13:55:00.217 xcodebuild[42359:128373] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2027-01-02 13:55:00.217 xcodebuild[42359:128373] [MT] IDETestOperationsObserverDebug: 25.039 sec, +25.039 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/Library/Developer/Xcode/DerivedData/ReminderProof-dtzzmilwvrgfcncysztxwkkjofwe/Logs/Test/Test-ReminderProof-2027.01.02_13-54-32-+1000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

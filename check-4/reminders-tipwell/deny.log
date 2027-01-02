@@ -1,0 +1,77 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun /Users/runner/work/shift-pay/shift-pay/out/.dd/Build/Products/ReminderProof_iphonesimulator26.5-arm64.xctestrun -destination id=E79A2915-D451-4424-BF52-31873D49491C "-only-testing:ReminderProof/ReminderProof/test1Deny"
+
+2027-01-02 13:55:37.810 xcodebuild[44757:135241] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2027-01-02 13:55:37.848 xcodebuild[44757:135241] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:E79A2915-D451-4424-BF52-31873D49491C, OS:26.5, name:reminders-tipwell }
+{ platform:iOS Simulator, arch:x86_64, id:E79A2915-D451-4424-BF52-31873D49491C, OS:26.5, name:reminders-tipwell }
+2027-01-02 13:55:42.126 xcodebuild[44757:135241] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2027-01-02 13:55:56.003391+1000 ReminderProof-Runner[45357:136719] [Default] Running tests...
+2027-01-02 13:55:56.146613+1000 ReminderProof-Runner[45357:138158] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+    t =      nans Interface orientation changed to Portrait
+2027-01-02 13:55:59.864066+1000 ReminderProof-Runner[45357:138158] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+Test Suite 'Selected tests' started at 2027-01-02 13:56:00.056.
+Test Suite 'ReminderProof.xctest' started at 2027-01-02 13:56:00.056.
+Test Suite 'ReminderProof' started at 2027-01-02 13:56:00.057.
+Test Case '-[ReminderProof.ReminderProof test1Deny]' started.
+    t =     0.00s Start Test at 2027-01-02 13:56:00.058
+    t =     0.25s Set Up
+    t =     0.26s Open com.studioswiddle.tipwell
+    t =     0.26s     Launch com.studioswiddle.tipwell
+    t =     1.44s         Setting up automation session
+    t =     1.73s         Wait for com.studioswiddle.tipwell to idle
+objc[45357]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x10af90310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10a320398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =    13.19s Waiting 3.0s for Any (First Match) to exist
+    t =    14.20s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    14.24s         Checking existence of `Any (First Match)`
+    t =    14.29s Checking existence of `Any (First Match)`
+    t =    14.31s Find the Any (First Match)
+    t =    14.38s Checking existence of `"Turn on reminders" Button`
+    t =    14.40s Find the "Turn on reminders" Button
+    t =    14.46s Checking existence of `"Turn on reminders" Button`
+    t =    14.48s Find the "Turn on reminders" Button
+    t =    14.55s Checking existence of `"Turn on reminders" Button`
+    t =    14.57s Find the "Turn on reminders" Button
+    t =    14.61s Checking existence of `"Turn on reminders" Button`
+    t =    14.63s Find the "Turn on reminders" Button
+    t =    14.72s Checking existence of `"Turn on reminders" Button`
+    t =    14.75s Find the "Turn on reminders" Button
+    t =    14.93s Checking existence of `"Turn on reminders" Button`
+    t =    14.96s Find the "Turn on reminders" Button
+    t =    15.07s Checking existence of `"Turn on reminders" Button`
+    t =    15.09s Find the "Turn on reminders" Button
+    t =    15.14s Checking existence of `"Turn on reminders" Button`
+    t =    15.17s Tap "Turn on reminders" Button
+    t =    15.17s     Wait for com.studioswiddle.tipwell to idle
+    t =    15.18s     Find the "Turn on reminders" Button
+    t =    15.24s     Check for interrupting elements affecting "Turn on reminders" Button
+    t =    15.52s     Synthesize event
+    t =    15.90s     Wait for com.studioswiddle.tipwell to idle
+    t =    15.90s Waiting 10.0s for Alert (First Match) to exist
+    t =    16.94s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    16.94s         Checking existence of `Alert (First Match)`
+    t =    17.19s Tap Button (First Match)
+    t =    17.19s     Wait for com.apple.springboard to idle
+    t =    17.19s     Find the Button (First Match)
+    t =    17.32s     Check for interrupting elements affecting "Don’t Allow" Button
+    t =    17.45s     Synthesize event
+    t =    17.87s     Wait for com.apple.springboard to idle
+    t =    21.44s Tear Down
+Test Case '-[ReminderProof.ReminderProof test1Deny]' passed (23.495 seconds).
+Test Suite 'ReminderProof' passed at 2027-01-02 13:56:23.554.
+	 Executed 1 test, with 0 failures (0 unexpected) in 23.495 (23.497) seconds
+Test Suite 'ReminderProof.xctest' passed at 2027-01-02 13:56:23.555.
+	 Executed 1 test, with 0 failures (0 unexpected) in 23.495 (23.498) seconds
+Test Suite 'Selected tests' passed at 2027-01-02 13:56:23.555.
+	 Executed 1 test, with 0 failures (0 unexpected) in 23.495 (23.499) seconds
+2027-01-02 13:56:25.487 xcodebuild[44757:135241] [MT] IDETestOperationsObserverDebug: 43.346 elapsed -- Testing started completed.
+2027-01-02 13:56:25.487 xcodebuild[44757:135241] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2027-01-02 13:56:25.487 xcodebuild[44757:135241] [MT] IDETestOperationsObserverDebug: 43.346 sec, +43.346 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/Library/Developer/Xcode/DerivedData/ReminderProof-ghrzevjttzifdzetckcxtwftdsbj/Logs/Test/Test-ReminderProof-2027.01.02_13-55-37-+1000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
