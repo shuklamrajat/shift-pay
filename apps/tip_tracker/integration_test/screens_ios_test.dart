@@ -90,7 +90,7 @@ void main() {
       await d.type('job-wage', '2.13');
       await shot('job_setup');
       await d.tapKey('job-save');
-      await d.waitFor(find.byKey(const Key('add-shift')));
+      await d.waitFor(find.byKey(const Key('empty-add-shift')));
       final end = DateTime.now().add(const Duration(seconds: 4));
       while (DateTime.now().isBefore(end) && find.byKey(const Key('tour-skip')).evaluate().isEmpty) {
         await Future<void>.delayed(const Duration(milliseconds: 100));
@@ -98,7 +98,7 @@ void main() {
       }
       if (find.byKey(const Key('tour-skip')).evaluate().isNotEmpty) await d.tapKey('tour-skip');
       await shot('shifts');
-      await d.tapKey('add-shift');
+      await d.tapKey('empty-add-shift');
       await shot('log_shift');
       await back();
       await d.tapKey('tab-stats');

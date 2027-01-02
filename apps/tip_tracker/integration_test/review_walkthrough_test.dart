@@ -95,7 +95,7 @@ void main() {
       await slowType('tipout-value', '3');
       await hold(1.2);
       await step('job-save');
-      await d.waitFor(find.byKey(const Key('add-shift')));
+      await d.waitFor(find.byKey(const Key('empty-add-shift')));
       await hold(1.2);
       await d.skipTour();
 
