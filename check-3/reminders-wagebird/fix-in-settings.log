@@ -1,0 +1,99 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun /Users/runner/work/shift-pay/shift-pay/out/.dd/Build/Products/ReminderProof_iphonesimulator26.5-arm64.xctestrun -destination id=E8ABEA96-D4BB-42E1-A400-87BF08C2A93C "-only-testing:ReminderProof/ReminderProof/test2FixInSettings"
+
+2027-01-02 14:08:16.867 xcodebuild[52455:152988] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2027-01-02 14:08:17.095 xcodebuild[52455:152988] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2027-01-02 14:08:17.450 xcodebuild[52455:152988] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:E8ABEA96-D4BB-42E1-A400-87BF08C2A93C, OS:26.5, name:reminders-wagebird }
+{ platform:iOS Simulator, arch:x86_64, id:E8ABEA96-D4BB-42E1-A400-87BF08C2A93C, OS:26.5, name:reminders-wagebird }
+2027-01-02 14:08:22.735 xcodebuild[52455:152988] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2027-01-02 14:08:24.063 xcodebuild[52455:152988] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2027-01-02 14:08:28.831465+1100 ReminderProof-Runner[52956:154348] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2027-01-02 14:08:30.736.
+Test Suite 'ReminderProof.xctest' started at 2027-01-02 14:08:30.740.
+Test Suite 'ReminderProof' started at 2027-01-02 14:08:30.740.
+Test Case '-[ReminderProof.ReminderProof test2FixInSettings]' started.
+    t =     0.00s Start Test at 2027-01-02 14:08:30.742
+    t =     0.10s Set Up
+    t =     0.11s Open com.studioswiddle.wagebird
+    t =     0.11s     Launch com.studioswiddle.wagebird
+    t =     0.11s         Terminate com.studioswiddle.wagebird:51786
+objc[52956]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x109548310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x105364398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =     1.95s         Setting up automation session
+    t =     2.44s         Wait for com.studioswiddle.wagebird to idle
+    t =    13.42s Checking existence of `Any (First Match)`
+    t =    13.45s Find the Any (First Match)
+    t =    13.54s Checking existence of `"Settings" Button`
+    t =    13.55s Find the "Settings" Button
+    t =    13.61s Checking existence of `"Settings" Button`
+    t =    13.63s Find the "Settings" Button
+    t =    13.66s Checking existence of `"Settings" Button`
+    t =    13.67s Find the "Settings" Button
+    t =    13.71s Checking existence of `"Settings" Button`
+    t =    13.72s Find the "Settings" Button
+    t =    13.79s Checking existence of `"Settings" Button`
+    t =    13.82s Find the "Settings" Button
+    t =    13.87s Checking existence of `"Settings" Button`
+    t =    13.88s Find the "Settings" Button
+    t =    13.94s Checking existence of `"Settings" Button`
+    t =    13.95s Find the "Settings" Button
+    t =    13.99s Checking existence of `"Settings" Button`
+    t =    14.11s Tap "Settings" Button
+    t =    14.12s     Wait for com.studioswiddle.wagebird to idle
+    t =    14.12s     Find the "Settings" Button
+    t =    14.14s     Check for interrupting elements affecting "Settings" Button
+    t =    14.31s     Synthesize event
+    t =    14.67s     Wait for com.studioswiddle.wagebird to idle
+    t =    16.69s Waiting 5.0s for Any (First Match) to exist
+    t =    17.75s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    17.75s         Checking existence of `Any (First Match)`
+    t =    17.93s Checking existence of `Any (First Match)`
+    t =    17.95s Find the Any (First Match)
+    t =    17.98s Checking existence of `"To get reminders, open iPhone Settings, tap Notifications, then Allow Notifications." Other`
+    t =    18.00s Find the "To get reminders, open iPhone Settings, tap Notifications, then Allow Notifications." Other
+    t =    18.03s Checking existence of `"To get reminders, open iPhone Settings, tap Notifications, then Allow Notifications." Other`
+    t =    18.05s Find the "To get reminders, open iPhone Settings, tap Notifications, then Allow Notifications." Other
+    t =    18.08s Checking existence of `"To get reminders, open iPhone Settings, tap Notifications, then Allow Notifications." Other`
+    t =    18.09s Find the "To get reminders, open iPhone Settings, tap Notifications, then Allow Notifications." Other
+    t =    18.13s Checking existence of `"To get reminders, open iPhone Settings, tap Notifications, then Allow Notifications." Other`
+    t =    18.15s Find the "To get reminders, open iPhone Settings, tap Notifications, then Allow Notifications." Other
+    t =    18.20s Checking existence of `"To get reminders, open iPhone Settings, tap Notifications, then Allow Notifications." Other`
+    t =    18.21s Find the "To get reminders, open iPhone Settings, tap Notifications, then Allow Notifications." Other
+    t =    18.25s Checking existence of `"To get reminders, open iPhone Settings, tap Notifications, then Allow Notifications." Other`
+    t =    18.27s Find the "To get reminders, open iPhone Settings, tap Notifications, then Allow Notifications." Other
+    t =    18.31s Checking existence of `"To get reminders, open iPhone Settings, tap Notifications, then Allow Notifications." Other`
+    t =    18.33s Find the "To get reminders, open iPhone Settings, tap Notifications, then Allow Notifications." Other
+    t =    18.36s Checking existence of `"To get reminders, open iPhone Settings, tap Notifications, then Allow Notifications." Other`
+    t =    18.37s Tap "To get reminders, open iPhone Settings, tap Notifications, then Allow Notifications." Other
+    t =    18.37s     Wait for com.studioswiddle.wagebird to idle
+    t =    18.37s     Find the "To get reminders, open iPhone Settings, tap Notifications, then Allow Notifications." Other
+    t =    18.39s     Check for interrupting elements affecting "To get reminders, open iPhone Settings, tap Notifications, then Allow Notifications." Other
+    t =    18.43s     Synthesize event
+    t =    18.73s     Wait for com.studioswiddle.wagebird to idle
+    t =    18.73s Wait for com.apple.Preferences to become Running Foreground
+    t =    33.88s Requesting snapshot of accessibility hierarchy for app with pid 53155
+    t =    33.98s Requesting snapshot of accessibility hierarchy for app with pid 53155
+/Users/runner/work/shift-pay/shift-pay/tool/ios_reminders/Tests/ReminderProof.swift:87: error: -[ReminderProof.ReminderProof test2FixInSettings] : XCTAssertTrue failed - iPhone Settings didn't open
+    t =    34.39s Tear Down
+Test Case '-[ReminderProof.ReminderProof test2FixInSettings]' failed (34.729 seconds).
+Test Suite 'ReminderProof' failed at 2027-01-02 14:09:05.472.
+	 Executed 1 test, with 1 failure (0 unexpected) in 34.729 (34.732) seconds
+Test Suite 'ReminderProof.xctest' failed at 2027-01-02 14:09:05.473.
+	 Executed 1 test, with 1 failure (0 unexpected) in 34.729 (34.733) seconds
+Test Suite 'Selected tests' failed at 2027-01-02 14:09:05.473.
+	 Executed 1 test, with 1 failure (0 unexpected) in 34.729 (34.737) seconds
+2027-01-02 14:09:33.445 xcodebuild[52455:152988] [MT] IDETestOperationsObserverDebug: 70.647 elapsed -- Testing started completed.
+2027-01-02 14:09:33.446 xcodebuild[52455:152988] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2027-01-02 14:09:33.446 xcodebuild[52455:152988] [MT] IDETestOperationsObserverDebug: 70.647 sec, +70.647 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/Library/Developer/Xcode/DerivedData/ReminderProof-givakjckdoecbpegigiobxaojukq/Logs/Test/Test-ReminderProof-2027.01.02_14-08-17-+1100.xcresult
+
+Failing tests:
+	ReminderProof.test2FixInSettings()
+
+** TEST EXECUTE FAILED **
+
+Testing started

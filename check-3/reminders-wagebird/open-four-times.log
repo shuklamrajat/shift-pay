@@ -1,0 +1,56 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun /Users/runner/work/shift-pay/shift-pay/out/.dd/Build/Products/ReminderProof_iphonesimulator26.5-arm64.xctestrun -destination id=E8ABEA96-D4BB-42E1-A400-87BF08C2A93C "-only-testing:ReminderProof/ReminderProof/testOpenAndClose"
+
+2027-01-02 13:56:17.898 xcodebuild[27624:85999] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2027-01-02 13:56:17.939 xcodebuild[27624:85999] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:E8ABEA96-D4BB-42E1-A400-87BF08C2A93C, OS:26.5, name:reminders-wagebird }
+{ platform:iOS Simulator, arch:x86_64, id:E8ABEA96-D4BB-42E1-A400-87BF08C2A93C, OS:26.5, name:reminders-wagebird }
+2027-01-02 13:56:24.465 xcodebuild[27624:85999] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2027-01-02 13:56:30.703840+1100 ReminderProof-Runner[28210:87677] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2027-01-02 13:56:32.432.
+Test Suite 'ReminderProof.xctest' started at 2027-01-02 13:56:32.433.
+Test Suite 'ReminderProof' started at 2027-01-02 13:56:32.433.
+Test Case '-[ReminderProof.ReminderProof testOpenAndClose]' started.
+    t =     0.00s Start Test at 2027-01-02 13:56:32.434
+    t =     0.30s Set Up
+    t =     0.30s Open com.studioswiddle.wagebird
+    t =     0.31s     Launch com.studioswiddle.wagebird
+    t =     1.49s         Setting up automation session
+objc[28210]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x108164310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x1089a8398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =     2.49s         Wait for com.studioswiddle.wagebird to idle
+    t =    15.17s Terminate com.studioswiddle.wagebird:28550
+    t =    17.30s Open com.studioswiddle.wagebird
+    t =    17.30s     Launch com.studioswiddle.wagebird
+    t =    17.64s         Setting up automation session
+    t =    18.91s         Wait for com.studioswiddle.wagebird to idle
+    t =    30.20s Terminate com.studioswiddle.wagebird:28894
+    t =    32.81s Open com.studioswiddle.wagebird
+    t =    32.81s     Launch com.studioswiddle.wagebird
+    t =    33.24s         Setting up automation session
+    t =    34.39s         Wait for com.studioswiddle.wagebird to idle
+    t =    45.45s Terminate com.studioswiddle.wagebird:29085
+    t =    47.56s Open com.studioswiddle.wagebird
+    t =    47.56s     Launch com.studioswiddle.wagebird
+    t =    48.17s         Setting up automation session
+    t =    49.21s         Wait for com.studioswiddle.wagebird to idle
+    t =    60.27s Terminate com.studioswiddle.wagebird:29318
+    t =    62.40s Tear Down
+Test Case '-[ReminderProof.ReminderProof testOpenAndClose]' passed (62.705 seconds).
+Test Suite 'ReminderProof' passed at 2027-01-02 13:57:35.142.
+	 Executed 1 test, with 0 failures (0 unexpected) in 62.705 (62.709) seconds
+Test Suite 'ReminderProof.xctest' passed at 2027-01-02 13:57:35.145.
+	 Executed 1 test, with 0 failures (0 unexpected) in 62.705 (62.712) seconds
+Test Suite 'Selected tests' passed at 2027-01-02 13:57:35.148.
+	 Executed 1 test, with 0 failures (0 unexpected) in 62.705 (62.716) seconds
+2027-01-02 13:57:36.283 xcodebuild[27624:85999] [MT] IDETestOperationsObserverDebug: 71.799 elapsed -- Testing started completed.
+2027-01-02 13:57:36.283 xcodebuild[27624:85999] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2027-01-02 13:57:36.283 xcodebuild[27624:85999] [MT] IDETestOperationsObserverDebug: 71.799 sec, +71.799 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/Library/Developer/Xcode/DerivedData/ReminderProof-aibxkajlahujwyevnoyocmtlugsk/Logs/Test/Test-ReminderProof-2027.01.02_13-56-17-+1100.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

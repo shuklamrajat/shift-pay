@@ -1,0 +1,16 @@
+wagebird on iPhone 17, com.apple.CoreSimulator.SimRuntime.iOS-26-5, 2027-01-02 13:49 +11
+PASS allow
+FAIL iOS holds it for the right minute: want 2027-01-02T03:00Z, got 
+PASS open-four-times
+PASS opening the app again never doubles one (0)
+PASS app-killed
+PASS before-restart
+PASS after-restart
+PASS edited
+FAIL an edit moves it: want 2027-01-02T03:46Z, got 
+PASS gone
+PASS nothing left about it (0)
+PASS deny
+FAIL fix-in-settings: -[ReminderProof.ReminderProof test2FixInSettings] : XCTAssertTrue failed - iPhone Settings didn't open 
+FAIL held again once it is allowed: want 2027-01-02T04:07Z, got 
+4 failed

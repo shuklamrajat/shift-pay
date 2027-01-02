@@ -1,0 +1,55 @@
+Attributes: Application, 0x1158152c0, pid: 53155, label: 'Wagebird'
+Element subtree:
+ →Application, 0x1158152c0, pid: 53155, label: 'Wagebird'
+    Window (Main), 0x115815400, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x115815540, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x115815680, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x115815b80, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x1158148c0, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x115814a00, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x115814b40, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x115814c80, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x115814dc0, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x115815f40, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x115816080, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x115815900, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x115815a40, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x115814f00, {{0.0, 0.0}, {402.0, 118.0}}
+                      Button, 0x115815cc0, {{4.0, 66.0}, {48.0, 48.0}}, label: 'Back'
+                      StaticText, 0x115815e00, {{72.0, 81.5}, {55.2, 17.0}}, label: 'Settings'
+                    Other, 0x115815040, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x115815180, {{0.0, 118.0}, {402.0, 756.0}}
+                      Other, 0x115816300, {{0.0, 0.0}, {402.0, 874.0}}
+                        ScrollView, 0x1158161c0, {{0.0, 118.0}, {402.0, 756.0}}
+                        Button, 0x115814280, {{0.0, 118.0}, {402.0, 72.0}}, label: 'Upgrade to Pro
+No ads, plus exports and more. 7 days free.'
+                        Other, 0x1158143c0, {{0.0, 190.0}, {402.0, 16.0}}
+                        Other, 0x115814500, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x115814640, {{0.0, 206.0}, {402.0, 198.0}}, label: 'To get reminders, open iPhone Settings, tap Notifications, then Allow Notifications.'
+                          Switch, 0x115814780, {{0.0, 206.0}, {402.0, 80.0}}, label: 'Reminders
+Notifications are off for Wagebird in iPhone Settings', value: 0
+                          Button, 0x1158157c0, {{32.0, 338.0}, {202.3, 48.0}}, label: 'Open iPhone Settings'
+                        Other, 0x115816440, {{0.0, 404.0}, {402.0, 16.0}}
+                        Button, 0x115816580, {{0.0, 420.0}, {402.0, 72.0}}, label: 'Backup and restore
+Save a copy of everything, or bring one back'
+                        Button, 0x1158166c0, {{0.0, 492.0}, {402.0, 56.0}}, label: 'Currency
+USD'
+                        Button, 0x115816940, {{0.0, 548.0}, {402.0, 56.0}}, label: 'Theme
+System'
+                        Button, 0x115816a80, {{0.0, 604.0}, {402.0, 72.0}}, label: 'Take the tour
+A quick look around Wagebird'
+                        Other, 0x115816bc0, {{0.0, 676.0}, {402.0, 16.0}}
+                        Button, 0x115816d00, {{0.0, 692.0}, {402.0, 140.0}}, label: 'Privacy policy
+Everything you enter stays on this device, and there is no account. Ads come from Google AdMob, which collects device data such as your IP address and advertising ID to show ads.'
+                        Other, 0x1158175c0, {{0.0, 832.0}, {402.0, 16.0}}
+                        Image, 0x115817700, {{0.0, 848.0}, {402.0, 26.0}}, label: 'Wagebird logo
+Wagebird
+Hours and overtime, worked out for you
+Version 0.3.0 · Made by Devs at Widdle Studios'
+Path to element:
+ →Application, 0x1158152c0, pid: 53155, label: 'Wagebird'
+Query chain:
+ →Find: Application 'com.studioswiddle.wagebird'
+  Output: {
+    Application, 0x115817840, pid: 53155, label: 'Wagebird'
+  }
