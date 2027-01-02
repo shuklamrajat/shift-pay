@@ -25,6 +25,12 @@ def main(bundles):
         g = call("GET", f"/apps/{app}/subscriptionGroups?include=subscriptions")
         prods = ", ".join(f'{x["attributes"]["productId"]}={x["attributes"]["state"]}' for x in g.get("included", []) if x["type"] == "subscriptions")
         print(f"STATUS {name} | versions: {vers} | submissions: {subs} | subscriptions: {prods}")
+        b = call("GET", f"/builds?filter[app]={app}&sort=-uploadedDate&limit=4&fields[builds]=version,uploadedDate,processingState,expired")["data"]
+        print(f"BUILDS {name} | " + ", ".join(f'{x["attributes"]["version"]}@{x["attributes"]["uploadedDate"][:16]}={x["attributes"]["processingState"]}{" expired" if x["attributes"].get("expired") else ""}' for x in b))
+    c = call("GET", "/certificates?limit=50&fields[certificates]=name,certificateType,displayName,expirationDate")["data"]
+    for x in c:
+        a = x["attributes"]
+        print(f'CERT {a.get("certificateType")} | {a.get("displayName") or a.get("name")} | expires {str(a.get("expirationDate"))[:10]}')
 
 
 if __name__ == "__main__":
