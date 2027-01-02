@@ -66,12 +66,15 @@ class WeekTab extends ConsumerWidget {
               icon: const Icon(Icons.chevron_left_rounded),
               onPressed: () => ref.read(weekOffsetProvider.notifier).move(-1),
             ),
-            TextButton(
-              onPressed: () => ref.read(weekOffsetProvider.notifier).reset(),
-              child: Text(
-                '${dayLabel(from)} – ${dayLabel(DateTime(to.year, to.month, to.day - 1))}',
-                key: const Key('week-label'),
-                style: const TextStyle(fontWeight: FontWeight.w700),
+            Flexible(
+              child: TextButton(
+                onPressed: () => ref.read(weekOffsetProvider.notifier).reset(),
+                child: Text(
+                  '${dayLabel(from)} – ${dayLabel(DateTime(to.year, to.month, to.day - 1))}',
+                  key: const Key('week-label'),
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(fontWeight: FontWeight.w700),
+                ),
               ),
             ),
             IconButton(
@@ -108,7 +111,7 @@ class WeekTab extends ConsumerWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(offset == 0 ? 'HOURS THIS WEEK' : 'HOURS', style: _overline(brand)),
+                          FitOneLine(child: Text(offset == 0 ? 'HOURS THIS WEEK' : 'HOURS', style: _overline(brand))),
                           CountUpText(
                             value: summary.workedMin.toDouble(),
                             format: (v) => hm(v.round()),
@@ -122,20 +125,23 @@ class WeekTab extends ConsumerWidget {
                         ],
                       ),
                     ),
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.end,
-                      children: [
-                        Text('PAY', style: _overline(brand)),
-                        CountUpText(
-                          value: summary.payCents.toDouble(),
-                          format: (v) => Money.format(v.round(), currency: currency),
-                          textKey: const Key('week-pay'),
-                          style: theme.textTheme.headlineSmall?.copyWith(
-                            color: brand.onBrand,
-                            fontWeight: FontWeight.w800,
+                    const SizedBox(width: 8),
+                    Flexible(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        children: [
+                          Text('PAY', style: _overline(brand)),
+                          CountUpText(
+                            value: summary.payCents.toDouble(),
+                            format: (v) => Money.format(v.round(), currency: currency),
+                            textKey: const Key('week-pay'),
+                            style: theme.textTheme.headlineSmall?.copyWith(
+                              color: brand.onBrand,
+                              fontWeight: FontWeight.w800,
+                            ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ],
                 ),

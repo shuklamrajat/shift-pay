@@ -50,13 +50,16 @@ class JobsTab extends ConsumerWidget {
               key: Key('job-sub-${j.id}'),
             ),
             isThreeLine: ever.count > 0,
-            trailing: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: [
-                Text(money(t.takeHome), key: Key('job-month-${j.id}'), style: const TextStyle(fontWeight: FontWeight.w700)),
-                Text('this month', style: Theme.of(context).textTheme.bodySmall),
-              ],
+            trailing: FitOneLine(
+              alignment: AlignmentDirectional.centerEnd,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Text(money(t.takeHome), key: Key('job-month-${j.id}'), style: const TextStyle(fontWeight: FontWeight.w700)),
+                  Text('this month', style: Theme.of(context).textTheme.bodySmall),
+                ],
+              ),
             ),
             onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => JobEditScreen(job: j))),
           ),

@@ -344,7 +344,7 @@ class _ShiftRow extends ConsumerWidget {
                   ),
                   const SizedBox(height: 2),
                   Text(
-                    [...parts, '${money(m.perHourCents)}/h'].join(' · '),
+                    [...parts, '${money(m.perHourCents)}/\u2060h'].join(' · '),
                     style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant),
                   ),
                 ],

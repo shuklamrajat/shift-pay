@@ -229,8 +229,8 @@ void main() {
       // ---------------- s1: a normal Monday ----------------
       await tapKey('empty-add-shift'); // the empty state's own button
       log.check('s1 date defaults to today', 'Mon, Nov 9', await text('shift-date-label'));
-      await type('shift-start', '16:00');
-      await type('shift-end', '23:00');
+      await type('shift-start', '4:00 PM');
+      await type('shift-end', '11:00 PM');
       await type('shift-break', '30');
       await type('shift-cash', '82');
       await type('shift-card', '141.50');

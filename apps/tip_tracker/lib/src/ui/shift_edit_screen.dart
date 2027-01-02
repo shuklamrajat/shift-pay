@@ -516,11 +516,10 @@ class _ShiftEditScreenState extends ConsumerState<ShiftEditScreen> {
             Text('Tips', style: theme.textTheme.titleMedium),
             Text('Fill in only what you got. Cash only or card only is fine.', style: theme.textTheme.bodySmall),
             const SizedBox(height: 8),
-            Row(
+            SideBySide(
               children: [
-                Expanded(child: MoneyField(controller: _cash, fieldKey: const Key('shift-cash'), label: 'Cash', icon: Icons.payments_outlined, symbol: symbol)),
-                const SizedBox(width: 8),
-                Expanded(child: MoneyField(controller: _card, fieldKey: const Key('shift-card'), label: 'Card', icon: Icons.credit_card, symbol: symbol)),
+                MoneyField(controller: _cash, fieldKey: const Key('shift-cash'), label: 'Cash', icon: Icons.payments_outlined, symbol: symbol),
+                MoneyField(controller: _card, fieldKey: const Key('shift-card'), label: 'Card', icon: Icons.credit_card, symbol: symbol),
               ],
             ),
             if (showSales) ...[
@@ -569,7 +568,7 @@ class _ShiftEditScreenState extends ConsumerState<ShiftEditScreen> {
                               child: MoneyField(
                                 controller: _tipOut,
                                 fieldKey: const Key('shift-tipout'),
-                                label: 'Tip-out tonight (edited)',
+                                label: 'Tip-out (edited)',
                                 icon: Icons.call_split,
                                 symbol: symbol,
                               ),

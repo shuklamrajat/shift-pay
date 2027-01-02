@@ -369,8 +369,8 @@ void main() {
       // Bar on its own.
       await tapKey('tab-pay');
       await tapKey('period-custom');
-      await type('custom-from', '2026-10-26');
-      await type('custom-to', '2026-11-08');
+      await type('custom-from', '10/26/2026');
+      await type('custom-to', '11/08/2026');
       await tapKey('custom-apply');
       await waitFor(find.byKey(const Key('pay-total')));
       log.check('Bar pay 26 Oct - 8 Nov', r'$52.50', await textOf('pay-total'));
