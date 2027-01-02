@@ -1,0 +1,115 @@
+{
+  "scenario": "wagebird: still on the clock?",
+  "timeZone": "EST",
+  "inputs": {
+    "shown": [
+      "2026-11-10 19:00:00.000 clock-1-1794319200000@2026-11-10T19:00:00.000 \"Still on the clock?\" \"You clocked in at 9:00 AM. Clock out, or fix the time if you’ve left.\""
+    ]
+  },
+  "files": [],
+  "passed": true,
+  "checks": [
+    {
+      "name": "nothing asked at launch, no card while off the clock [1]",
+      "expected": "0 | false",
+      "observed": "0 | false",
+      "pass": true
+    },
+    {
+      "name": "clocking in brings the card, not iOS’s question [1]",
+      "expected": "0 | true",
+      "observed": "0 | true",
+      "pass": true
+    },
+    {
+      "name": "on: one reminder, 10 hours out",
+      "expected": "2026-11-10 19:00 Still on the clock? / You clocked in at 9:00 AM. Clock out, or fix the time if you’ve left.",
+      "observed": "2026-11-10 19:00 Still on the clock? / You clocked in at 9:00 AM. Clock out, or fix the time if you’ve left.",
+      "pass": true
+    },
+    {
+      "name": "it shows with the app closed",
+      "expected": "2026-11-10 19:00 Still on the clock?",
+      "observed": "2026-11-10 19:00 Still on the clock?",
+      "pass": true
+    },
+    {
+      "name": "a tap lands where Clock out is",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "looking doesn’t clear it while the clock runs [7]",
+      "expected": 1,
+      "observed": 1,
+      "pass": true
+    },
+    {
+      "name": "and it isn’t asked a second time",
+      "expected": "",
+      "observed": "",
+      "pass": true
+    },
+    {
+      "name": "fixing the time clears it [7]",
+      "expected": "0 | ",
+      "observed": "0 | ",
+      "pass": true
+    },
+    {
+      "name": "the pay is right again: 8 h",
+      "expected": "8h",
+      "observed": "8h",
+      "pass": true
+    },
+    {
+      "name": "usual 8 h, in spite of a 16 h double: 5 PM [4]",
+      "expected": "2026-11-11 17:00 Still on the clock? / You clocked in at 8:00 AM. Clock out, or fix the time if you’ve left.",
+      "observed": "2026-11-11 17:00 Still on the clock? / You clocked in at 8:00 AM. Clock out, or fix the time if you’ve left.",
+      "pass": true
+    },
+    {
+      "name": "a later start moves it; the old time is gone [3]",
+      "expected": "2026-11-11 18:30 Still on the clock? / You clocked in at 9:30 AM. Clock out, or fix the time if you’ve left.",
+      "observed": "2026-11-11 18:30 Still on the clock? / You clocked in at 9:30 AM. Clock out, or fix the time if you’ve left.",
+      "pass": true
+    },
+    {
+      "name": "deleting the shift leaves nothing [2]",
+      "expected": "",
+      "observed": "",
+      "pass": true
+    },
+    {
+      "name": "clocked out in time: silence [2]",
+      "expected": "1 | ",
+      "observed": "1 | ",
+      "pass": true
+    },
+    {
+      "name": "Bar has no “usual” yet: 10 h is 4 AM, so 8 AM [5, 6]",
+      "expected": "2026-11-14 08:00 Still on the clock? / You clocked in at 6:00 PM. Clock out, or fix the time if you’ve left.",
+      "observed": "2026-11-14 08:00 Still on the clock? / You clocked in at 6:00 PM. Clock out, or fix the time if you’ve left.",
+      "pass": true
+    },
+    {
+      "name": "Settings says when",
+      "expected": "Next one: tomorrow at 8:00 AM",
+      "observed": "Next one: tomorrow at 8:00 AM",
+      "pass": true
+    },
+    {
+      "name": "off: nothing held",
+      "expected": "",
+      "observed": "",
+      "pass": true
+    },
+    {
+      "name": "on again: back, and iOS isn’t asked twice",
+      "expected": "1 | 1",
+      "observed": "1 | 1",
+      "pass": true
+    }
+  ]
+}
