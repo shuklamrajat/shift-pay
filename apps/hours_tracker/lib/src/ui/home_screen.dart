@@ -140,15 +140,9 @@ class ClockBanner extends ConsumerWidget {
             'On the clock since ${clock(open.start)}',
             style: const TextStyle(fontWeight: FontWeight.w700),
           ),
-          subtitle: Row(
+          subtitle: Wrap(
             children: [
-              Flexible(
-                child: Text(
-                  openJob?.name ?? '',
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(color: brand.onBrand.withValues(alpha: 0.8)),
-                ),
-              ),
+              Text(openJob?.name ?? '', style: TextStyle(color: brand.onBrand.withValues(alpha: 0.8))),
               Text(' · ', style: TextStyle(color: brand.onBrand.withValues(alpha: 0.8))),
               _EarnedSoFar(start: open.start, rateCents: open.rateCents, color: brand.onBrand),
             ],

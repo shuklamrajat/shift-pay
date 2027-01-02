@@ -46,7 +46,7 @@ class E2eDriver {
     await tester.pumpAndSettle();
   }
 
-  Future<void> tap(Finder f) async {
+  Future<void> tap(Finder f, [String name = 'a tap']) async {
     // As in [type]: while the keyboard opens or closes, the list can drop the
     // button or move it out of reach. Scroll to it again until a tap would land.
     for (var i = 0; i < 4; i++) {
@@ -68,9 +68,10 @@ class E2eDriver {
     }
     await tester.tap(f.first);
     await tester.pumpAndSettle();
+    LargeText.current?.glance('after $name');
   }
 
-  Future<void> tapKey(String k) => tap(find.byKey(Key(k)));
+  Future<void> tapKey(String k) => tap(find.byKey(Key(k)), k);
 
   Future<void> type(String k, String text) async {
     final f = find.byKey(Key(k));
@@ -85,6 +86,7 @@ class E2eDriver {
     }
     await tester.enterText(f, text);
     await tester.pump();
+    LargeText.current?.glance('typing in $k');
   }
 
   Future<String> textOf(String k) async {
@@ -118,6 +120,15 @@ void useUsPhone(WidgetTester tester) {
     ..alwaysUse24HourFormatTestValue = false;
   addTearDown(tester.platformDispatcher.clearLocaleTestValue);
   addTearDown(tester.platformDispatcher.clearAlwaysUse24HourTestValue);
+}
+
+/// The same story's backup as the first App Store version wrote it, kept in
+/// integration_test/first_version. Restoring it instead of [own] proves that
+/// people who saved one back then still get everything back. On a simulator
+/// the file isn't there, and the story goes on with its own.
+List<int> firstVersionBackup(String file, List<int> own) {
+  final f = File('integration_test/first_version/$file');
+  return f.existsSync() ? f.readAsBytesSync() : own;
 }
 
 /// Where the docked banner ad sits relative to the bottom navigation and the

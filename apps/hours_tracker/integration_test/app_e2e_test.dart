@@ -59,6 +59,7 @@ void main() {
     // Endless decorative loops would keep pumpAndSettle from ever settling;
     // one-shot entrance animations, charts and count-ups still run.
     Motion.ambient = false;
+    useUsPhone(tester);
     addTearDown(() => Motion.ambient = true);
     addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
     final semantics = tester.ensureSemantics();

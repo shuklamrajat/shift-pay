@@ -418,39 +418,31 @@ class _ShiftEditScreenState extends ConsumerState<ShiftEditScreen> {
             ),
             const SizedBox(height: 12),
             // Date
-            Row(
-              children: [
-                Expanded(
-                  child: OutlinedButton.icon(
-                    key: const Key('shift-date'),
-                    onPressed: _pickDay,
-                    icon: const Icon(Icons.event),
-                    label: Text(PhoneFormat.current.weekdayDateNear(_day, today), key: const Key('shift-date-label')),
-                  ),
-                ),
-                const SizedBox(width: 8),
+            LeadAndRest(
+              lead: OutlinedButton.icon(
+                key: const Key('shift-date'),
+                onPressed: _pickDay,
+                icon: const Icon(Icons.event),
+                label: Text(PhoneFormat.current.weekdayDateNear(_day, today), key: const Key('shift-date-label')),
+              ),
+              rest: [
                 for (final (label, dd) in [('Today', today), ('Yesterday', addDays(today, -1))])
-                  Padding(
-                    padding: const EdgeInsets.only(left: 4),
-                    child: ChoiceChip(
-                      key: Key('day-${label.toLowerCase()}'),
-                      label: Text(label),
-                      selected: _day == dd,
-                      onSelected: (_) {
-                        setState(() => _day = dd);
-                        _changed();
-                      },
-                    ),
+                  ChoiceChip(
+                    key: Key('day-${label.toLowerCase()}'),
+                    label: Text(label),
+                    selected: _day == dd,
+                    onSelected: (_) {
+                      setState(() => _day = dd);
+                      _changed();
+                    },
                   ),
               ],
             ),
             const SizedBox(height: 16),
             // Hours
-            Row(
-              children: [
-                Text('Hours', style: theme.textTheme.titleMedium),
-                const Spacer(),
-                SegmentedButton<bool>(
+            HeadAndControl(
+              head: Text('Hours', style: theme.textTheme.titleMedium),
+              control: SegmentedButton<bool>(
                   key: const Key('hours-mode'),
                   showSelectedIcon: false,
                   segments: const [
@@ -463,24 +455,24 @@ class _ShiftEditScreenState extends ConsumerState<ShiftEditScreen> {
                     _changed();
                   },
                 ),
-              ],
             ),
             const SizedBox(height: 8),
             if (_useTimes)
-              Row(
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Expanded(child: TimeField(controller: _start, label: 'Started', fieldKey: const Key('shift-start'))),
-                  const SizedBox(width: 8),
-                  Expanded(child: TimeField(controller: _end, label: 'Finished', fieldKey: const Key('shift-end'))),
-                  const SizedBox(width: 8),
-                  SizedBox(
-                    width: 92,
-                    child: TextField(
-                      key: const Key('shift-break'),
-                      controller: _break,
-                      keyboardType: TextInputType.number,
-                      decoration: const InputDecoration(labelText: 'Break', suffixText: 'min'),
-                    ),
+                  SideBySide(
+                    children: [
+                      TimeField(controller: _start, label: 'Started', fieldKey: const Key('shift-start')),
+                      TimeField(controller: _end, label: 'Finished', fieldKey: const Key('shift-end')),
+                    ],
+                  ),
+                  const SizedBox(height: 10),
+                  TextField(
+                    key: const Key('shift-break'),
+                    controller: _break,
+                    keyboardType: TextInputType.number,
+                    decoration: const InputDecoration(labelText: 'Unpaid break', suffixText: 'min', prefixIcon: Icon(Icons.free_breakfast_outlined)),
                   ),
                 ],
               )
@@ -725,10 +717,12 @@ class _SummaryCard extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               const Text('You made'),
-                              Text(
-                                money(m.takeHome),
-                                key: const Key('summary-total'),
-                                style: TextStyle(color: brand.onBrand, fontSize: 30, fontWeight: FontWeight.w800),
+                              FitOneLine(
+                                child: Text(
+                                  money(m.takeHome),
+                                  key: const Key('summary-total'),
+                                  style: TextStyle(color: brand.onBrand, fontSize: 30, fontWeight: FontWeight.w800),
+                                ),
                               ),
                             ],
                           ),

@@ -46,6 +46,7 @@ No account, no login, nothing to get locked out of. Your tips stay on your phone
 • Unpaid breaks come off automatically
 • Shifts that run past midnight count as one shift
 • Today and Yesterday buttons for the date
+• Turn on a nudge after your shift: only on the nights you work, and only if you haven't logged it
 • Notes for each shift: section, drawer count, anything to remember
 
 💸 TIP-OUT, WORKED OUT FOR YOU
@@ -95,7 +96,7 @@ No account, no login, nothing to get locked out of. Your tips stay on your phone
 • Light or dark theme, or follow your phone
 
 FREE AND PRO
-Tipwell is free for one job with unlimited shifts, tip-outs and pay periods. Tipwell Pro adds the PDF and CSV exports, more jobs and no ads: $9.99 a year after a 7-day free trial. Pro renews yearly unless cancelled at least 24 hours before the period ends; manage or cancel it in your Apple Account settings. Terms of Use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Tipwell is free for one job with unlimited shifts, tip-outs and pay periods. Tipwell Pro removes the ads and adds the PDF and CSV exports and more jobs: $9.99 a year after a 7-day free trial. Pro renews yearly unless cancelled at least 24 hours before the period ends; manage or cancel it in your Apple Account settings. Terms of Use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 
 The tax set-aside is a rough guide, not tax advice. Check what you owe with a tax professional.
 

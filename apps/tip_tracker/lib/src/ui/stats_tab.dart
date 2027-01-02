@@ -366,7 +366,10 @@ class _HeroStat extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(label, style: TextStyle(color: on.withValues(alpha: 0.8), fontSize: 12)),
-        Text(value, key: Key(k), style: TextStyle(color: on, fontSize: 18, fontWeight: FontWeight.w700)),
+        Padding(
+          padding: const EdgeInsets.only(right: 6),
+          child: FitOneLine(child: Text(value, key: Key(k), style: TextStyle(color: on, fontSize: 18, fontWeight: FontWeight.w700))),
+        ),
       ],
     );
   }

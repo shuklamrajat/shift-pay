@@ -121,15 +121,10 @@ class _PayTabState extends ConsumerState<PayTab> {
             padding: const EdgeInsets.symmetric(horizontal: 12),
             child: Column(
               children: [
-                Row(
+                SideBySide(
                   children: [
-                    Expanded(
-                      child: DateField(controller: _from, label: 'From', fieldKey: const Key('custom-from')),
-                    ),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: DateField(controller: _to, label: 'To (inclusive)', fieldKey: const Key('custom-to')),
-                    ),
+                    DateField(controller: _from, label: 'From', fieldKey: const Key('custom-from')),
+                    DateField(controller: _to, label: 'To (inclusive)', fieldKey: const Key('custom-to')),
                   ],
                 ),
                 Align(

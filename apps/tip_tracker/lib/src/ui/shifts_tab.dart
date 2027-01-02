@@ -305,35 +305,54 @@ class _ShiftRow extends ConsumerWidget {
       if (shift.cardCents > 0) 'card ${money(shift.cardCents)}',
       if (m.tipOut > 0) 'tip-out ${money(m.tipOut)}',
     ];
-    return ListTile(
+    return InkWell(
       key: Key('shift-row-${shift.id}'),
-      leading: Container(
-        width: 46,
-        padding: const EdgeInsets.symmetric(vertical: 4),
-        decoration: BoxDecoration(
-          color: jobColor(job?.colorIndex ?? 0).withValues(alpha: 0.14),
-          borderRadius: BorderRadius.circular(12),
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
+      onTap: () => openShiftEditor(context, ref, shift: shift),
+      onLongPress: () => _actions(context, ref),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(DateFormat.E().format(d), style: theme.textTheme.labelSmall),
-            Text('${d.day}', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800)),
+            Container(
+              constraints: const BoxConstraints(minWidth: 46),
+              padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 6),
+              decoration: BoxDecoration(
+                color: jobColor(job?.colorIndex ?? 0).withValues(alpha: 0.14),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(DateFormat.E().format(d), style: theme.textTheme.labelSmall),
+                  Text('${d.day}', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800)),
+                ],
+              ),
+            ),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(child: Text(showJob ? (job?.name ?? 'Job') : PhoneFormat.current.longWeekdayDate(d), style: theme.textTheme.bodyLarge)),
+                      const SizedBox(width: 8),
+                      Text(money(m.takeHome), key: Key('shift-row-total-${shift.id}'), style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
+                    ],
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    [...parts, '${money(m.perHourCents)}/h'].join(' · '),
+                    style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                  ),
+                ],
+              ),
+            ),
           ],
         ),
       ),
-      title: Text(showJob ? (job?.name ?? 'Job') : PhoneFormat.current.longWeekdayDate(d)),
-      subtitle: Text(parts.join(' · '), maxLines: 3, overflow: TextOverflow.ellipsis),
-      trailing: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        crossAxisAlignment: CrossAxisAlignment.end,
-        children: [
-          Text(money(m.takeHome), key: Key('shift-row-total-${shift.id}'), style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
-          Text('${money(m.perHourCents)}/h', style: theme.textTheme.bodySmall),
-        ],
-      ),
-      onTap: () => openShiftEditor(context, ref, shift: shift),
-      onLongPress: () => _actions(context, ref),
     );
   }
 

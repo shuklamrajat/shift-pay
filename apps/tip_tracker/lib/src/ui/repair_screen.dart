@@ -50,7 +50,7 @@ class RepairScreen extends ConsumerWidget {
     final backups = list.value ?? const <BackupFileInfo>[];
     return Scaffold(
       key: const Key('repair-screen'),
-      appBar: AppBar(title: const Text('Your data needs a check')),
+      appBar: AppBar(title: const FitOneLine(child: Text('Your data needs a check'))),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [

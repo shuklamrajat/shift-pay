@@ -75,6 +75,7 @@ void main() {
     expect(DateTime(2026, 11, 9).timeZoneName, isNot('UTC'), reason: 'run through tool/run_e2e.sh so TZ is set');
     WidgetController.hitTestWarningShouldBeFatal = true;
     Motion.ambient = false;
+    useUsPhone(tester);
     addTearDown(() => Motion.ambient = true);
     // Phones in the emulator gate run with system animations off, so this run
     // does too (that once broke a zero-length AnimatedSize mid-layout).

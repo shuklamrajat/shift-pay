@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'e2e_driver.dart' show useUsPhone;
+
 /// Any app test run with --dart-define=TEXT_SCALE=1.35 (iOS's largest
 /// ordinary size) or 2 walks the same story with larger text, and every
 /// screen it photographs is read for labels a person couldn't read.
@@ -22,8 +24,12 @@ double? get textScale => double.tryParse(textScaleSpec);
 
 class LargeText {
   LargeText(this.tester, this.folder) {
+    current = this;
+    addTearDown(() => current = null);
     tester.platformDispatcher.textScaleFactorTestValue = textScale!;
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    // The widest times and dates are the US ones.
+    useUsPhone(tester);
     addTearDown(() {
       File('$folder/text_problems.txt')
         ..createSync(recursive: true)
@@ -35,6 +41,13 @@ class LargeText {
   final WidgetTester tester;
   final String folder;
   final found = <String>{};
+  final _seen = <String>{};
+
+  /// The run being read, so the driver can glance at every screen it passes.
+  static LargeText? current;
+
+  /// What is on screen now, without scrolling.
+  void glance(String where) => _readNow(where);
 
   Future<void> read(String screen) async {
     _readNow(screen);
@@ -64,8 +77,12 @@ class LargeText {
         final icon = text.length <= 2 && text.runes.any((r) => r >= 0xE000 && r <= 0x10FFFF);
         if (!icon && text.trim().isNotEmpty) {
           final problem = _problem(box, text, sideways ? null : width);
-          if (problem != null) found.add('$screen: $problem: "${text.replaceAll('\n', ' / ')}"');
+          if (problem != null && _seen.add('$problem $text')) found.add('$screen: $problem: "${text.replaceAll('\n', ' / ')}"');
         }
+      }
+      if (box is RenderEditable && box.attached && box.hasSize && box.maxLines == 1) {
+        final typed = box.text?.toPlainText() ?? '';
+        if (typed.length <= 14 && box.getMaxIntrinsicWidth(double.infinity) > box.size.width + 1) found.add('$screen: doesn’t fit its field: "$typed"');
       }
       e.debugVisitOnstageChildren((c) => visit(c, sideways));
     }
@@ -76,7 +93,8 @@ class LargeText {
   static String? _problem(RenderParagraph p, String text, double? width) {
     if (p.didExceedMaxLines) return 'cut short';
     if (p.getMinIntrinsicHeight(p.size.width) > p.size.height + 1) return 'letters cut off';
-    for (final w in RegExp(r'[\p{L}\p{N}.,:]{2,}', unicode: true).allMatches(text)) {
+    // Words, and figures with their signs: "$36.82/h" is one thing to read.
+    for (final w in RegExp(r'[$−-]?\p{N}[\p{L}\p{N}.,:/%]+|[\p{L}\p{N}.,:]{2,}', unicode: true).allMatches(text)) {
       final boxes = p.getBoxesForSelection(TextSelection(baseOffset: w.start, extentOffset: w.end));
       if (boxes.isNotEmpty && boxes.any((b) => (b.top - boxes.first.top).abs() > 4 && b.top > boxes.first.bottom - 4)) return 'word broken (${w[0]})';
     }

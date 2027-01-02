@@ -44,7 +44,7 @@ Tap to clock in, tap to clock out, and Wagebird works out regular hours, overtim
 • Clock in and out with one tap, or add a shift afterwards
 • Overnight shifts that cross midnight are counted as one shift
 • Unpaid breaks are taken off automatically
-• Forgot to clock out? Fix the end time later
+• Forgot to clock out? Turn on a reminder that checks in when a shift runs long, and fix the end time in a tap
 • Overlapping shifts are caught before they're saved
 • Set a different hourly rate for a single shift when the job pays extra
 
@@ -66,7 +66,7 @@ Every total splits into regular, overtime and double-time hours, each with its o
 • Change your rate and your past shifts keep the rate they were worked at
 
 🐦 MEET WAGEBIRD
-Wagebird is designed to feel good to use: a little bird that keeps your timesheet honest, smooth animations, charts that grow as your week fills up, and a calm dark mode for night shifts. Prefer less movement? Wagebird follows your phone's reduce-motion setting.
+Wagebird is designed to feel good to use: a little bird that keeps your timesheet honest, smooth animations, charts that grow as your week fills up, and a calm dark mode for night shifts.
 
 📄 TIMESHEETS FOR PAYROLL (PRO)
 • Export a PDF timesheet for your manager, payroll or your own records
@@ -90,7 +90,7 @@ WHO IT'S FOR
 Hourly workers who want to check their pay: nurses and carers on 12-hour shifts, retail and restaurant staff, warehouse and factory teams, security, drivers, contractors and anyone working more than one job. If you've ever wondered whether your overtime was paid right, Wagebird gives you the numbers to check.
 
 FREE AND PRO
-Wagebird is free for one job with unlimited shifts, overtime rules and pay totals. Wagebird Pro adds timesheet export, more jobs and no ads: $9.99 a year after a 7-day free trial. Pro renews yearly unless cancelled at least 24 hours before the period ends; manage or cancel it in your Apple Account settings. Terms of Use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Wagebird is free for one job with unlimited shifts, overtime rules and pay totals. Wagebird Pro removes the ads and adds timesheet export and more jobs: $9.99 a year after a 7-day free trial. Pro renews yearly unless cancelled at least 24 hours before the period ends; manage or cancel it in your Apple Account settings. Terms of Use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 
 Wagebird is a calculator to help you check your pay. Overtime law differs by country, state and contract, so confirm the rules that apply to you with your employer or payslip.
 ```

@@ -63,7 +63,7 @@ List: shifts grouped by week, newest first, each row shows day, job colour dot, 
 
 | Control | Does |
 |---|---|
-| + Log shift (FAB) | Shift editor, new shift, last used job preselected, date = today (or yesterday if before 5 AM: the after-midnight close) |
+| Log shift (its own strip above the tabs; not shown on an empty list, which has its own button) | Shift editor, new shift, last used job preselected, date = today (or yesterday if before 5 AM: the after-midnight close) |
 | Tap a shift | Shift editor in edit mode |
 | Long-press a shift | Menu: Duplicate (opens editor pre-filled with today's date), Delete (snackbar Undo) |
 | Job filter chip | All jobs / one job |
@@ -120,7 +120,7 @@ Active jobs list (colour, wage, rule, this month's take-home), then a collapsed 
 | Back | Shifts tab |
 
 ### 7. Settings tab
-Backup & restore (top, with "Last backup" status), Week starts on, Pay period (+ a start day for weekly / every two weeks), Tax set-aside %, Currency, Theme, Take the tour, Privacy policy, About.
+Reminders (off until asked for; then the nights and the time), Backup & restore (with "Last backup" status), Week starts on, Pay period (+ a start day for weekly / every two weeks), Tax set-aside %, Currency, Theme, Take the tour, Privacy policy, About.
 
 ### 7b. Repair screen (only if the launch check finds damage)
 Shown instead of the app when SQLite's integrity or foreign-key check fails. Offers: Restore the newest backup on the phone, Restore from a file, older backups, or Open the app anyway. Nothing changes without a tap, and no daily backup is made of damaged data.
@@ -146,6 +146,12 @@ Shown instead of the app when SQLite's integrity or foreign-key check fails. Off
 - **Backup file format:** one JSON file with `format`, `formatVersion`, `appVersion`, `createdAt`, counts, `sha256` of the data section, jobs and shifts. Restore checks the format, version, checksum and that every shift's job exists, all before deleting anything; then replaces everything in one transaction. A bad file changes nothing and says what is wrong.
 - **Health check on launch:** `PRAGMA integrity_check` and `foreign_key_check`. Failure goes to the repair screen.
 - CSV export for spreadsheets is separate from backup (backup restores, CSV is for reading).
+
+## Reminders
+- "How was your shift?" on the nights usually worked (two of the last four weeks; any, while there are fewer than five days), half an hour after the usual end. Nothing for a day that has a shift.
+- A card on Shifts offers them after the first shift; only then does iOS ask. Nights and time can be changed in Settings.
+- A tap opens a new shift on that day; an unsaved form in the way stays open.
+- Shared rules and failure modes: packages/app_core/docs/reminders.md.
 
 ## Edge cases (each one has a defined behaviour above or here)
 
@@ -174,7 +180,6 @@ Shown instead of the app when SQLite's integrity or foreign-key check fails. Off
 
 ## Out of scope for this first build (noted, not forgotten)
 
-- Shift reminders (needs the notifications plugin; next build).
 - Clock in / clock out live timer (Wagebird has it; add after the core is solid).
 - Paycheck reconciliation screen (mark card tips as paid on a paycheck).
 - Tip pools by points.
